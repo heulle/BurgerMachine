@@ -680,6 +680,32 @@ main{max-width:1500px;padding:1.4rem 1rem 2.4rem}
 .pdoc .ex-essay .ref{font-size:9.5pt;line-height:var(--r);padding-left:10mm;text-indent:-10mm}
 .pdoc .hl{padding:0;line-height:1}
 .pdoc .hl-tag{font-size:5.5pt;line-height:1;padding:.2mm .8mm}
+/* ---------- v6: highlighter ---------- */
+.hl-other{background:#ececec}
+.brushbar{position:sticky;top:3.6rem;z-index:5;background:var(--paper);padding:.6rem 0 .5rem;margin:1rem 0 .2rem;border-bottom:1px solid #dcdcd5;display:flex;flex-wrap:wrap;gap:.35rem 1rem}
+.brush-g{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center}
+.brush-gl{font-size:.62rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#6b6f70;width:100%}
+.brush{border:1px solid rgba(0,0,0,.12);border-radius:999px;padding:.28rem .65rem;font-size:.8rem;font-weight:600;cursor:pointer}
+.brush.on{box-shadow:0 0 0 2px var(--ink);font-weight:800}
+.brush.eraser{background:#fff;border:1px dashed var(--ink)}
+.hl-essay{font-size:1.06rem;line-height:2rem;margin:1rem 0}
+.hl-p{margin:0 0 1rem}
+.hl-sent{cursor:pointer;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hl-sent.hl-none{box-shadow:inset 0 -1.5px 0 #c3ccd0}
+.hl-sent:hover{outline:1.5px solid var(--ink);outline-offset:1px}
+.hl-sent:focus-visible{outline:3px solid var(--red)}
+.hl-check{list-style:none;padding:0;margin:.4rem 0}
+.hl-check li{display:flex;gap:.6rem;line-height:1.9rem;color:#8a8f91}
+.hl-check li.ok{color:var(--ink);font-weight:700}
+.hl-check li span[aria-hidden]{color:var(--red)}
+.btn[disabled]{opacity:.35}
+.pdoc .hl-none{background:none}
+.pdoc .ex-essay.print p.hl-p{margin:0 0 var(--r)}
+.pdoc .hl-p{line-height:var(--r);margin:0 0 var(--r)}
+.pdoc .hl-tag{display:inline;line-height:1;vertical-align:baseline}
+.pdoc .ex-legend .lg{display:inline-block;height:var(--r)}
+.pdoc .ex-legend .sw{display:inline-block;vertical-align:middle;margin-right:1.5mm}
+@media (max-width:860px){.brushbar{position:static;gap:.3rem .6rem}.brush{font-size:.72rem;padding:.2rem .5rem}.brush-gl{display:none}}
 
 .options.three{grid-template-columns:repeat(3,1fr)}
 @media (max-width:860px){.options.three{grid-template-columns:1fr}}
@@ -1130,6 +1156,7 @@ function usageMap() {
   const l1 = S.l1;
   l1.inv.forEach((v, i) => add(v.sourceIds, 'Level 1 · Reason ' + (i + 1)));
   add(l1.counter.sourceIds, 'Level 1 · Disagreement');
+  if (S.c2) S.c2.paras.forEach((p, i) => add(p.sourceIds, 'Composition 2 · Paragraph ' + (i + 1)));
   S.l2.args.forEach((a, i) => {
     const lbl = 'Argument ' + (i + 1) + (a.title.trim() ? ': ' + a.title.trim() : '');
     a.evidence.forEach(e => add(e.sourceIds, lbl));
@@ -1142,6 +1169,8 @@ function l2UsedIds() {
   const set = new Set();
   S.l2.args.forEach(a => { a.evidence.forEach(e => e.sourceIds.forEach(id => set.add(id))); a.counters.forEach(c => c.sourceIds.forEach(id => set.add(id))); });
   S.l2.counters.forEach(c => c.sourceIds.forEach(id => set.add(id)));
+  if (S.c2) S.c2.paras.forEach(p => p.sourceIds.forEach(id => set.add(id)));
+  S.l1.inv.forEach(v => v.sourceIds.forEach(id => set.add(id)));
   return set;
 }
 function stripSourceEverywhere(id) {
@@ -1152,7 +1181,7 @@ function stripSourceEverywhere(id) {
       else walk(o[k]);
     });
   };
-  walk(S.l1); walk(S.l2);
+  walk(S.l1); walk(S.l2); walk(S.c2); walk(S.c3);
 }
 function essaySources() { return sortSources(S.sources.filter(s => s.inEssay)); }
 function sentenceCase(t) {
@@ -1300,10 +1329,10 @@ function viewHome() {
         ${l1Started ? `<span class="resume">Continue</span>` : ''}</button>
       <button type="button" class="edition" data-act="open-l2" aria-label="Composition No. 02: Build Your Own Burger">${marble('marble3')}<span class="spine"></span>
         <span class="elabel"><span class="no">COMPOSITION NO. 02</span><span class="nm">Build Your Own Burger</span><span class="ds">Homework: three paragraphs, about 500 words.</span></span>
-        ${S.l2.started && !isTUR() ? `<span class="resume">Continue</span>` : ''}</button>
+        ${S.c2.max > 1 ? `<span class="resume">Continue</span>` : ''}</button>
       <button type="button" class="edition" data-act="open-l3" aria-label="Composition No. 03: Think, Unthink, Rethink. Your IMD or Marketing section.">${marble('marble2')}<span class="spine"></span>
         <span class="elabel"><span class="no">COMPOSITION NO. 03</span><span class="nm">Think · Unthink · Rethink</span><span class="ds">Your IMD or Marketing section.</span></span>
-        ${!S.ui.l3ok ? '<span class="resume">Password needed</span>' : S.l2.started && isTUR() ? `<span class="resume">Continue</span>` : ''}</button>
+        ${!S.ui.l3ok ? '<span class="resume">Password needed</span>' : S.c3.max > 1 ? `<span class="resume">Continue</span>` : ''}</button>
     </div>
     <button type="button" class="btn ex-btn" data-act="open-ex">See an example essay →</button>
     <div class="modes" role="radiogroup" aria-label="Usage mode">${[['individual', 'Individual'], ['classroom', 'Classroom']].map(([k, l]) => `<label class="pill"><input type="radio" name="f_mode" value="${k}" data-bind="mode" data-rr ${S.mode === k ? 'checked' : ''}><span>${l}</span></label>`).join('')}</div>
@@ -1516,8 +1545,8 @@ function l1p6() {
   <div class="actions">
     ${copyBtn('l1-final', '', 'Copy my text')}
     <button type="button" class="btn" data-act="printmenu">Print / PDF</button>
-    <button type="button" class="btn primary" data-act="transfer">Continue in Level 2 →</button>
     <button type="button" class="btn ghost" data-act="l1-new">Start again</button>
+    <button type="button" class="btn ghost" data-act="home">Back to the notebooks</button>
   </div>
   <p class="closing">A good essay is not about having the most ingredients. It is about choosing the right ones, understanding them and putting them together into a convincing argument.</p>
   <nav class="pnav"><button type="button" class="btn ghost" data-act="l1-go" data-arg="5">← Back</button></nav>`;
@@ -2051,6 +2080,171 @@ function docExample() {
 }
 
 /* =========================================================
+   COMPOSITION 02 (guided, 3 paragraphs) + COMPOSITION 03 (free essay)
+   + sentence highlighter shared by both
+   ========================================================= */
+function newPara() { return { point: '', finding: '', locType: 'page', locator: '', sourceIds: [], draft: emptySrcDraft(), reuse: '', why: '', link: '' }; }
+function newC2() { return { page: 1, max: 1, topic: '', opinion: '', why: '', hook: '', context: '', thesis: '', roadmap: '', paras: [newPara(), newPara(), newPara()], concession: '', rebuttal: '', restate: '', synthesis: '', closing: '', title: '', essay: '', hl: {}, brush: 'thesis' }; }
+function newC3() { return { page: 1, max: 1, programme: 'imd', theme: '', title: '', essay: '', hl: {}, brush: 'thesis' }; }
+S.c2 = newC2(); S.c3 = newC3();
+
+const C2_TOPICS = ['Social media does more harm than good.', 'Artificial intelligence will create more jobs than it destroys.', 'University education should be free for everyone.', 'Working from home is better than working in an office.', 'Fast fashion should be banned.', 'Smartphones should be banned in schools.', 'Mass tourism does more harm than good.', 'Influencers should be regulated like advertisers.', 'A four-day working week should become the norm.', 'Online learning is as effective as learning in a classroom.'];
+const C2_PAGES = ['Topic', 'Intro', 'Paragraph 1', 'Paragraph 2', 'Paragraph 3', 'Conclusion', 'Write', 'Highlight'];
+const C3_PAGES = ['Section', 'Write', 'Highlight'];
+const ST2 = {
+  hook: ['Nowadays,…', 'Have you ever wondered whether…?', 'More and more people…', 'Imagine a world where…'],
+  context: ['In recent years,…', 'This question matters because…', 'Many people believe that…, while others…'],
+  roadmap: ['This essay will show that…, that… and that…', 'First,…; then,…; finally,…'],
+  point: [['First of all,…', 'The first reason is that…', 'To begin with,…'], ['Moreover,…', 'Another reason is that…', 'In addition,…'], ['Finally,…', 'Last but not least,…', 'A final reason is that…']],
+  concession: ['It is true that…', 'Admittedly,…', 'Some people argue that…', 'Of course,…'],
+  rebuttal: ['However,…', 'Nevertheless,…', 'That is true, but…', 'This is less convincing because…'],
+  restate: ['In conclusion,…', 'To sum up,…', 'Overall,…'],
+  synthesis: ['…because…, … and…', 'Not only…, but also…'],
+  closing: ['In the future,…', 'It is therefore important to…', 'Perhaps the real question is…']
+};
+
+/* ---------- highlighter ---------- */
+const HL_ORDER = [['Introduction', ['hook', 'context', 'thesis', 'roadmap']], ['Body paragraphs', ['point', 'evidence', 'explanation', 'link', 'concession', 'rebuttal']], ['Conclusion', ['restate', 'synthesis', 'closing']], ['', ['other']]];
+const HL_NAME = k => k === 'other' ? 'Other' : EX_CATS[k][0];
+function hlKey(t) { return t.replace(/\s+/g, ' ').trim(); }
+function splitEssay(text) {
+  return String(text || '').split(/\n+/).map(p => p.trim()).filter(Boolean).map(p => p.split(/(?<=[.!?…]["”’)\]]*)\s+(?=["“‘(\[]?[A-ZÀ-Ý])/).map(x => x.trim()).filter(Boolean));
+}
+function hlStats(st) {
+  const paras = splitEssay(st.essay); let total = 0, done = 0; const counts = {};
+  paras.forEach(p => p.forEach(s => { total++; const c = st.hl[hlKey(s)]; if (c) { done++; counts[c] = (counts[c] || 0) + 1; } }));
+  return { paras, total, done, counts };
+}
+function hlEssayHTML(st, o = {}) {
+  const { paras } = hlStats(st);
+  if (!paras.length) return '<p class="missing">Write your essay first.</p>';
+  return paras.map((p, pi) => `<p class="hl-p">${p.map((s, si) => { const c = st.hl[hlKey(s)] || ''; const prev = si ? st.hl[hlKey(p[si - 1])] || '' : ''; const tag = o.tags && c && c !== prev ? `<span class="hl-tag">${esc(HL_NAME(c))}</span>` : '';
+    return o.print ? `<span class="hl ${c ? 'hl-' + c : 'hl-none'}">${tag}${esc(s)}</span> ` : `<span class="hl-sent hl ${c ? 'hl-' + c : 'hl-none'}" role="button" tabindex="0" data-act="hl-paint" data-p="${pi}" data-s="${si}" aria-label="${esc(c ? HL_NAME(c) + ': ' : 'Not highlighted: ')}${esc(s.slice(0, 60))}">${tag}${esc(s)}</span> `; }).join('')}</p>`).join('');
+}
+function hlChecklist(st, nParas) {
+  const { counts } = hlStats(st), n = k => counts[k] || 0;
+  const rows = [['A thesis statement', n('thesis') >= 1], ['A hook or context', n('hook') + n('context') >= 1], nParas ? [`${nParas} points (topic sentences)`, n('point') >= nParas] : ['A point in each body paragraph', n('point') >= 1], ['Evidence', n('evidence') >= (nParas || 1)], ['Explanations', n('explanation') >= (nParas || 1)], ['Links back to the thesis', n('link') >= (nParas || 1)], ['A concession and a rebuttal', n('concession') >= 1 && n('rebuttal') >= 1], ['A restated thesis in the conclusion', n('restate') >= 1]];
+  return `<p class="side-lbl">What your highlights show</p><ul class="hl-check">${rows.map(([t, ok]) => `<li class="${ok ? 'ok' : ''}"><span aria-hidden="true">${ok ? '●' : '○'}</span>${esc(t)}<span class="sr">${ok ? ' — found' : ' — not found yet'}</span></li>`).join('')}</ul><p class="hint">This only reflects your own highlights. It says nothing about quality.</p>`;
+}
+function hlTool(prefix, st, nParas, printKind) {
+  const s = hlStats(st), full = s.total > 0 && s.done === s.total;
+  const brushes = HL_ORDER.map(([g, ks]) => `<div class="brush-g">${g ? `<span class="brush-gl">${g}</span>` : ''}${ks.map(k => `<button type="button" class="brush hl-${k} ${st.brush === k ? 'on' : ''}" data-act="hl-brush" data-arg="${k}" aria-pressed="${st.brush === k}">${esc(HL_NAME(k))}</button>`).join('')}</div>`).join('') + `<div class="brush-g"><button type="button" class="brush eraser ${st.brush === '' ? 'on' : ''}" data-act="hl-brush" data-arg="" aria-pressed="${st.brush === ''}">Eraser</button></div>`;
+  return `<div class="brushbar" role="toolbar" aria-label="Highlighter colours">${brushes}</div>
+  <p class="hint">Pick a colour, then click each sentence. Click again with the same colour to remove it.</p>
+  <div class="hl-essay">${st.title.trim() ? `<h2 class="ex-title">${esc(st.title)}</h2>` : ''}${hlEssayHTML(st, { tags: S.ui.hlTags })}</div>
+  <p class="wc">${s.done} / ${s.total} sentences highlighted</p>
+  <div class="actions"><button type="button" class="btn primary" data-act="print" data-kind="${printKind}" ${full ? '' : 'disabled'}>Print / PDF</button><button type="button" class="btn small ghost" data-act="hl-tags">${S.ui.hlTags ? 'Hide' : 'Show'} labels</button>${copyBtn(prefix + '-essay', '', 'Copy text')}</div>
+  ${full ? '' : '<p class="note">Highlight every sentence to unlock printing.</p>'}`;
+}
+
+/* ---------- Composition 02 ---------- */
+function c2Left() {
+  const c = S.c2, P = c.paras;
+  const t = (v) => has(v) ? `<p>${textBlock(v)}</p>` : '';
+  return `<p class="side-lbl">My notes</p>
+  ${has(c.topic) ? `<p class="nb-question">${esc(c.topic)}</p>` : ''}
+  ${nbEntry('!', 'Thesis', has(c.thesis) ? `<p><b>${textBlock(c.thesis)}</b></p>` : '')}
+  ${nbEntry('I', 'Introduction', [c.hook, c.context, c.roadmap].filter(has).map(x => `<p>${textBlock(x)}</p>`).join(''))}
+  ${P.map((p, i) => nbEntry(String(i + 1), 'Paragraph ' + (i + 1), [p.point && `<p><b>${textBlock(p.point)}</b></p>`, has(p.finding) && `<p>${textBlock(p.finding)} ${srcList(p.sourceIds).map(s => cParen(s, fmtLoc(p.locType, p.locator))).join('; ')}</p>`, t(p.why), t(p.link)].filter(Boolean).join(''))).join('')}
+  ${nbEntry('↔', 'Counterargument', [c.concession, c.rebuttal].filter(has).map(x => `<p>${textBlock(x)}</p>`).join(''))}
+  ${nbEntry('C', 'Conclusion', [c.restate, c.synthesis, c.closing].filter(has).map(x => `<p>${textBlock(x)}</p>`).join(''))}
+  <div class="nb-burger"><div class="mini-burger">${[['top', has(c.thesis)], ['patty', has(P[0].point)], ['lettuce', has(P[1].point)], ['cheese', has(P[2].point)], ['pickle', has(c.concession)], ['bottom', has(c.restate)]].map(([k, on]) => `<div class="mb-row" style="grid-template-columns:1fr">${layerSVG(k, !on)}</div>`).join('')}</div></div>`;
+}
+function c2nav(p, last) {
+  return `<nav class="pnav">${p > 1 ? `<button type="button" class="btn ghost" data-act="c2-go" data-arg="${p - 1}">← Back</button>` : '<span></span>'}${!last ? `<button type="button" class="btn primary" data-act="c2-go" data-arg="${p + 1}">${esc(C2_PAGES[p])} →</button>` : ''}</nav>`;
+}
+function c2para(i) {
+  const p = `c2.paras.${i}`, v = S.c2.paras[i];
+  return `<h1 class="title" id="ptitle">Paragraph ${i + 1}.</h1>
+  <p class="lead">One argument, proved with a real source.</p>
+  ${f1('Your point', p + '.point', ST2.point[i])}
+  <div class="row research"><span class="qlabel" style="margin:0">Find a source</span><a class="btn small" href="https://scholar.google.com" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a><a class="btn small" href="https://www.google.com" target="_blank" rel="noopener noreferrer">Google ↗</a></div>
+  ${f1('Your evidence', p + '.finding', ST.find, { rows: 2 })}
+  <div class="row loc-row"><label class="mini-label" for="${fid(p + '.locator')}">Page or paragraph</label>${sel(p + '.locType', [['page', 'Page'], ['para', 'Paragraph'], ['other', 'Other']], { aria: 'Locator type' })}${inp(p + '.locator', { ph: '12' })}</div>
+  <span class="qlabel">Source</span>${sourceLinker(p, { noNew: true })}${v.sourceIds.length ? '' : l1SourceBox(p)}
+  ${f1('Your explanation', p + '.why', ST.why2)}
+  ${f1('Your link to the thesis', p + '.link', ST.link)}
+  ${i === 2 ? `<h2 class="q">Someone disagrees.</h2>${f1('Concession', 'c2.concession', ST2.concession, { rows: 2 })}${f1('Rebuttal', 'c2.rebuttal', ST2.rebuttal, { rows: 2 })}` : ''}`;
+}
+function c2Page(p) {
+  const c = S.c2;
+  switch (p) {
+    case 1: return `<h1 class="title" id="ptitle">Your topic.</h1>
+      <p class="lead">Homework: introduction, three paragraphs, conclusion. About 500 words.</p>
+      ${radios('c2.topic', C2_TOPICS.map(x => [x, x]), { cls: 'themes', rr: true, aria: 'Topic' })}
+      ${has(c.topic) ? `<h2 class="q">What do you think?</h2>${radios('c2.opinion', OPINIONS, { cls: 'four', aria: 'Your opinion' })}${f1('Why?', 'c2.why', ST.why, { rows: 2 })}` : ''}`;
+    case 2: return `<h1 class="title" id="ptitle">Introduction.</h1>
+      ${f1('Hook', 'c2.hook', ST2.hook)}${f1('Context', 'c2.context', ST2.context, { rows: 2 })}${f1('Thesis statement', 'c2.thesis', ST.position, { rows: 2 })}${f1('Roadmap', 'c2.roadmap', ST2.roadmap, { rows: 2 })}`;
+    case 3: case 4: case 5: return c2para(p - 3);
+    case 6: return `<h1 class="title" id="ptitle">Conclusion.</h1>
+      <p class="lead">No new argument. Answer the question.</p>
+      ${f1('Restate your thesis', 'c2.restate', ST2.restate, { rows: 2 })}${f1('Sum up your three arguments', 'c2.synthesis', ST2.synthesis, { rows: 2 })}${f1('Final thought', 'c2.closing', ST2.closing)}`;
+    case 7: return writeArea('c2', 'Your notes are on the left page. Now write the essay in your own words: one paragraph per block, an empty line between paragraphs.', '450–550 words');
+    case 8: return `<h1 class="title" id="ptitle">Highlight it.</h1><p class="lead">Show the parts of your essay. Practice for Composition No. 03.</p>${hlTool('c2', c, 3, 'c2-essay')}`;
+  }
+}
+function writeArea(prefix, lead, target) {
+  const st = S[prefix];
+  return `<h1 class="title" id="ptitle">Write it.</h1><p class="lead">${lead}</p>
+  <label class="mini-label" for="${fid(prefix + '.title')}">Title</label>${inp(prefix + '.title', { cls: 'ws-title', ph: 'Your title' })}
+  <label class="sr" for="${prefix}-area">Your essay</label>
+  <textarea id="${prefix}-area" class="essay-area" data-bind="${prefix}.essay" rows="20" spellcheck="true" placeholder="Start writing here…">${esc(st.essay)}</textarea>
+  <p class="wc" data-live="ewc" data-arg="${prefix}">${words(st.essay)} words · target ${target}</p>
+  ${chipsFor(prefix + '-area', ST.connect)}`;
+}
+function dots(names, cur, max, act) {
+  return `<nav class="dots" aria-label="Entries">${names.map((t, i) => `<button type="button" class="dot-tab" data-act="${act}" data-arg="${i + 1}" ${i + 1 > max ? 'disabled' : ''} ${i + 1 === cur ? 'aria-current="step"' : ''}><b>${i + 1}</b><span>${esc(t)}</span></button>`).join('')}</nav>`;
+}
+function viewC2() {
+  const c = S.c2, p = Math.min(Math.max(c.page, 1), 8); c.page = p; c.max = Math.max(c.max, p);
+  const right = `<div class="headline"><span class="entry-no">Entry ${pad2(p)} / 08</span>${dots(C2_PAGES, p, c.max, 'c2-go')}</div>${c2Page(p)}${c2nav(p, p === 8)}`;
+  const left = p === 8 ? hlChecklist(c, 3) : `<div data-live="c2left"></div>`;
+  return spread(left, right, { n: p, leftLabel: p === 8 ? 'what your highlights show' : 'your notes' });
+}
+
+/* ---------- Composition 03 ---------- */
+function c3Theme() { const c = S.c3; return c.theme ? `Your ${PROG[c.programme]} section: ${c.theme}` : ''; }
+function viewC3() {
+  const c = S.c3, p = Math.min(Math.max(c.page, 1), 3); c.page = p; c.max = Math.max(c.max, p);
+  let body = '';
+  if (p === 1) body = `<p class="checkpoint">Think · Unthink · Rethink</p><h1 class="title" id="ptitle">Your section.</h1>
+    <div class="modes" role="radiogroup" aria-label="Programme">${[['imd', 'IMD'], ['mkt', 'Marketing']].map(([k, lb]) => `<label class="pill"><input type="radio" name="f_c3p" value="${k}" data-bind="c3.programme" data-rr ${c.programme === k ? 'checked' : ''}><span>${lb}</span></label>`).join('')}</div>
+    ${radios('c3.theme', THEMES[c.programme].map(x => [x, x]), { cls: 'themes', rr: true, aria: 'Section' })}`;
+  if (p === 2) body = (c3Theme() ? `<p class="checkpoint">${esc(c3Theme())}</p>` : '') + writeArea('c3', 'Write your final essay in one go: introduction, body paragraphs, conclusion. An empty line between paragraphs.', '600–800 words');
+  if (p === 3) body = `<h1 class="title" id="ptitle">Highlight it.</h1><p class="lead">Before printing, show the parts of your essay, sentence by sentence.</p>${hlTool('c3', c, 0, 'c3-essay')}`;
+  const nav = `<nav class="pnav">${p > 1 ? `<button type="button" class="btn ghost" data-act="c3-go" data-arg="${p - 1}">← Back</button>` : '<span></span>'}${p < 3 ? `<button type="button" class="btn primary" data-act="c3-go" data-arg="${p + 1}" ${p === 1 && !c.theme ? 'disabled' : ''}>${C3_PAGES[p]} →</button>` : ''}</nav>`;
+  const right = `<div class="headline"><span class="entry-no">Entry ${pad2(p)} / 03</span>${dots(C3_PAGES, p, c.max, 'c3-go')}</div>${body}${nav}`;
+  const left = p === 3 ? hlChecklist(c, 0) : `<p class="side-lbl">The structure</p>${c3Theme() ? `<p class="nb-question">${esc(c3Theme())}</p>` : '<p class="nb-question">Think · Unthink · Rethink</p>'}
+    ${nbEntry('I', 'Introduction', '<p>Hook · context · thesis statement · roadmap</p>')}${nbEntry('II', 'Body paragraphs', '<p>Point · evidence · explanation · link. A counterargument somewhere: concession + rebuttal.</p>')}${nbEntry('III', 'Conclusion', '<p>Restated thesis · synthesis · final thought</p>')}
+    ${nbEntry('', 'Remember', '<p>Show what you thought before, what challenged you, and what you conclude now.</p>')}
+    <div class="nb-burger">${layerSVG('top')}${layerSVG('patty')}${layerSVG('lettuce')}${layerSVG('pickle')}${layerSVG('bottom')}</div>`;
+  return spread(left, right, { n: p, leftLabel: p === 3 ? 'what your highlights show' : 'the structure' });
+}
+
+/* ---------- documents ---------- */
+function hlLegend() { return `<div class="ex-legend">${HL_ORDER.flatMap(g => g[1]).map(k => `<span class="lg"><span class="sw hl-${k}"></span>${esc(HL_NAME(k))}</span>`).join('')}</div>`; }
+function essayDoc(st, sub, n, refs) {
+  const w = words(st.essay);
+  return { title: st.title.trim() || 'My Essay', sub, body: hlLegend() + `<div class="ex-essay print">${hlEssayHTML(st, { print: true, tags: true })}</div><p class="small">${w} words</p>` + (refs.length ? `<div class="refs-page"><h2 class="ref-h">References</h2>${refs.map(s => `<p class="ref">${buildRef(s)}</p>`).join('')}</div>` : '') + psec('', 'Structure check (from my highlights)', `<div class="todo one">${hlCheckPrint(st, n)}</div>`) };
+}
+function hlCheckPrint(st, n) { const d = document.createElement('div'); d.innerHTML = hlChecklist(st, n); return $$('li', d).map(li => `<p>${li.classList.contains('ok') ? '☑' : '☐'} ${esc(li.textContent.replace(/ — (found|not found yet)$/, '').replace(/^[●○]/, ''))}</p>`).join(''); }
+function docC2Essay() { return essayDoc(S.c2, S.c2.topic, 3, essaySourcesOrLinked()); }
+function docC3Essay() { return essayDoc(S.c3, c3Theme(), 0, essaySources()); }
+function docC2Notes() {
+  const c = S.c2, P = c.paras;
+  return {
+    title: 'Essay Notes', sub: c.topic, body:
+      psec('01', 'My position', qa([['Opinion', A((OPINIONS.find(o => o[0] === c.opinion) || ['', ''])[1])], ['Why?', A(c.why)]])) +
+      psec('02', 'Introduction', qa([['Hook', A(c.hook)], ['Context', A(c.context)], ['Thesis statement', A(c.thesis)], ['Roadmap', A(c.roadmap)]])) +
+      P.map((p, i) => psec(pad2(i + 3), 'Paragraph ' + (i + 1), `<div class="qa">${E(PL('P', 'Point'), A(p.point))}${E(PL('E', 'Evidence'), A(p.finding) + ' ' + (srcList(p.sourceIds).map(s => cParen(s, fmtLoc(p.locType, p.locator))).join('; ') || GAP('source missing')))}${E(PL('E', 'Explanation'), A(p.why))}${E(PL('L', 'Link'), A(p.link))}</div>`)).join('') +
+      psec('06', 'Counterargument', qa([['Concession', A(c.concession)], ['Rebuttal', A(c.rebuttal)]])) +
+      psec('07', 'Conclusion', qa([['Restated thesis', A(c.restate)], ['Synthesis', A(c.synthesis)], ['Final thought', A(c.closing)]])) +
+      (essaySourcesOrLinked().length ? refsSec('', essaySourcesOrLinked()) : '')
+  };
+}
+function essaySourcesOrLinked() { const e = essaySources(); if (e.length) return e; const ids = new Set(S.c2.paras.flatMap(p => p.sourceIds)); return sortSources(S.sources.filter(s => ids.has(s.id))); }
+
+/* =========================================================
    SOURCE LIBRARY (index cards) + source editor
    ========================================================= */
 function srcBadges(s, used) {
@@ -2280,7 +2474,7 @@ function docPortfolio() {
       refsSec(N(), list, note)
   };
 }
-function docReferences() { const { list, note } = essayRefSources(); return { title: 'References', sub: 'APA 7th edition', body: refList(list) + (note ? `<p class="gap">${esc(note)}</p>` : '') + `<p class="small">${esc(DISCLAIMER)}</p>` }; }
+function docReferences() { const list = essaySources().length ? essaySources() : sortSources(S.sources.filter(s => l2UsedIds().has(s.id))), note = essaySources().length ? '' : (list.length ? 'No source confirmed as cited yet: showing all linked sources.' : ''); return { title: 'References', sub: 'APA 7th edition', body: refList(list) + (note ? `<p class="gap">${esc(note)}</p>` : '') + `<p class="small">${esc(DISCLAIMER)}</p>` }; }
 function essayParas() { return String(S.l2.essay.text || '').split(/\n+/).map(x => x.trim()).filter(Boolean); }
 function docEssay() {
   const l = S.l2, { list } = essayRefSources();
@@ -2308,10 +2502,10 @@ function docJourney() {
 }
 function docArg(id) { const i = S.l2.args.findIndex(a => a.id === id), a = S.l2.args[i]; return a ? { title: argLabel(a, i), body: peelTable(a) } : { title: '', body: '' }; }
 function docLibrary() { return { title: 'Source Library', body: refList(sortSources(S.sources)) }; }
-const DOCS = { example: docExample, 'l1-worksheet': docL1Worksheet, 'l1-burger': docL1Burger, 'l1-final': docL1Final, 'l1-recap': docL1Recap, 'l2-burger': docL2Burger, blueprint: docBlueprint, portfolio: docPortfolio, references: docReferences, essay: docEssay, project: docProject, draft: docDraft, 'thesis-compare': docThesis, journey: docJourney, checklist: docChecklist, arg: docArg, library: docLibrary };
+const DOCS = { example: docExample, 'c2-notes': docC2Notes, 'c2-essay': docC2Essay, 'c3-essay': docC3Essay, 'l1-worksheet': docL1Worksheet, 'l1-burger': docL1Burger, 'l1-final': docL1Final, 'l1-recap': docL1Recap, 'l2-burger': docL2Burger, blueprint: docBlueprint, portfolio: docPortfolio, references: docReferences, essay: docEssay, project: docProject, draft: docDraft, 'thesis-compare': docThesis, journey: docJourney, checklist: docChecklist, arg: docArg, library: docLibrary };
 function printDoc(kind, arg) {
   const d = DOCS[kind](arg);
-  const lvl = kind === 'example' ? 'Example essay' : kind.startsWith('l1') ? 'Composition No. 01 · Learn the Burger' : isTUR() ? 'Composition No. 03 · Think, Unthink, Rethink' : 'Composition No. 02 · Build Your Own Burger';
+  const lvl = kind === 'example' ? 'Example essay' : kind.startsWith('c2') ? 'Composition No. 02 · Build Your Own Burger' : kind.startsWith('c3') ? 'Composition No. 03 · Think, Unthink, Rethink' : kind.startsWith('l1') ? 'Composition No. 01 · Learn the Burger' : isTUR() ? 'Composition No. 03 · Think, Unthink, Rethink' : 'Composition No. 02 · Build Your Own Burger';
   const q = t => String(t).replace(/["\\]/g, '');
   $('#print-root').innerHTML = `<style>@page{@top-right{content:"${q(d.title)}";font-family:Helvetica,Arial,sans-serif;font-size:7pt;color:#777}}@page:first{@top-right{content:none}}</style><div class="pbg" aria-hidden="true">${'<i></i>'.repeat(42)}</div>
   <section class="pdoc"><header class="plabel"><p class="pk">The Burger Machine · ${esc(lvl)}</p><h1>${esc(d.title)}</h1>${d.sub ? `<p class="psub">${esc(d.sub)}</p>` : ''}
@@ -2343,7 +2537,7 @@ function restoreFocus(k) {
 }
 function autosize(t) { if (t.classList.contains('essay-area')) return; t.style.height = 'auto'; t.style.height = (t.scrollHeight + 3) + 'px'; }
 function renderTop() {
-  const lbl = S.view === 'example' ? 'Example essay' : S.view === 'l1' ? 'Composition No. 01' : S.view === 'l2' ? (isTUR() ? 'Composition No. 03' : 'Composition No. 02') : '';
+  const lbl = S.view === 'c2' ? 'Composition No. 02' : S.view === 'c3' ? 'Composition No. 03' : S.view === 'example' ? 'Example essay' : S.view === 'l1' ? 'Composition No. 01' : S.view === 'l2' ? (isTUR() ? 'Composition No. 03' : 'Composition No. 02') : '';
   $('#top').innerHTML = `<div class="topbar"><button type="button" class="brand" data-act="home" aria-label="The Burger Machine — homepage">The Burger Machine ${lbl ? `<span>· ${lbl}</span>` : ''}</button><span class="spacer"></span>
   <div class="toplinks">
   <button type="button" class="tl" data-act="sources">Sources (${S.sources.length})</button>
@@ -2362,6 +2556,8 @@ const LIVE = {
   l1left: () => { const h = l1Left(); S.ui.layerSeen.__l1 = 1; return h; },
   l2left: () => l2Left(),
   l1wc: () => `${words(l1Final())} words in total`,
+  c2left: () => c2Left(),
+  ewc: k => `${words(S[k].essay)} words · target ${k === 'c2' ? '450–550' : '600–800'}`,
   l1wcpart: k => `${words(S.l1[k])} words`
 };
 function refreshLive() {
@@ -2374,7 +2570,7 @@ function render(opts = {}) {
   document.body.classList.toggle('classroom', S.mode === 'classroom');
   renderTop();
   const main = $('#main');
-  main.innerHTML = S.view === 'l1' ? viewL1() : S.view === 'l2' ? viewL2() : S.view === 'example' ? viewExample() : viewHome();
+  main.innerHTML = S.view === 'l1' ? viewL1() : S.view === 'l2' ? viewL2() : S.view === 'example' ? viewExample() : S.view === 'c2' ? viewC2() : S.view === 'c3' ? viewC3() : viewHome();
   if (!opts.turn) $$('.turn', main).forEach(e => e.classList.remove('turn'));
   renderModal();
   $$('textarea').forEach(autosize);
@@ -2409,9 +2605,9 @@ function modalPrintMenu() {
   <p class="help">Printing opens your browser’s print dialogue: choose a printer, or “Save as PDF”. Copied content can be pasted into Word or Google Docs.</p>
   <label class="mini-label" for="f_studentName">Name on printed pages (optional)</label>${inp('studentName', { ph: 'Your name' })}
   <h3 class="sub">Level 1 — Learn the Burger</h3><table class="statuses"><tbody>${item('l1-worksheet', 'Completed worksheet')}${item('l1-burger', 'Personalised burger')}${item('l1-final', 'My final version')}${item('l1-recap', 'Complete activity recap (all three)')}</tbody></table>
-  <h3 class="sub">Level 2 — Build Your Own Burger</h3><table class="statuses"><tbody>${item('l2-burger', 'Personalised burger')}${item('blueprint', 'Academic essay blueprint')}${item('portfolio', 'Research and argumentation portfolio')}${item('references', 'APA 7 reference list')}${item('essay', 'Final essay')}${item('project', 'Complete project portfolio')}${item('checklist', 'Self-assessment checklist')}</tbody></table>
-  <h3 class="sub">Example</h3><table class="statuses"><tbody>${item('example', 'Example essay (highlighted)', false)}</tbody></table>
-  ${isTUR() ? `<h3 class="sub">Think, Unthink, Rethink</h3><table class="statuses"><tbody>${item('draft', 'Initial draft')}${item('portfolio', 'Research portfolio')}${item('essay', 'Final essay')}${item('thesis-compare', 'Initial vs. revised thesis comparison')}${item('journey', 'Complete learning journey')}</tbody></table>` : ''}
+  <h3 class="sub">Composition No. 02</h3><table class="statuses"><tbody>${item('c2-notes', 'My essay notes')}${hlDone(S.c2) ? item('c2-essay', 'My highlighted essay') : '<tr><td>My highlighted essay</td><td class="note">highlight every sentence first</td></tr>'}</tbody></table>
+  ${S.ui.l3ok ? `<h3 class="sub">Composition No. 03</h3><table class="statuses"><tbody>${hlDone(S.c3) ? item('c3-essay', 'My highlighted essay') : '<tr><td>My highlighted essay</td><td class="note">highlight every sentence first</td></tr>'}</tbody></table>` : ''}
+  <h3 class="sub">Other</h3><table class="statuses"><tbody>${item('references', 'APA 7 reference list')}${item('example', 'Example essay (highlighted)', false)}</tbody></table>
   <p class="save-warning">Your work is not automatically saved. Print, save as PDF or copy your work before closing the application.</p>`;
 }
 
@@ -2476,9 +2672,10 @@ function pwHash(t) { let x = 5381; for (const c of t) x = ((x * 33) ^ c.charCode
 function tryPassword() {
   const f = $('#pw'); const ok = f && pwHash(f.value.trim().toLowerCase()) === PW_HASH;
   if (!ok) { S.ui.modal.err = true; render(); const g = $('#pw'); if (g) g.focus(); return; }
-  S.ui.l3ok = true; S.ui.modal = null; render(); ACT['open-l3'](null);
+  S.ui.l3ok = true; S.ui.modal = null; go(() => { S.view = 'c3'; });
 }
 function generalDefaults() { const l = S.l2; if (isTUR()) return; if ((!l.wcMin && !l.wcMax) || (l.wcMin === '600' && l.wcMax === '800')) { l.wcMin = '450'; l.wcMax = '550'; } while (l.args.length < 3) l.args.push(newArg()); }
+function hlDone(st) { const s = hlStats(st); return s.total > 0 && s.done === s.total; }
 function l2HasWork() { const l = S.l2; return l.args.length || has(l.rq) || has(l.initialThesis) || has(l.essay.text) || has(l.draft.text); }
 function moveIn(arr, id, dir) { const i = arr.findIndex(x => x.id === id), j = i + dir; if (i < 0 || j < 0 || j >= arr.length) return; [arr[i], arr[j]] = [arr[j], arr[i]]; }
 function moveBefore(arr, id, beforeId) { const i = arr.findIndex(x => x.id === id); if (i < 0 || id === beforeId) return; const [it] = arr.splice(i, 1); const j = arr.findIndex(x => x.id === beforeId); arr.splice(j < 0 ? arr.length : j, 0, it); }
@@ -2498,16 +2695,21 @@ function insertAt(el, text) {
 const ACT = {
   home: () => { S.view = 'home'; S.ui.modal = null; go(() => { }); },
   'open-l1': el => openEdition(el, () => { S.view = 'l1'; }),
-  'open-l2': el => { if (isTUR() && l2HasWork() && !confirm('Your Think, Unthink, Rethink notebook is open. Switch it to a free essay? Your content is kept.')) return; openEdition(el, () => { S.view = 'l2'; S.l2.started = true; if (isTUR()) { S.l2.preset = 'general'; S.l2.step = 'setup'; } generalDefaults(); }); },
-  'open-l3': el => { if (!S.ui.l3ok) { openModal({ type: 'password', err: false }); return; } if (!isTUR() && l2HasWork() && !confirm('Your Build Your Own notebook is open. Switch it to Think, Unthink, Rethink? Your content is kept.')) return; openEdition(el, () => { S.view = 'l2'; S.l2.started = true; if (!isTUR()) { S.l2.preset = 'imd'; S.l2.step = 'setup'; } if ((!S.l2.wcMin && !S.l2.wcMax) || (S.l2.wcMin === '450' && S.l2.wcMax === '550')) { S.l2.wcMin = '600'; S.l2.wcMax = '800'; } }); },
+  'open-l2': el => openEdition(el, () => { S.view = 'c2'; }),
+  'open-l3': el => { if (!S.ui.l3ok) { openModal({ type: 'password', err: false }); return; } openEdition(el, () => { S.view = 'c3'; }); },
   'toggle-mode': () => { S.mode = S.mode === 'classroom' ? 'individual' : 'classroom'; render(); toast(S.mode === 'classroom' ? 'Classroom mode: larger type for projection.' : 'Individual mode.'); },
-  'reset-all': () => { if (!confirmLose('Start over? Both notebooks and the source library will be cleared.')) return; S.l1 = newL1(); S.l2 = newL2(); S.sources = []; S.dirty = false; S.ui = { modal: null, libQ: '', libType: '', libTab: 'library', layerSeen: {}, revealAnswer: false }; S.view = 'home'; go(() => { }); },
+  'reset-all': () => { if (!confirmLose('Start over? Both notebooks and the source library will be cleared.')) return; S.l1 = newL1(); S.l2 = newL2(); S.c2 = newC2(); S.c3 = newC3(); S.sources = []; S.dirty = false; S.ui = { modal: null, libQ: '', libType: '', libTab: 'library', layerSeen: {}, revealAnswer: false, l3ok: S.ui.l3ok }; S.view = 'home'; go(() => { }); },
   'l1-go': el => { const p = +el.dataset.arg; go(() => { S.l1.page = p; S.l1.max = Math.max(S.l1.max, p); S.l1.warn3 = false; }); },
   'l1-next3': () => { if (!l1CanPass3()) { S.l1.warn3 = true; render(); const w = $('.warnline'); if (w) { w.setAttribute('tabindex', '-1'); w.focus(); } return; } go(() => { S.l1.page = 4; S.l1.max = Math.max(S.l1.max, 4); S.l1.warn3 = false; }); },
   'open-ex': () => { S.ui.exFocus = ''; go(() => { S.view = 'example'; }); },
   'ex-focus': el => { S.ui.exFocus = S.ui.exFocus === el.dataset.arg ? '' : el.dataset.arg; render(); },
   'ex-labels': () => { S.ui.exLabels = !S.ui.exLabels; render(); },
   'pw-submit': () => tryPassword(),
+  'c2-go': el => { const p = +el.dataset.arg; go(() => { S.c2.page = p; }); },
+  'c3-go': el => { const p = +el.dataset.arg; go(() => { S.c3.page = p; }); },
+  'hl-brush': el => { S[S.view].brush = el.dataset.arg; render(); },
+  'hl-tags': () => { S.ui.hlTags = !S.ui.hlTags; render(); },
+  'hl-paint': el => { const st = S[S.view], paras = splitEssay(st.essay), sent = (paras[+el.dataset.p] || [])[+el.dataset.s]; if (!sent) return; const k = hlKey(sent); if (!st.brush || st.hl[k] === st.brush) delete st.hl[k]; else st.hl[k] = st.brush; S.dirty = true; render(); },
   'toggle-left': () => { S.ui.showLeft = !S.ui.showLeft; render(); },
   'edit-stmt': () => { S.ui.editStmt = !S.ui.editStmt; render(); const t = document.getElementById(fid('l1.statement')); if (t) t.focus(); },
   'l1-default': () => { S.l1.statement = DEFAULT_STATEMENT; render(); },
@@ -2518,7 +2720,7 @@ const ACT = {
   'new-src-link': el => { const s = newSource('journal'); S.sources.push(s); getPath(el.dataset.path).sourceIds.push(s.id); S.dirty = true; openModal({ type: 'sources', edit: s.id, returnTo: true }); },
   insert: el => { const t = document.getElementById(el.dataset.target); if (t) insertAt(t, el.dataset.text); },
   'reveal-answer': () => { S.ui.revealAnswer = true; render(); },
-  print: el => { printDoc(el.dataset.kind, el.dataset.arg); },
+  print: el => { const k = el.dataset.kind; if ((k === 'c2-essay' && !hlDone(S.c2)) || (k === 'c3-essay' && !hlDone(S.c3))) { toast('Highlight every sentence before printing.'); return; } printDoc(k, el.dataset.arg); },
   copy: el => copyDoc(el.dataset.kind, el.dataset.arg),
   'copy-text': el => { if (el.dataset.html && el.dataset.id && srcById(el.dataset.id)) copyRich(buildRef(srcById(el.dataset.id)), 'Reference copied'); else copyPlain(el.dataset.text, 'Copied: ' + el.dataset.text.slice(0, 60)); },
   transfer: () => { transferL1(); S.ui.modal = null; go(() => { }); toast('Level 1 transferred. Review each section.'); },
@@ -2599,6 +2801,7 @@ document.addEventListener('change', e => {
   if (t.dataset.rr !== undefined || t.type === 'radio' && /mode$/.test(t.dataset.bind)) render(); else refreshLive();
 });
 document.addEventListener('keydown', e => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('hl-sent')) { e.preventDefault(); ACT['hl-paint'](e.target); const k = '[data-p="' + e.target.dataset.p + '"][data-s="' + e.target.dataset.s + '"]'; const n = $('.hl-sent' + k); if (n) n.focus(); return; }
   if (e.key === 'Enter' && e.target.id === 'pw') { e.preventDefault(); tryPassword(); return; }
   if (e.key === 'Escape' && S.ui.modal) { e.preventDefault(); closeModal(); return; }
   const t = e.target;

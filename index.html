@@ -8,11 +8,9 @@
 <style>
 :root{
   --ink:#171717; --paper:#FAF9F4; --grey:#B8C2C7; --red:#B63A3A;
-  --line:rgba(184,194,199,.42); --soft:#5d5d5a; --white:#fffefb;
+  --line:rgba(184,194,199,.22); --soft:#5d5d5a; --white:#fffefb;
   --sans:"Helvetica Neue",Helvetica,Arial,"Nimbus Sans","Liberation Sans",sans-serif;
-  --read:"Iowan Old Style","Charter","Bitstream Charter","Georgia","Cambria",serif;
-  --hand:"Bradley Hand","Segoe Print","Chalkboard SE","Noteworthy","Marker Felt","Comic Neue","Ink Free",cursive;
-  --mono:"Courier New","Courier",ui-monospace,Menlo,monospace;
+  --read:var(--sans); --hand:var(--sans); --mono:var(--sans);
   --lh:1.9rem; --margin:4.2rem;
 }
 *{box-sizing:border-box}
@@ -60,8 +58,8 @@ main{max-width:1400px;margin:0 auto;padding:1.2rem 1rem 2rem}
 .sheet{position:relative;max-width:980px;margin:0 auto;background:var(--paper);
   background-image:linear-gradient(to bottom,transparent calc(var(--lh) - 1px),var(--line) calc(var(--lh) - 1px),var(--line) var(--lh));
   background-size:100% var(--lh);background-position:0 1.1rem;
-  padding:1.6rem 2rem 2.4rem calc(var(--margin) + 1.3rem);border:1px solid #e4e2d9;min-height:70vh}
-.sheet::before{content:"";position:absolute;top:0;bottom:0;left:var(--margin);border-left:1.5px solid var(--red);opacity:.85}
+  padding:1.6rem 2.2rem 2.4rem calc(var(--margin) + 1.6rem);min-height:70vh}
+.sheet::before{content:"";position:absolute;top:0;bottom:0;left:var(--margin);border-left:1.5px solid var(--red);opacity:.55}
 .sheet.wide{max-width:none}
 .entry-no{font-family:var(--mono);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
 .kicker{font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin:0 0 .4rem}
@@ -70,7 +68,7 @@ h2.q{font-family:var(--sans);font-weight:800;font-size:clamp(1.25rem,2.4vw,1.65r
 h3.sub{font-family:var(--sans);font-weight:800;font-size:1.05rem;margin:1.6rem 0 .35rem;letter-spacing:-.005em}
 .qlabel{display:block;font-family:var(--sans);font-weight:800;font-size:1.06rem;margin:1.5rem 0 .3rem}
 .qletter{font-family:var(--mono);font-weight:400;font-size:.78rem;letter-spacing:.1em;margin-right:.5rem;color:var(--soft)}
-.help{font-size:.95rem;color:#3c3c3a;margin:.1rem 0 .45rem;font-style:italic}
+.help{font-size:.9rem;color:#55554f;margin:.1rem 0 .45rem}
 .prose{max-width:62ch}
 .prose p{margin:.4rem 0}
 hr.rule{border:0;border-top:1.5px solid var(--ink);margin:2rem 0}
@@ -98,7 +96,7 @@ hr.thin{border:0;border-top:1px solid var(--grey);margin:1.5rem 0}
 
 /* fields */
 textarea,input[type=text],input[type=number],input[type=date],input[type=search],select{
-  width:100%;background:rgba(255,255,255,.55);border:0;border-bottom:1.5px solid var(--ink);padding:.45rem .5rem;font-family:var(--read);font-size:1.05rem;line-height:1.6;border-radius:0}
+  width:100%;background:#fff;border:1px solid #dcdcd5;border-bottom:1.5px solid var(--ink);padding:.55rem .7rem;font-family:var(--sans);font-size:1.02rem;line-height:1.5;border-radius:2px}
 textarea{resize:vertical;min-height:2.6rem;display:block}
 textarea:focus,input:focus,select:focus{background:var(--white);outline:2px solid var(--ink);outline-offset:1px}
 select{font-family:var(--sans);font-size:.92rem;cursor:pointer;padding:.45rem .3rem}
@@ -119,8 +117,8 @@ input::placeholder,textarea::placeholder{color:#7b7d7e;font-style:italic}
 .opt.left span{text-align:left;font-weight:700}
 .opt small{display:block;font-family:var(--read);font-weight:400;font-size:.88rem;margin-top:.25rem}
 .chips{display:flex;flex-wrap:wrap;gap:.35rem;margin:.3rem 0 .5rem}
-.chip{font-family:var(--read);font-style:italic;font-size:.9rem;border:1px dashed var(--ink);background:none;padding:.22rem .55rem;cursor:pointer}
-.chip:hover{background:var(--ink);color:var(--paper);font-style:normal}
+.chip{font-size:.82rem;border:1px solid #d6d9d6;background:#fff;color:#3a3a38;padding:.32rem .75rem;border-radius:999px;cursor:pointer;transition:all .12s}
+.chip:hover,.chip:focus-visible{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 
 /* bullet lists */
 .bl{margin:.2rem 0 .6rem}
@@ -131,7 +129,7 @@ input::placeholder,textarea::placeholder{color:#7b7d7e;font-style:italic}
 .bl-add{font-family:var(--sans);font-size:.7rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;background:none;border:0;border-bottom:1px solid var(--ink);padding:.2rem 0;margin:.2rem 0 0 1.5rem;cursor:pointer}
 
 /* marginal notes */
-.note{font-family:var(--hand);color:var(--red);font-size:1.02rem;line-height:1.35;transform:rotate(-1.2deg);display:inline-block;margin:.3rem 0}
+.note{color:var(--red);font-size:.9rem;font-weight:600;line-height:1.35;display:inline-block;margin:.2rem 0}
 .notes{display:flex;flex-wrap:wrap;gap:.2rem 1.1rem;margin:.4rem 0}
 .notes .note::before{content:"\2192\00a0"}
 .pencil{font-family:var(--hand);color:#3c3c3a;font-size:1rem;line-height:1.35}
@@ -381,48 +379,307 @@ table.map td:last-child{font-family:var(--hand);color:var(--red);font-size:1.12r
 }
 
 /* ---------- print ---------- */
-@page{size:A4 portrait;margin:16mm 14mm 18mm 22mm;
-  @bottom-right{content:"Page " counter(page);font-family:"Courier New",monospace;font-size:8pt}
-  @bottom-left{content:"The Burger Machine";font-family:"Courier New",monospace;font-size:8pt}}
-@media print{
-  body{background:#fff;font-size:10.5pt}
-  body>*:not(#print-root):not(#defs){display:none!important}
-  #print-root{display:block!important}
-  .pmargin{position:fixed;top:-16mm;bottom:-18mm;left:-9mm;border-left:.6pt solid #B63A3A}
-  *{animation:none!important;transition:none!important}
-}
-.pdoc{font-family:var(--read);color:#000;line-height:1.5;font-size:10.5pt}
-.pdoc+.pdoc{break-before:page}
-.pdoc .phead{border-bottom:1.5pt solid #000;padding-bottom:4mm;margin-bottom:5mm}
-.pdoc .pkicker{font-family:var(--mono);font-size:8pt;letter-spacing:.14em;text-transform:uppercase;margin:0}
-.pdoc h1{font-family:var(--sans);font-weight:900;font-size:24pt;line-height:1;letter-spacing:-.02em;margin:2mm 0 3mm}
-.pdoc .pmeta{font-family:var(--mono);font-size:8.5pt;display:flex;gap:10mm}
-.pdoc h2{font-family:var(--sans);font-weight:900;font-size:13pt;margin:6mm 0 2mm;break-after:avoid;border-top:1pt solid #000;padding-top:2mm}
-.pdoc h3{font-family:var(--sans);font-weight:800;font-size:11pt;margin:4mm 0 1mm;break-after:avoid}
-.pdoc h4{font-family:var(--sans);font-weight:700;font-size:9.5pt;text-transform:uppercase;letter-spacing:.04em;margin:3mm 0 .5mm;break-after:avoid}
-.pdoc p{margin:1mm 0 2mm;white-space:pre-wrap}
-.pdoc ul{margin:.5mm 0 2mm;padding-left:6mm}
-.pdoc li{margin:.4mm 0}
-.pdoc .pblock{break-inside:avoid;page-break-inside:avoid}
-.pdoc .gap{color:#B63A3A;font-family:var(--hand)}
-.pdoc .ref{padding-left:12.7mm;text-indent:-12.7mm;margin:0 0 2mm;line-height:1.7}
-.pdoc .pnote{font-family:var(--hand);color:#B63A3A}
-.pdoc .playr{display:grid;grid-template-columns:52mm 1fr;gap:6mm;align-items:start;margin:0 0 4mm;break-inside:avoid}
-.pdoc .playr.att{margin-left:10mm}
-.pdoc .layer-svg .ink{stroke:#000}
-.pdoc .layer-svg .fill-grey{fill:#d9dee0}
-.pdoc table{border-collapse:collapse;width:100%}
-.pdoc td,.pdoc th{border-bottom:.6pt solid #000;padding:1.5mm 1mm;text-align:left;vertical-align:top}
-.pdoc .essay p{text-indent:12.7mm;line-height:1.9;margin:0}
-.pdoc .box{border:.8pt solid #000;padding:2.5mm 3mm;margin:2mm 0}
-.pdoc .cmp{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
-.pdoc .tick{font-family:var(--mono)}
 @media (max-width:600px){
   .brand span{display:none}
   .topbar{padding:.35rem .6rem;gap:.2rem}
   .tl{padding:.3rem .4rem;font-size:.64rem;letter-spacing:.05em}
   .tab{font-size:.66rem;padding:.35rem .4rem}
 }
+
+/* ---------- v2: calmer layout ---------- */
+.title{margin-bottom:.6rem!important}
+.lead{font-size:1.08rem;color:#45453f;margin:.2rem 0 1.2rem;max-width:52ch}
+.qf{margin:1.5rem 0 .4rem}
+.qf .qlabel,.field .qlabel{font-size:1.05rem;margin:0 0 .4rem}
+.qf .chips{margin:.45rem 0 0}
+.opt-tag{font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#8a8f91;margin-left:.3rem}
+.headline{align-items:center}
+.entry-no{font-weight:700;color:#6b6f70;font-size:.72rem}
+.dots{display:flex;gap:.25rem;flex-wrap:wrap}
+.dot-tab{display:flex;align-items:center;gap:.35rem;border:0;background:none;padding:.3rem .5rem;cursor:pointer;font-size:.78rem;color:#6b6f70;border-radius:999px}
+.dot-tab b{display:inline-grid;place-items:center;width:1.45rem;height:1.45rem;border:1.5px solid currentColor;border-radius:50%;font-size:.72rem}
+.dot-tab[aria-current="step"]{color:var(--ink);font-weight:700}
+.dot-tab[aria-current="step"] b{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.dot-tab[disabled]{opacity:.35;cursor:default}
+.dot-tab:not([disabled]):hover{color:var(--ink)}
+.big-statement{max-width:24ch;margin-top:1.4rem!important}
+.stmt-edit{margin:1.2rem 0;max-width:640px}
+.l1wrap{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:1.5rem;max-width:1180px;margin:0 auto;align-items:start}
+.l1wrap.full{grid-template-columns:1fr;max-width:980px}
+.l1wrap .sheet{max-width:none;width:100%}
+.l1side{position:sticky;top:5rem;padding-top:3.5rem}
+.side-lbl{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6b6f70;margin:0 0 .5rem}
+.options.four .opt span,.options.three .opt span{font-size:.95rem;padding:.75rem .6rem}
+.options.pills{grid-template-columns:repeat(3,1fr)}
+.options.pills .opt span{font-weight:600;font-size:.95rem;text-align:left}
+.options.pills small{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;margin:0 0 .25rem;font-weight:700}
+.modes{display:flex;gap:.4rem;flex-wrap:wrap;margin:.6rem 0 1rem;border:0;padding:0}
+.modes.small{margin:0 0 .4rem}
+.pill{position:relative}
+.pill input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.pill span{display:inline-block;border:1.5px solid var(--ink);border-radius:999px;padding:.38rem .9rem;font-size:.85rem;font-weight:600}
+.pill input:checked+span{background:var(--ink);color:var(--paper)}
+.pill input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+.tags{display:flex;flex-wrap:wrap;gap:.35rem;margin:.6rem 0 1rem}
+.tags span{font-size:.75rem;font-weight:600;border:1px solid var(--grey);border-radius:999px;padding:.18rem .6rem;color:#55554f}
+.mini-details{margin:1.2rem 0;border-top:1px solid #dcdcd5;padding-top:.6rem}
+.mini-details>summary{cursor:pointer;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#55554f}
+.actions{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.6rem 0}
+.mapbox{margin:1.4rem 0}
+.mapbox summary{cursor:pointer;font-weight:700}
+.wc-row input{width:6.5rem}
+.ev-row{display:grid;grid-template-columns:minmax(0,1fr) 5.5rem 5.5rem auto;gap:.4rem;align-items:center;margin-bottom:.4rem}
+.ev-row select,.ev-row input{padding:.4rem .5rem;font-size:.9rem}
+.evidence{border:0;border-left:3px solid var(--grey);background:none;padding:.3rem 0 .4rem .9rem;margin:.6rem 0}
+.peel-sec{margin:1.1rem 0}
+.peel-sec h3.sub{margin:0 0 .3rem;font-size:1rem}
+.arg-card{border:1.5px solid var(--ink);background:#fffefa}
+.arg-head{border-bottom:1px solid #dcdcd5}
+.arg-head input{border:0;background:transparent;font-size:1.1rem;font-weight:800;padding:.3rem .4rem}
+.arg-head .icon-btn{border-color:#dcdcd5;width:1.85rem;height:1.85rem}
+.counter-box{border:1px dashed var(--ink);background:none}
+.side-note{display:block;margin:.25rem 0}
+.side .progress-meter{margin:.8rem 0 .6rem;color:#55554f}
+.bl-item .icon-btn{opacity:.35}
+.bl-item:hover .icon-btn,.bl-item .icon-btn:focus-visible{opacity:1}
+.bl-add{border:0;color:#55554f;font-size:.72rem;margin:.1rem 0 0 1.5rem}
+.bl-add:hover{color:var(--ink);text-decoration:underline}
+.recall{border-left:3px solid var(--red);font-size:.98rem;background:#fff;padding:.5rem .8rem}
+.checkpoint{border-radius:999px;font-size:.8rem;padding:.25rem .8rem}
+.label .tur{font-family:var(--sans);font-style:italic;font-weight:600}
+.reveal-layer .term{font-family:var(--sans);font-weight:800;font-size:1.05rem;letter-spacing:.02em;text-transform:uppercase}
+.def,.final-a,table.map td:last-child,.mb-lbl,.bl-layer .meta .kind,.pencil{font-family:var(--sans)}
+table.map td:last-child{font-weight:700;font-size:1rem}
+.final-a{font-weight:800;transform:none}
+.reveal-layer dd{color:#2a2a28}
+.home-side .tagline{margin-top:1rem}
+.save-warning{font-size:.82rem}
+@media (max-width:1100px){.l1wrap{grid-template-columns:1fr}.l1side{display:none}}
+@media (max-width:860px){.options.pills{grid-template-columns:1fr}.ev-row{grid-template-columns:1fr 1fr}.ev-row select:first-child{grid-column:1/-1}}
+.l2dots{margin:.6rem 0 0;padding-bottom:.6rem;border-bottom:1px solid #dcdcd5}
+.l2dots .dot-tab span{display:none}
+.l2dots .dot-tab[aria-current="step"] span{display:inline}
+.l2dots .dot-tab:hover span{display:inline}
+.dot-tab.st2-done b{background:var(--grey);border-color:var(--grey);color:var(--ink)}
+.dot-tab.st2-att b{border-color:var(--red);color:var(--red)}
+.dot-tab.st2-prog b{border-style:dashed}
+
+/* ---------- v3: open notebook spread ---------- */
+main{max-width:1500px;padding:1.4rem 1rem 2.4rem}
+.spread{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);max-width:1460px;margin:0 auto;background:var(--paper);border:1px solid #d6d3c9;box-shadow:0 2px 0 #e7e4da,0 4px 0 #dedbd0,0 18px 40px -22px rgba(23,23,23,.35);position:relative;animation:spreadOpen .6s cubic-bezier(.2,.7,.2,1) both}
+.spread.writing{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+@keyframes spreadOpen{from{opacity:0;transform:perspective(2200px) rotateY(-10deg) scale(.985)}to{opacity:1;transform:none}}
+.page{position:relative;min-height:82vh;padding:2.2rem 2.4rem 3.4rem calc(var(--margin) + 1.4rem);
+  background-color:var(--paper);background-image:linear-gradient(to bottom,transparent calc(1.9rem - 1px),rgba(184,194,199,.26) calc(1.9rem - 1px),rgba(184,194,199,.26) 1.9rem);background-size:100% 1.9rem;background-position:0 1.2rem}
+.page::before{content:"";position:absolute;top:0;bottom:0;left:var(--margin);border-left:1.5px solid var(--red);opacity:.5}
+.page.left{border-right:1px solid #cfccc1;box-shadow:inset -18px 0 22px -20px rgba(23,23,23,.28)}
+.page.right{box-shadow:inset 18px 0 22px -20px rgba(23,23,23,.28);border:0;max-width:none;min-height:82vh}
+.spread .sheet::before{opacity:.5}
+.left-inner{position:sticky;top:4.6rem;max-height:calc(100vh - 6rem);overflow:auto;padding-right:.4rem;scrollbar-width:thin}
+.left-toggle{display:none}
+.folio{position:absolute;bottom:1rem;font-size:.72rem;font-weight:700;color:#8a8f91;letter-spacing:.1em}
+.page.left .folio{left:calc(var(--margin) + 1.4rem)}.page.right .folio{right:2.4rem}
+.page.right.turn{animation:pageTurn .5s cubic-bezier(.3,.7,.2,1) both;transform-origin:left center}
+@keyframes pageTurn{from{opacity:0;transform:perspective(1800px) rotateY(14deg)}to{opacity:1;transform:none}}
+/* writing directly on the lines */
+.page textarea:not(.essay-area){background-color:transparent;border:0;border-radius:0;box-shadow:none;padding:0 .25rem;font-size:1.06rem;line-height:1.9rem;min-height:1.9rem;
+  background-image:linear-gradient(to bottom,transparent calc(1.9rem - 1px),#b9c1c5 calc(1.9rem - 1px),#b9c1c5 1.9rem);background-size:100% 1.9rem;background-attachment:local}
+.page input[type=text],.page input[type=number],.page input[type=search],.page input[type=date]{background:transparent;border:0;border-bottom:1px solid #b9c1c5;border-radius:0;padding:.3rem .25rem;font-size:1.02rem}
+.page select{background:transparent;border:0;border-bottom:1px solid #b9c1c5;border-radius:0}
+.page textarea:focus,.page input:focus,.page select:focus{outline:none;background-color:rgba(255,255,255,.65);box-shadow:inset 3px 0 0 var(--red)}
+.page .essay-area{border:0;min-height:62vh;font-size:1.1rem;line-height:1.9rem;background-size:100% 1.9rem;background-image:linear-gradient(to bottom,transparent calc(1.9rem - 1px),#b9c1c5 calc(1.9rem - 1px),#b9c1c5 1.9rem);padding:0 .25rem}
+.page .essay-area:focus{box-shadow:inset 3px 0 0 var(--red)}
+.page .ws-title{font-size:1.5rem;font-weight:900;border-bottom:1.5px solid var(--ink)}
+.bl-item{grid-template-columns:1rem 1fr 1.6rem}
+.bl-item .dot{line-height:1.9rem}
+.loc-row{gap:.5rem;align-items:end;margin:.6rem 0}.loc-row select{width:auto}.loc-row input{width:7rem}
+.research{margin:1.6rem 0 .2rem;gap:.5rem}
+.minisrc{background:#fff;border:1px solid #d6d3c9}
+.minisrc::before{display:none}
+.minisrc input,.minisrc select{background:#fff!important}
+/* left page = what's been written */
+.nb-question{font-weight:900;font-size:1.35rem;line-height:1.15;letter-spacing:-.01em;margin:.2rem 0 1.1rem}
+.nb-entry{position:relative;padding:.1rem 0 .5rem 2.1rem;margin:0 0 .5rem;min-height:1.9rem}
+.nb-entry .nb-n{position:absolute;left:0;top:.2rem;font-size:.7rem;font-weight:800;color:var(--red)}
+.nb-entry h4{margin:0;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#6b6f70;line-height:1.9rem}
+.nb-entry p,.nb-entry ol{margin:0;font-size:1rem;line-height:1.9rem}
+.nb-entry ol{padding-left:1.1rem}
+.nb-entry.empty h4{color:#b2b7b8}
+.nb-blank{height:1.9rem;border-bottom:1.5px dotted #c5cbcd;width:70%}
+.nb-strike{text-decoration:line-through;color:#8a8f91}
+.nb-burger{margin:1rem auto .5rem;max-width:300px}
+.nb-burger .mini-burger{gap:6px}
+.side-note{font-size:.85rem}
+.reveal-layer.compact{grid-template-columns:90px 1fr;gap:.8rem;margin-bottom:1rem}
+.reveal-layer.compact dl{font-size:.92rem}
+.reveal-layer.compact dt{margin-top:.2rem}
+.page.left .reveal-layer{grid-template-columns:110px 1fr;gap:1rem}
+.page.left .burger-big .bl-layer{grid-template-columns:120px 1fr;gap:.9rem}
+.page.left .outline{font-size:.95rem}
+.recall .lbl{display:block}
+@media (max-width:1000px){
+  .spread,.spread.writing{grid-template-columns:1fr}
+  .page{min-height:0;padding:1.4rem 1rem 2.6rem calc(var(--margin) + .9rem)}
+  .page.left{border-right:0;border-bottom:1px solid #cfccc1;box-shadow:none;padding-bottom:1rem}
+  .page.right{box-shadow:none}
+  .left-toggle{display:inline-block;border:0;background:none;font-weight:700;font-size:.8rem;text-decoration:underline;cursor:pointer;padding:0}
+  .left-inner{display:none;position:static;max-height:none}
+  .spread.show-left .left-inner{display:block;margin-top:1rem}
+  .page.left .folio{display:none}
+}
+
+
+
+/* ---------- v4: radio themes ---------- */
+.options.themes{grid-template-columns:repeat(2,1fr)}
+@media (max-width:860px){.options.themes{grid-template-columns:1fr}}
+
+/* =========================================================
+   PRINT — notebook pages. 7 mm ruling; every text line sits on a rule.
+   ========================================================= */
+@page{size:A4 portrait;margin:12mm 12mm 14mm 12mm;
+  @bottom-center{content:"— " counter(page) " —";font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:7.5pt;color:#777}}
+@media print{
+  html,body{background:transparent!important}
+  body>*:not(#print-root):not(#defs){display:none!important}
+  #print-root{display:block!important}
+  *{animation:none!important;transition:none!important}
+}
+.pbg{position:fixed;top:0;left:0;right:0;bottom:0;z-index:0;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pbg::before{content:"";position:absolute;top:0;bottom:0;left:15.6mm;border-left:.3mm solid #c97a7a}
+.pbg i{display:block;height:7mm;border-bottom:.22mm solid #c3ccd0;box-sizing:border-box}
+.pbg i:first-child{height:5.2mm}
+.pdoc{position:relative;z-index:1;--r:7mm;font-family:var(--sans);font-size:10pt;line-height:var(--r);color:#111;padding:0 4mm 0 21mm;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pdoc *{margin:0;padding:0}
+.pdoc p,.pdoc li,.pdoc h1,.pdoc h2,.pdoc h3{line-height:var(--r)}
+.pdoc b{font-weight:700}
+/* cover label — like the cream label of a composition book */
+.pdoc .plabel{background:#fff;margin:var(--r) 0 calc(2 * var(--r)) 0;padding:0 6mm;width:128mm;
+  box-shadow:inset 0 0 0 .7pt #111,0 0 0 2.2mm #fff,0 0 0 2.6mm #111}
+.pdoc .pk{font-size:7pt;font-weight:800;letter-spacing:.24em;text-transform:uppercase}
+.pdoc .pk2{font-size:7pt;letter-spacing:.12em;text-transform:uppercase;color:#555;margin-top:calc(-1 * var(--r) / 2);height:calc(var(--r) / 2);line-height:calc(var(--r) / 2)}
+.pdoc .plabel h1{font-size:22pt;font-weight:900;letter-spacing:-.02em;line-height:calc(2 * var(--r))}
+.pdoc .psub{font-size:10.5pt;font-weight:700}
+.pdoc .pmeta{display:grid;grid-template-columns:1.4fr 1fr;gap:6mm}
+.pdoc .pmeta p{font-size:10pt;box-shadow:inset 0 -.6pt 0 #111}
+.pdoc .pmeta span{font-size:6.5pt;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#666;margin-right:3mm}
+/* sections */
+.pdoc .psec{margin-top:var(--r)}
+.pdoc .psec>h2{font-size:13.5pt;font-weight:900;letter-spacing:-.01em;break-after:avoid}
+.pdoc .pn{display:inline-block;min-width:9mm;font-size:8pt;font-weight:800;color:#B63A3A;letter-spacing:.06em}
+.pdoc .qa{break-inside:auto}
+.pdoc .e{display:grid;grid-template-columns:46mm 1fr;column-gap:4mm;break-inside:avoid}
+.pdoc .e-l{font-size:7pt;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#555;line-height:var(--r)}
+.pdoc .e-v{font-size:10pt}
+.pdoc .qa.key .e-v{font-size:10.5pt}
+.pdoc ul{list-style:none}
+.pdoc li{position:relative;padding-left:4mm}
+.pdoc li::before{content:"–";position:absolute;left:0;color:#888}
+.pdoc .pl{display:inline-block;width:4.2mm;line-height:4mm;text-align:center;font-size:7pt;font-weight:900;color:#fff;background:#111;margin-right:2mm;vertical-align:.2mm}
+.pdoc .ek{font-size:7pt;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#666}
+.pdoc .gap{color:#B63A3A;font-style:italic;font-size:9pt}
+.pdoc .arg-blk{margin-top:var(--r);break-inside:avoid}
+.pdoc .arg-blk h3{font-size:11pt;font-weight:900}
+.pdoc .an{display:inline-block;min-width:9mm;font-size:8pt;font-weight:800;color:#B63A3A}
+.pdoc .sub-h{font-size:7pt;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#B63A3A;margin-left:50mm}
+/* burger layers: drawings exactly two lines high */
+.pdoc .lay{display:grid;grid-template-columns:38mm 1fr;column-gap:4mm;margin-top:var(--r);break-inside:avoid}
+.pdoc .lay.att{margin-left:8mm}
+.pdoc .lay .shape{height:calc(2 * var(--r));display:flex;align-items:flex-end}
+.pdoc .lay .shape svg{height:calc(2 * var(--r) - 2mm);width:auto;max-width:100%}
+.pdoc .lay .ink{stroke:#111}
+.pdoc .lay .fill-grey{fill:#dfe4e6}
+.pdoc .lay .fill-paper{fill:#fff}
+.pdoc .lay-t{font-size:10.5pt;font-weight:900;text-transform:uppercase;letter-spacing:.04em;color:#B63A3A}
+.pdoc .lay .e{grid-template-columns:30mm 1fr}
+.pdoc .pull{margin-top:var(--r);font-weight:900;font-size:11pt}
+/* text pages */
+.pdoc .essay p{font-size:10.5pt;text-indent:8mm;text-align:left}
+.pdoc .essay.plain p{text-indent:0}
+.pdoc .small{font-size:7.5pt;color:#666}
+.pdoc .ref{padding-left:10mm;text-indent:-10mm;font-size:9.5pt}
+.pdoc .refs-page{break-before:page}
+.pdoc .ref-h{text-align:center;font-size:12pt;font-weight:900;margin-bottom:var(--r)}
+.pdoc .lib-e{break-inside:avoid}
+.pdoc .lib-m{font-size:7.5pt;color:#555;padding-left:10mm}
+.pdoc .todo{columns:2;column-gap:8mm;font-size:8.5pt}
+.pdoc .todo.one{columns:1;font-size:10pt}
+.pdoc .todo p{break-inside:avoid}
+.pdoc .blank{height:calc(7 * var(--r))}
+.pdoc .cmp{display:grid;grid-template-columns:1fr 1fr;column-gap:8mm;margin-bottom:var(--r)}
+.pdoc .toc{margin-bottom:var(--r)}
+.pdoc .toc p{font-weight:700}
+.pdoc .part{break-before:page}
+.pdoc .toc + .part{break-before:auto;margin-top:var(--r)}
+.pdoc .part-n{font-size:7pt;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#B63A3A}
+.pdoc .part-t{font-size:20pt;font-weight:900;letter-spacing:-.02em;line-height:calc(2 * var(--r))}
+.pdoc .pend{margin-top:calc(2 * var(--r));text-align:center;font-size:7.5pt;letter-spacing:.2em;color:#999}
+.pdoc .pn,.pdoc .an,.pdoc .pl,.pdoc .gap,.pdoc .ek,.pdoc span,.pdoc i,.pdoc b,.pdoc code{line-height:1}
+.pdoc .plabel{width:150mm}
+.pdoc .pk{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.editions{grid-template-columns:repeat(3,1fr);gap:.8rem}
+.edition{aspect-ratio:3/4.2}
+.edition .elabel{left:16%;right:6%;top:12%;padding:.6rem .6rem}
+.elabel .nm{font-size:clamp(.95rem,1.5vw,1.2rem)}
+.elabel .ds{font-size:.78rem}
+@media (max-width:860px){.editions{grid-template-columns:1fr 1fr 1fr}}
+@media (max-width:560px){.editions{grid-template-columns:1fr}.edition{aspect-ratio:auto;min-height:11rem}}
+
+/* ---------- v5: example essay, writing boxes ---------- */
+.hl-hook{background:#e3e8eb}
+.hl-context{background:#eef1f2}
+.hl-thesis{background:#f2cccc}
+.hl-roadmap{background:#dde4e8}
+.hl-point{background:#f5e7a3}
+.hl-evidence{background:#cde0ef}
+.hl-explanation{background:#d5e9cf}
+.hl-link{background:#e1d8ef}
+.hl-concession{background:#f6dbc2}
+.hl-rebuttal{background:#efc8d8}
+.hl-restate{background:#f6dede}
+.hl-synthesis{background:#e3e8eb}
+.hl-closing{background:#eef1f2}
+.hl-transition{background:transparent}
+.hl{padding:.12em 0;-webkit-box-decoration-break:clone;box-decoration-break:clone;-webkit-print-color-adjust:exact;print-color-adjust:exact;transition:opacity .2s}
+.hl-thesis{font-weight:700;box-shadow:inset 0 -2px 0 var(--red)}
+.hl-transition{font-weight:800;text-decoration:underline dotted;text-underline-offset:3px}
+.hl-tag{display:inline-block;font-size:.58rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:.05rem .3rem;margin:0 .3rem 0 .15rem;vertical-align:.15em;line-height:1.2;font-style:normal;text-decoration:none}
+.ex-essay{margin-top:1.4rem;font-size:1.06rem;line-height:1.95rem}
+.ex-title{font-size:1.5rem;font-weight:900;letter-spacing:-.01em;margin:0 0 .6rem}
+.ex-para{margin:0 0 1.2rem}
+.ex-part{font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:0}
+.ex-text{margin:0}
+.ex-refh{font-size:1rem;font-weight:900;margin:1.6rem 0 .3rem}
+.ex-essay .ref{font-size:.92rem;line-height:1.6;padding-left:2rem;text-indent:-2rem}
+.ex-essay.focus .hl{opacity:.22}
+.ex-essay.focus-hook .hl-hook,.ex-essay.focus-context .hl-context,.ex-essay.focus-thesis .hl-thesis,.ex-essay.focus-roadmap .hl-roadmap,.ex-essay.focus-point .hl-point,.ex-essay.focus-evidence .hl-evidence,.ex-essay.focus-explanation .hl-explanation,.ex-essay.focus-link .hl-link,.ex-essay.focus-concession .hl-concession,.ex-essay.focus-rebuttal .hl-rebuttal,.ex-essay.focus-restate .hl-restate,.ex-essay.focus-synthesis .hl-synthesis,.ex-essay.focus-closing .hl-closing,.ex-essay.focus-transition .hl-transition{opacity:1}
+.ex-g{font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#6b6f70;margin:1.1rem 0 .3rem}
+.ex-key{display:grid;grid-template-columns:1.6rem 1fr;column-gap:.6rem;align-items:start;width:100%;text-align:left;background:none;border:0;border-radius:4px;padding:.35rem .4rem;cursor:pointer;font-size:.9rem}
+.ex-key b{font-size:.92rem}
+.ex-key span:last-child{grid-column:2;color:#55554f;font-size:.82rem;line-height:1.3}
+.ex-key:hover,.ex-key.on{background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.sw{display:inline-block;width:1.3rem;height:1.3rem;border:1px solid #bbb;grid-row:span 2}
+.sw.hl-transition{background:#fff;border:1.5px dotted var(--ink)}
+.sw.hl-thesis{box-shadow:inset 0 -3px 0 var(--red)}
+.small-note{font-size:.82rem;color:#6b6f70;margin-top:1.4rem}
+.ex-btn{margin:0 0 1rem}
+.wbox{margin:1.6rem 0 .6rem}
+.wbox .qlabel{margin:0}
+.hint{font-size:.82rem;color:#6b6f70;margin:.1rem 0 .4rem;letter-spacing:.02em}
+.page textarea.wbox-area{min-height:9.5rem}
+/* print: example */
+.pdoc .ex-legend{display:flex;flex-wrap:wrap;column-gap:5mm;font-size:7.5pt;margin-bottom:var(--r)}
+.pdoc .ex-legend .lg{display:inline-flex;align-items:center;gap:1.5mm;line-height:var(--r)}
+.pdoc .ex-legend .sw{width:3.5mm;height:3.5mm;border:.3pt solid #999}
+.pdoc .ex-essay{font-size:10pt;line-height:var(--r);margin:0}
+.pdoc .ex-title{font-size:13pt;line-height:var(--r);margin:0 0 var(--r)}
+.pdoc .ex-para{margin:0 0 var(--r)}
+.pdoc .ex-part{font-size:7pt;line-height:var(--r)}
+.pdoc .ex-refh{font-size:11pt;line-height:var(--r);margin:0}
+.pdoc .ex-essay .ref{font-size:9.5pt;line-height:var(--r);padding-left:10mm;text-indent:-10mm}
+.pdoc .hl{padding:0;line-height:1}
+.pdoc .hl-tag{font-size:5.5pt;line-height:1;padding:.2mm .8mm}
 
 .options.three{grid-template-columns:repeat(3,1fr)}
 @media (max-width:860px){.options.three{grid-template-columns:1fr}}
@@ -480,8 +737,8 @@ const MONTHS = ['January','February','March','April','May','June','July','August
 const todayStr = () => { const d = new Date(); return `${pad2(d.getDate())}/${pad2(d.getMonth() + 1)}/${d.getFullYear()}`; };
 
 const DEFAULT_STATEMENT = 'Universities should encourage the use of AI rather than restrict it.';
-const TOPICS_IMD = ['International business missions','International prospecting','Networking','Market research','Intercultural communication','Teamwork','Artificial intelligence','Experiential learning'];
-const TOPICS_MKT = ['Marketing education','Theory versus practice','Artificial intelligence','Creativity','Marketing ethics','Sustainability','Employability','Consumer behaviour','Digital marketing'];
+const THEMES = { imd: ['International context', 'Teamwork', 'Intercultural communication', 'Market research'], mkt: ['Employability', 'Artificial intelligence (AI)', 'Creativity', 'Sustainability', 'Theory vs practice'] };
+const PROG = { imd: 'IMD', mkt: 'Marketing' };
 
 function emptySrcDraft() { return { stype: 'journal', atype: 'individual', family: '', given: '', corp: '', year: '', title: '', container: '', url: '' }; }
 function newL1() {
@@ -490,7 +747,7 @@ function newL1() {
     opinion: '', ownPosition: '', why: '', reasons: ['', '', ''], investigate: [false, false, false],
     inv: [0, 1, 2].map(() => ({ claim: '', proof: '', finding: '', detail: '', locType: 'page', locator: '', sourceIds: [], why: '', answer: '', notProve: '', draft: emptySrcDraft(), reuse: '' })),
     counter: { say: '', legit: '', respond: '', sourceIds: [], weakness: '', draft: emptySrcDraft(), reuse: '' },
-    changed: '', what: '', now: '', takeaway: '', revealed: false, warn3: false
+    changed: '', what: '', now: '', takeaway: '', final: '', finalTitle: '', finalIntro: '', finalBody: '', finalConcl: '', revealed: false, warn3: false
   };
 }
 function newArg(title = '') {
@@ -501,7 +758,7 @@ function newArgCounter() { return { id: nid('c'), perspective: [''], evidence: [
 function newCounter() { return { id: nid('g'), title: '', argue: [''], legit: [''], evidence: [''], sourceIds: [], limits: [''], respond: [''], reconsider: [''], rtype: 'rebuttal', placement: 'separate', reuse: '' }; }
 function newL2() {
   return {
-    started: false, step: 'setup', preset: 'general', topicsImd: TOPICS_IMD.slice(), topicsMkt: TOPICS_MKT.slice(),
+    started: false, step: 'setup', preset: 'general', theme: '',
     startFrom: 'topic', topic: '', aspect: '', worth: '', rq: '', concepts: [''], scope: [''],
     check: { specific: false, investigable: false, perspectives: false, manageable: false }, wcMin: '', wcMax: '',
     currentAnswer: '', initialPosition: '', assumptions: [''], conditions: [''], initialThesis: '',
@@ -938,13 +1195,13 @@ function q(label, field, o = {}) {
 }
 function bl(path, ph = '', aria = '') {
   const arr = getPath(path) || [];
-  return `<div class="bl" data-bl="${path}">${arr.map((v, i) => `<div class="bl-item"><span class="dot" aria-hidden="true">•</span><textarea rows="1" data-bind="${path}.${i}" data-bullet="${path}" ${i === 0 && ph ? `placeholder="${esc(ph)}"` : ''} aria-label="${esc((aria || 'Bullet point') + ' ' + (i + 1))}">${esc(v)}</textarea><button type="button" class="icon-btn" data-act="bl-del" data-path="${path}" data-i="${i}" aria-label="Remove bullet ${i + 1}" title="Remove">✕</button></div>`).join('')}<button type="button" class="bl-add" data-act="bl-add" data-path="${path}">+ Add a bullet point</button></div>`;
+  return `<div class="bl" data-bl="${path}">${arr.map((v, i) => `<div class="bl-item"><span class="dot" aria-hidden="true">•</span><textarea rows="1" data-bind="${path}.${i}" data-bullet="${path}" ${i === 0 && ph ? `placeholder="${esc(ph)}"` : ''} aria-label="${esc((aria || 'Bullet point') + ' ' + (i + 1))}">${esc(v)}</textarea><button type="button" class="icon-btn" data-act="bl-del" data-path="${path}" data-i="${i}" aria-label="Remove bullet ${i + 1}" title="Remove">✕</button></div>`).join('')}<button type="button" class="bl-add" data-act="bl-add" data-path="${path}">+ Add</button></div>`;
 }
 function bq(label, path, o = {}) {
-  return `<div class="field"><span class="qlabel" id="${fid(path)}_l">${o.letter ? `<span class="qletter">${o.letter}</span>` : ''}${label}</span>${o.help ? `<p class="help">${o.help}</p>` : ''}${bl(path, o.ph || '', plain(label))}</div>`;
+  return `<div class="field"><span class="qlabel" id="${fid(path)}_l">${label}${o.opt ? ' <span class="opt-tag">optional</span>' : ''}</span>${bl(path, o.ph || '', plain(label))}</div>`;
 }
 function notes(list) { return list.length ? `<div class="notes" role="note">${list.map(n => `<span class="note">${esc(n)}</span>`).join('')}</div>` : ''; }
-function copyBtn(kind, arg, label = 'Copy') { return `<button type="button" class="btn small" data-act="copy" data-kind="${kind}" data-arg="${esc(arg || '')}">${label}</button>`; }
+function copyBtn(kind, arg, label = 'Copy') { return `<button type="button" class="btn" data-act="copy" data-kind="${kind}" data-arg="${esc(arg || '')}">${label}</button>`; }
 function textBlock(t) { return esc(String(t || '').trim()).replace(/\n/g, '<br>'); }
 
 /* ---------- hand-drawn burger layers (inline SVG) ---------- */
@@ -1026,43 +1283,37 @@ async function copyPlain(text, label = 'Copied') {
 }
 
 /* =========================================================
-   HOME + LEVEL 1 — LEARN THE BURGER
+   HOME + LEVEL 1 — LEARN THE BURGER (short version: 4 entries + reveal)
    ========================================================= */
 function marble(id) { return `<svg class="marble" aria-hidden="true" preserveAspectRatio="none"><rect width="100%" height="100%" fill="#111"/><rect width="100%" height="100%" filter="url(#${id || 'marble'})"/></svg>`; }
 function viewHome() {
-  const l1Started = has(S.l1.why) || S.l1.reasons.some(has) || S.l1.page > 0;
-  const l2Started = S.l2.started;
+  const l1Started = has(S.l1.why) || S.l1.reasons.some(has) || S.l1.max > 1;
   return `<section class="home turn">
-  <div>
-    <div class="cover" id="bigcover">${marble('marble')}<div class="spine"></div>
-      <div class="label"><p class="series">ACADEMIC WRITING SERIES</p><h1 class="name">THE BURGER MACHINE.</h1><p class="tur">Think. Unthink. Rethink.</p>
-      <div class="lines"><span>NAME ${S.studentName ? '— ' + esc(S.studentName) : ''}</span><span>SUBJECT</span></div></div>
-    </div>
+  <div class="cover" id="bigcover">${marble('marble')}<div class="spine"></div>
+    <div class="label"><p class="series">ACADEMIC WRITING SERIES</p><h1 class="name">THE BURGER MACHINE.</h1><p class="tur">Think. Unthink. Rethink.</p></div>
   </div>
   <div class="home-side">
-    <p class="kicker">You provide the ingredients.</p>
     <p class="tagline">You provide the ingredients. We help you organise them. You write the essay.</p>
-    <h2 class="q" style="margin-top:0">Select a notebook.</h2>
     <div class="editions">
-      <button type="button" class="edition" data-act="open-l1" aria-label="Composition No. 01: Learn the Burger. Discover how an academic essay works.">${marble('marble2')}<span class="spine"></span>
-        <span class="elabel"><span class="no">COMPOSITION NO. 01</span><span class="nm">Learn the Burger</span><span class="ds">Discover how an academic essay works.</span></span>
-        ${l1Started ? `<span class="resume">Continue · Entry ${pad2(Math.max(1, S.l1.page))}</span>` : ''}</button>
-      <button type="button" class="edition" data-act="open-l2" aria-label="Composition No. 02: Build Your Own Burger. Prepare a complete academic essay.">${marble('marble3')}<span class="spine"></span>
-        <span class="elabel"><span class="no">COMPOSITION NO. 02</span><span class="nm">Build Your Own Burger</span><span class="ds">Prepare a complete academic essay.</span></span>
-        ${l2Started ? `<span class="resume">Continue your burger</span>` : ''}</button>
+      <button type="button" class="edition" data-act="open-l1" aria-label="Composition No. 01: Learn the Burger">${marble('marble2')}<span class="spine"></span>
+        <span class="elabel"><span class="no">COMPOSITION NO. 01</span><span class="nm">Learn the Burger</span><span class="ds">In class: introduction, one paragraph, conclusion.</span></span>
+        ${l1Started ? `<span class="resume">Continue</span>` : ''}</button>
+      <button type="button" class="edition" data-act="open-l2" aria-label="Composition No. 02: Build Your Own Burger">${marble('marble3')}<span class="spine"></span>
+        <span class="elabel"><span class="no">COMPOSITION NO. 02</span><span class="nm">Build Your Own Burger</span><span class="ds">Homework: three paragraphs, about 500 words.</span></span>
+        ${S.l2.started && !isTUR() ? `<span class="resume">Continue</span>` : ''}</button>
+      <button type="button" class="edition" data-act="open-l3" aria-label="Composition No. 03: Think, Unthink, Rethink. Your IMD or Marketing section.">${marble('marble2')}<span class="spine"></span>
+        <span class="elabel"><span class="no">COMPOSITION NO. 03</span><span class="nm">Think · Unthink · Rethink</span><span class="ds">Your IMD or Marketing section.</span></span>
+        ${!S.ui.l3ok ? '<span class="resume">Password needed</span>' : S.l2.started && isTUR() ? `<span class="resume">Continue</span>` : ''}</button>
     </div>
-    <fieldset class="modes"><legend>Usage mode</legend>
-      ${radios('mode', [['individual', 'Individual mode', 'For independent student work.'], ['classroom', 'Classroom mode', 'Larger type for projection and teacher-led discussion. One screen, no voting.']], { left: true, rr: true, aria: 'Usage mode' })}
-    </fieldset>
-    <label class="mini-label" for="f_studentName">Your name (optional, appears on printed pages)</label>${inp('studentName', { ph: 'Name' })}
+    <button type="button" class="btn ex-btn" data-act="open-ex">See an example essay →</button>
+    <div class="modes" role="radiogroup" aria-label="Usage mode">${[['individual', 'Individual'], ['classroom', 'Classroom']].map(([k, l]) => `<label class="pill"><input type="radio" name="f_mode" value="${k}" data-bind="mode" data-rr ${S.mode === k ? 'checked' : ''}><span>${l}</span></label>`).join('')}</div>
     <p class="save-warning">Your work is not automatically saved. Print, save as PDF or copy your work before closing the application.</p>
-    <p class="pencil">Nothing leaves this page: no account, no storage, no AI. Refreshing or closing the page clears everything.</p>
   </div></section>`;
 }
 
 /* ---------- Level 1 ---------- */
 const OPINIONS = [['sa', 'Strongly agree'], ['a', 'Agree'], ['d', 'Disagree'], ['sd', 'Strongly disagree']];
-const L1_PAGES = ['What’s your opinion?', 'Can you convince me?', 'How do you know?', 'What if someone disagrees?', 'Would you reconsider?', 'Build'];
+const L1_PAGES = ['Opinion', 'Reasons', 'Proof', 'Rethink', 'Burger', 'Write'];
 function l1Position() {
   const l = S.l1;
   if (l.openEnded) return l.ownPosition.trim();
@@ -1070,196 +1321,206 @@ function l1Position() {
 }
 function l1Investigated() { return S.l1.inv.map((v, i) => S.l1.investigate[i] && v.sourceIds.length > 0); }
 function l1CanPass3() { return l1Investigated().some(Boolean); }
+function chipsFor(id, list) { return `<div class="chips" aria-label="Sentence starters">${list.map(s => `<button type="button" class="chip" data-act="insert" data-target="${id}" data-text="${esc(s)}">${esc(s)}</button>`).join('')}</div>`; }
+function f1(label, path, starters, o = {}) {
+  return `<div class="qf"><label class="qlabel" for="${fid(path)}">${label}${o.opt ? ' <span class="opt-tag">optional</span>' : ''}</label>${ta(path, { rows: o.rows || 1, ph: o.ph || '' })}${starters ? chipsFor(fid(path), starters) : ''}</div>`;
+}
+/* topic-neutral sentence starters */
+const ST = {
+  why: ['Because…', 'Mainly because…', 'In my experience,…', 'From what I have seen,…', 'The main reason is that…'],
+  reason: ['One reason is that…', 'It allows…', 'It leads to…', 'Without it,…', 'In the long term,…', 'For example,…', 'From an economic point of view,…', 'From an ethical point of view,…', 'From a practical point of view,…'],
+  find: ['A study by … (…) found that…', 'According to … (…),…', '…% of …', 'Research shows that…', 'An expert explains that…', 'A report by … states that…'],
+  why2: ['This shows that…', 'This means that…', 'This suggests that…', 'This is important because…'],
+  link: ['Therefore,…', 'This is why…', 'This supports the idea that…', 'So, the answer to the question is…'],
+  limit: ['It does not prove that…', 'It only concerns…', 'It does not apply to…', 'It is based on a small sample.', 'It may be different in another context.', 'It is only one study.'],
+  oppose: ['Some people argue that…', 'Critics say that…', 'A risk is that…', 'On the other hand,…', 'However,…'],
+  answer: ['That is true, but…', 'This is a fair point, so…', 'This is less convincing because…', 'I partly agree:…', 'This risk can be reduced if…'],
+  position: ['Although…, I believe that…', 'While…, it could be argued that…', '…provided that…', '…under certain conditions.', 'The available evidence suggests that…', 'On balance,…', 'It depends on…', 'In most cases…, but…'],
+  takeaway: ['The key point is that…', 'What matters most is…', 'We should remember that…', 'The real question is…'],
+  connect: ['First,', 'Moreover,', 'For example,', 'According to … (…),', 'This shows that', 'However,', 'On the other hand,', 'Therefore,', 'In conclusion,']
+};
+function folio(n) { return `<span class="folio" aria-hidden="true">${n}</span>`; }
+function spread(left, right, o = {}) {
+  return `<div class="spread ${S.ui.showLeft ? 'show-left' : ''} ${o.cls || ''}">
+   <section class="page left" aria-label="${esc(o.leftLabel || 'Your notebook so far')}"><button type="button" class="left-toggle" data-act="toggle-left" aria-expanded="${!!S.ui.showLeft}">${S.ui.showLeft ? 'Hide' : 'Show'} ${esc(o.leftLabel || 'your notebook so far')}</button><div class="left-inner">${left}</div>${folio(o.n ? o.n * 2 : '')}</section>
+   <article class="page right sheet ${o.turn === false ? '' : 'turn'}" aria-labelledby="ptitle">${right}${folio(o.n ? o.n * 2 + 1 : '')}</article></div>`;
+}
+function nbEntry(n, title, html) {
+  return `<div class="nb-entry ${html ? '' : 'empty'}"><span class="nb-n">${n}</span><h4>${esc(title)}</h4>${html || '<p class="nb-blank" aria-label="not written yet"></p>'}</div>`;
+}
+function l1Left() {
+  const l = S.l1, pick = l.investigate.indexOf(true), v = pick >= 0 ? l.inv[pick] : null;
+  const reasons = clean(l.reasons);
+  const op = has(l1Position()) ? `<p><b>${esc(l1Position())}.</b> ${textBlock(l.why)}</p>` : '';
+  return `<p class="side-lbl">My notebook</p>
+  <p class="nb-question">${esc(l.statement)}</p>
+  ${nbEntry('01', 'My opinion', op)}
+  ${nbEntry('02', 'My ideas', reasons.length ? `<ol>${reasons.map(r => `<li>${esc(r)}</li>`).join('')}</ol>` : '')}
+  ${nbEntry('03', 'My paragraph', v && (has(v.finding) || v.sourceIds.length) ? `<p><i>${esc(l.reasons[pick])}</i></p><p>${textBlock(v.finding)} ${srcList(v.sourceIds).map(s => cParen(s, fmtLoc(v.locType, v.locator))).join('; ')}</p>${has(v.why) ? `<p>${textBlock(v.why)}</p>` : ''}` : '')}
+  ${nbEntry('04', 'Someone disagrees', has(l.counter.say) ? `<p>${textBlock(l.counter.say)}</p>${has(l.counter.respond) ? `<p>→ ${textBlock(l.counter.respond)}</p>` : ''}` : '')}
+  ${nbEntry('', 'My position now', has(l.now) ? `<p><b>${textBlock(l.now)}</b></p>` : '')}
+  <div class="nb-burger">${l1Mini()}</div>`;
+}
 function viewL1() {
-  const l = S.l1, p = l.page;
-  const tabs = p === 0 ? '' : `<nav class="tabs" aria-label="Notebook entries">${L1_PAGES.map((t, i) => `<button type="button" class="tab" data-act="l1-go" data-arg="${i + 1}" ${i + 1 > l.max ? 'disabled' : ''} ${i + 1 === p ? 'aria-current="step"' : ''}>${pad2(i + 1)} ${i === 5 && l.max < 6 ? '· · ·' : esc(t)}</button>`).join('')}</nav>`;
-  const strip = p > 0 && p < 6 ? `<div class="statement"><span class="lbl">The statement</span><span class="txt">${esc(l.statement)}</span></div>` : '';
-  const body = [l1p0, l1p1, l1p2, l1p3, l1p4, l1p5, l1p6][p]();
-  return `<article class="sheet turn" aria-labelledby="ptitle">
-    <div class="headline"><span class="entry-no">${p === 0 ? 'Composition No. 01 · Before you start' : `Entry ${pad2(p)} / 06`}</span>${S.mode === 'classroom' ? '<span class="tag">Classroom mode</span>' : ''}</div>
-    ${tabs}${strip}${body}</article>`;
+  const l = S.l1; if (l.page < 1) l.page = 1; if (l.page > 6) l.page = 6;
+  const p = l.page; l.max = Math.max(l.max, p);
+  const tabs = `<nav class="dots" aria-label="Entries">${L1_PAGES.map((t, i) => `<button type="button" class="dot-tab" data-act="l1-go" data-arg="${i + 1}" ${i + 1 > l.max ? 'disabled' : ''} ${i + 1 === p ? 'aria-current="step"' : ''}><b>${i + 1}</b><span>${i >= 4 && l.max < 5 ? '?' : esc(t)}</span></button>`).join('')}</nav>`;
+  const right = `<div class="headline"><span class="entry-no">Entry ${pad2(p)} / 06</span>${tabs}</div>${[null, l1p1, l1p2, l1p3, l1p4, l1p5, l1p6][p]()}`;
+  let left, label;
+  if (p === 5) { left = `<p class="side-lbl">Your burger</p>${l1Layers().map((L, i) => revealLayerHTML(L, i)).join('')}`; label = 'your burger'; }
+  else if (p === 6) { left = `<p class="side-lbl">Your ingredients</p>${l1Layers().map((L, i) => revealLayerHTML(L, i, false, true)).join('')}`; label = 'your ingredients'; }
+  else { left = `<div data-live="l1left"></div>`; label = 'your notebook so far'; }
+  return spread(left, right, { n: p, leftLabel: label });
+}
+function l1Mini() {
+  const l = S.l1;
+  const pick = l.investigate.indexOf(true);
+  const rows = [['top', has(l1Position())], ['patty', pick >= 0 && has(l.inv[pick].finding)], ['pickle', has(l.counter.say)], ['bottom', has(l.now)]];
+  const seen = S.ui.layerSeen;
+  return `<div class="mini-burger">${rows.map(([k, on], i) => { const key = 'l1' + i + (on ? '' : 'g'); const n = !seen[key] && seen.__l1; seen[key] = 1; return `<div class="mb-row${n ? ' new' : ''}" style="grid-template-columns:1fr">${layerSVG(k, !on)}</div>`; }).join('')}</div>`;
 }
 function pnav(prev, next, nextLabel, opts = {}) {
-  return `<nav class="pnav" aria-label="Page navigation">${prev !== null ? `<button type="button" class="btn" data-act="l1-go" data-arg="${prev}">← Previous</button>` : '<span></span>'}
+  return `<nav class="pnav" aria-label="Page navigation">${prev ? `<button type="button" class="btn ghost" data-act="l1-go" data-arg="${prev}">← Back</button>` : '<span></span>'}
   ${next !== null ? `<button type="button" class="btn primary" data-act="${opts.act || 'l1-go'}" data-arg="${next}">${esc(nextLabel)} →</button>` : ''}</nav>`;
-}
-function l1p0() {
-  const l = S.l1;
-  return `<h1 class="title" id="ptitle">Before we begin.</h1>
-  <div class="prose"><p>Here is something to think about. Keep it, or replace it with any statement or question you want to explore.</p></div>
-  ${q('The statement or question', ta('l1.statement', { rows: 2 }), { for: fid('l1.statement') })}
-  <div class="row"><button type="button" class="btn small" data-act="l1-default">Use the default statement</button></div>
-  ${chk('l1.openEnded', 'This is an open-ended question, not an agree/disagree statement.', true)}
-  ${S.mode === 'classroom' ? '<p class="note">Classroom: one screen, one shared notebook. Discuss, then the teacher writes.</p>' : ''}
-  ${pnav(null, 1, 'Start — What’s your opinion?')}`;
 }
 function l1p1() {
   const l = S.l1;
-  return `<h1 class="title" id="ptitle">What’s your opinion?</h1>
-  <p class="big-statement">${esc(l.statement)}</p>
+  const stmt = S.ui.editStmt ? `<div class="stmt-edit" data-allow-paste><label class="qlabel" for="${fid('l1.statement')}">Your statement or question</label>${ta('l1.statement', { rows: 2 })}
+     ${chk('l1.openEnded', 'Open question (no agree / disagree)', true)}
+     <div class="row"><button type="button" class="btn small primary" data-act="edit-stmt">Done</button><button type="button" class="btn small ghost" data-act="l1-default">Default statement</button></div></div>`
+    : `<h1 class="title big-statement" id="ptitle">${esc(l.statement)}</h1><button type="button" class="btn ghost small" data-act="edit-stmt">Change the statement</button>`;
+  return `${stmt}
   <h2 class="q">What do you think?</h2>
-  ${S.mode === 'classroom' ? '<p class="note">Choose the position the class decides to explore. It doesn’t need to be unanimous.</p>' : ''}
-  ${l.openEnded ? q('Write your initial position.', ta('l1.ownPosition', { rows: 2, ph: 'My first answer is…' }), { for: fid('l1.ownPosition') })
-      : radios('l1.opinion', OPINIONS, { cls: 'four', aria: 'Your opinion' })}
-  ${q('Why?', ta('l1.why', { rows: 4 }), { for: fid('l1.why'), help: 'Explain your initial position in your own words.' })}
-  ${pnav(0, 2, 'Next — Can you convince me?')}`;
+  ${S.mode === 'classroom' ? '<p class="note">Pick the position the class wants to explore.</p>' : ''}
+  ${l.openEnded ? f1('Your first answer', 'l1.ownPosition', ['I think that…', 'In my view,…', 'It depends on…']) : radios('l1.opinion', OPINIONS, { cls: 'four', aria: 'Your opinion' })}
+  ${f1('Why?', 'l1.why', ST.why, { rows: 2 })}
+  ${pnav(null, 2, 'Convince me')}`;
 }
 function l1p2() {
   const l = S.l1;
   const r = l.reasons.map(x => x.trim().toLowerCase());
-  const dup = []; for (let i = 0; i < 3; i++) for (let j = i + 1; j < 3; j++) if (r[i] && r[i] === r[j]) dup.push(`Reasons ${i + 1} and ${j + 1} are the same.`);
-  const labels = ['Your strongest reason.', 'Another reason.', 'A different perspective supporting your position.'];
-  return `<h1 class="title" id="ptitle">Can you convince me?</h1>
-  <div class="recall"><span class="lbl">Your position</span>${esc(l1Position()) || '<span class="missing">not chosen yet</span>'}</div>
-  <h2 class="q">Give me three reasons why I should agree with you.</h2>
-  <p class="pencil">Three different ideas, not the same idea three times.</p>
-  ${[0, 1, 2].map(i => q(`Reason ${i + 1}`, ta(`l1.reasons.${i}`, { rows: 2 }), { for: fid(`l1.reasons.${i}`), help: labels[i] })).join('')}
-  <div data-live="l1dup">${notes(dup)}</div>
-  ${pnav(1, 3, 'Next — How do you know?')}`;
+  const dup = r.some((x, i) => x && r.indexOf(x) !== i);
+  return `<h1 class="title" id="ptitle">Convince me.</h1>
+  <p class="lead">Brainstorm up to three reasons. Your essay will keep the strongest one.</p>
+  ${[0, 1, 2].map(i => f1(['Idea 1', 'Idea 2', 'Idea 3'][i], `l1.reasons.${i}`, ST.reason, { opt: i > 0 })).join('')}
+  <div data-live="l1dup">${dup ? notes(['Two ideas are identical.']) : ''}</div>
+  ${pnav(1, 3, 'Pick and prove one')}`;
 }
 function sourceLinker(path, o = {}) {
   const obj = getPath(path); const linked = srcList(obj.sourceIds);
   const others = S.sources.filter(s => !obj.sourceIds.includes(s.id));
-  return `<div class="linked" aria-label="Linked sources">${linked.map(s => `<span class="lchip">${cParen(s)}<button type="button" data-act="edit-src" data-id="${s.id}" aria-label="Edit source" title="Edit in library">✎</button><button type="button" data-act="unlink" data-path="${path}" data-id="${s.id}" aria-label="Unlink source" title="Unlink">✕</button></span>`).join('') || (o.empty !== false ? '<span class="pencil">No source linked yet.</span>' : '')}</div>
-  <div class="linkrow">${others.length ? `<div><label class="mini-label" for="${fid(path + '.reuse')}">Reuse a source from your library</label>${sel(path + '.reuse', [['', '— choose a source —'], ...others.map(s => [s.id, plain(cParen(s)) + ' ' + String(s.title || '').slice(0, 60)])])}</div><button type="button" class="btn small" data-act="link-src" data-path="${path}">Link</button>` : '<span></span><span></span>'}
+  return `<div class="linked" aria-label="Linked sources">${linked.map(s => `<span class="lchip">${cParen(s)}<button type="button" data-act="edit-src" data-id="${s.id}" aria-label="Edit source" title="Edit">✎</button><button type="button" data-act="unlink" data-path="${path}" data-id="${s.id}" aria-label="Unlink source" title="Unlink">✕</button></span>`).join('')}</div>
+  <div class="linkrow">${others.length ? `<div>${sel(path + '.reuse', [['', 'Reuse a source from your library…'], ...others.map(s => [s.id, plain(cParen(s)) + ' ' + String(s.title || '').slice(0, 50)])], { aria: 'Reuse a source' })}</div><button type="button" class="btn small" data-act="link-src" data-path="${path}">Link</button>` : '<span></span><span></span>'}
   ${o.noNew ? '' : `<button type="button" class="btn small" data-act="new-src-link" data-path="${path}">+ New source</button>`}</div>`;
 }
 function l1SourceBox(path) {
   const d = path + '.draft', dr = getPath(d);
-  const contLabel = { journal: 'Journal title', webpage: 'Website name', report: 'Publisher (if not the author)', book: 'Publisher', news: 'Newspaper or magazine', other: 'Where it was published' }[dr.stype];
-  return `<div class="minisrc"><div class="row between" style="height:1.8rem"><span class="entry-no">Source record</span><span class="pencil">Enter only what you can see in the source.</span></div>
-   <div class="grid2"><div><label class="mini-label" for="${fid(d + '.stype')}">Type of source</label>${sel(d + '.stype', [['journal', 'Journal article'], ['webpage', 'Webpage'], ['report', 'Report'], ['book', 'Book'], ['news', 'News or magazine article'], ['other', 'Other']], { rr: true })}</div>
-   <div><label class="mini-label" for="${fid(d + '.atype')}">Author</label>${sel(d + '.atype', [['individual', 'A person'], ['corporate', 'An organisation'], ['none', 'No identified author']], { rr: true })}</div></div>
-   ${dr.atype === 'individual' ? `<div class="grid2"><div><label class="mini-label" for="${fid(d + '.family')}">Family name</label>${inp(d + '.family', { ph: 'e.g. García Márquez' })}</div><div><label class="mini-label" for="${fid(d + '.given')}">Given names or initials</label>${inp(d + '.given', { ph: 'e.g. Ana María' })}</div></div><p class="help">More authors? Add them later in the source library.</p>` : ''}
-   ${dr.atype === 'corporate' ? `<label class="mini-label" for="${fid(d + '.corp')}">Organisation</label>${inp(d + '.corp', { ph: 'e.g. World Health Organization' })}` : ''}
-   <div class="grid3"><div><label class="mini-label" for="${fid(d + '.year')}">Publication year</label>${inp(d + '.year', { ph: 'YYYY or n.d.' })}</div><div style="grid-column:span 2"><label class="mini-label" for="${fid(d + '.title')}">Source title</label>${inp(d + '.title')}</div></div>
-   <div class="grid2"><div><label class="mini-label" for="${fid(d + '.container')}">${contLabel}</label>${inp(d + '.container')}</div><div><label class="mini-label" for="${fid(d + '.url')}">URL or DOI, if available</label>${inp(d + '.url')}</div></div>
-   <div class="row" style="margin-top:.7rem"><button type="button" class="btn primary small" data-act="l1-add-src" data-path="${path}">Add the source to my source library</button></div></div>`;
+  return `<div class="minisrc" data-allow-paste>
+   <div class="grid3"><div><label class="mini-label" for="${fid(d + '.stype')}">Type</label>${sel(d + '.stype', [['journal', 'Journal article'], ['webpage', 'Webpage'], ['report', 'Report'], ['book', 'Book'], ['news', 'News article'], ['other', 'Other']], { rr: true })}</div>
+   <div><label class="mini-label" for="${fid(d + '.atype')}">Written by</label>${sel(d + '.atype', [['individual', 'A person'], ['corporate', 'An organisation'], ['none', 'Unknown author']], { rr: true })}</div>
+   <div><label class="mini-label" for="${fid(d + '.year')}">Year</label>${inp(d + '.year', { ph: '2024 or n.d.' })}</div></div>
+   ${dr.atype === 'individual' ? `<div class="grid2"><div><label class="mini-label" for="${fid(d + '.family')}">Family name</label>${inp(d + '.family')}</div><div><label class="mini-label" for="${fid(d + '.given')}">First name(s)</label>${inp(d + '.given')}</div></div>` : ''}
+   ${dr.atype === 'corporate' ? `<label class="mini-label" for="${fid(d + '.corp')}">Organisation</label>${inp(d + '.corp')}` : ''}
+   <label class="mini-label" for="${fid(d + '.title')}">Title</label>${inp(d + '.title')}
+   <div class="grid2"><div><label class="mini-label" for="${fid(d + '.container')}">${{ journal: 'Journal', webpage: 'Website', news: 'Newspaper', other: 'Published in' }[dr.stype] || 'Publisher'}</label>${inp(d + '.container')}</div><div><label class="mini-label" for="${fid(d + '.url')}">Link or DOI</label>${inp(d + '.url')}</div></div>
+   <button type="button" class="btn primary small" style="margin-top:.8rem" data-act="l1-add-src" data-path="${path}">Save this source</button></div>`;
 }
 function l1p3() {
-  const l = S.l1;
-  const sel3 = l.reasons.map((r, i) => `<label class="chk"><input type="checkbox" data-bind="l1.investigate.${i}" ${l.investigate[i] ? 'checked' : ''} data-rr data-hook="inv"><span><b>Reason ${i + 1}:</b> ${esc(r) || '<span class="missing">empty</span>'}</span></label>`).join('');
-  const blocks = l.inv.map((v, i) => {
-    if (!l.investigate[i]) return '';
-    const p = `l1.inv.${i}`;
-    return `<section class="block" aria-labelledby="inv${i}"><div class="block-head"><h2 class="block-title" id="inv${i}">Investigating reason ${i + 1}</h2>${v.sourceIds.length ? '<span class="tag">Source linked</span>' : '<span class="tag red">No source yet</span>'}</div>
-    ${q('What exactly are you claiming?', ta(p + '.claim', { rows: 2 }), { letter: 'A', for: fid(p + '.claim'), help: 'Sharpen your reason into a precise claim.' })}
-    ${q('How could you prove it?', ta(p + '.proof', { rows: 2 }), { letter: 'B', for: fid(p + '.proof'), help: 'What type of evidence would support this claim? A study, a statistic, an expert report…' })}
-    <div class="field"><span class="qlabel"><span class="qletter">C</span>Find real evidence.</span><p class="help">Do a short search, open the source, read it. Then come back.</p>
-      <div class="research-links"><a class="btn small" href="https://scholar.google.com" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a><a class="btn small" href="https://www.google.com" target="_blank" rel="noopener noreferrer">Google Search ↗</a></div>
-      <label class="mini-label" for="${fid(p + '.finding')}">Key research finding</label>${ta(p + '.finding', { rows: 2 })}
-      <label class="mini-label" for="${fid(p + '.detail')}">Relevant statistic, quotation or paraphrased information</label>${ta(p + '.detail', { rows: 2 })}
-      <div class="grid2"><div><label class="mini-label" for="${fid(p + '.locType')}">Locator type</label>${sel(p + '.locType', [['page', 'Page'], ['para', 'Paragraph'], ['other', 'Other (e.g. Table 2)']])}</div><div><label class="mini-label" for="${fid(p + '.locator')}">Page number, if relevant</label>${inp(p + '.locator', { ph: 'e.g. 12 or 12–14' })}</div></div>
-      <span class="mini-label">Where does it come from?</span>
-      ${sourceLinker(p, { noNew: true })}
-      ${v.sourceIds.length ? '' : l1SourceBox(p)}
-    </div>
-    ${q('Why does this evidence support your claim?', ta(p + '.why', { rows: 3 }), { letter: 'D', for: fid(p + '.why') })}
-    ${q('How does this help answer our original question?', ta(p + '.answer', { rows: 3 }), { letter: 'E', for: fid(p + '.answer') })}
-    ${q('What does this evidence NOT prove?', ta(p + '.notProve', { rows: 3 }), { letter: 'F', for: fid(p + '.notProve'), help: 'Every piece of evidence has limits. Where does it stop? Who or what does it not cover?' })}
-    </section>`;
-  }).join('');
-  return `<h1 class="title" id="ptitle">How do you know?</h1>
-  <h2 class="q" style="margin-top:0">Which reasons will you investigate?</h2>
-  <p class="help">Choose one or more. At least one must be checked against a real source.</p>
-  ${sel3}${blocks}
-  ${l.warn3 && !l1CanPass3() ? '<p class="warnline" role="alert">Investigate at least one reason and link a real source before moving on.</p>' : ''}
-  ${pnav(2, 4, 'Next — What if someone disagrees?', { act: 'l1-next3' })}`;
+  const l = S.l1, pick = l.investigate.indexOf(true);
+  const choose = `<div class="options pills" role="radiogroup" aria-label="Idea to prove">${l.reasons.map((r, i) => !has(r) ? '' : `<label class="opt left"><input type="radio" name="pickreason" value="${i}" data-act-change="pick-reason" ${pick === i ? 'checked' : ''}><span><small>Idea ${i + 1}</small>${esc(r) || '<i>empty</i>'}</span></label>`).join('')}</div>`;
+  let block = '';
+  if (pick >= 0) {
+    const p = `l1.inv.${pick}`, v = l.inv[pick];
+    block = `<div class="row research"><span class="qlabel" style="margin:0">Find one real source</span><a class="btn small" href="https://scholar.google.com" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a><a class="btn small" href="https://www.google.com" target="_blank" rel="noopener noreferrer">Google ↗</a></div>
+    ${f1('What did you find?', p + '.finding', ST.find, { rows: 2 })}
+    <div class="row loc-row"><label class="mini-label" for="${fid(p + '.locator')}">Page or paragraph</label>${sel(p + '.locType', [['page', 'Page'], ['para', 'Paragraph'], ['other', 'Other']], { aria: 'Locator type' })}${inp(p + '.locator', { ph: '12' })}</div>
+    <span class="qlabel">Where does it come from?</span>
+    ${sourceLinker(p, { noNew: true })}${v.sourceIds.length ? '' : l1SourceBox(p)}
+    ${f1('Why does it prove your point?', p + '.why', ST.why2)}
+    ${f1('So what? How does it answer the question?', p + '.answer', ST.link)}
+    ${f1('What doesn’t it prove?', p + '.notProve', ST.limit)}`;
+  }
+  return `<h1 class="title" id="ptitle">Prove it.</h1>
+  <p class="lead">Pick your strongest idea: it becomes your body paragraph. Check it with a real source.</p>
+  ${choose}${block}
+  ${l.warn3 && !l1CanPass3() ? '<p class="warnline" role="alert">Pick a reason and save a real source first.</p>' : ''}
+  ${pnav(2, 4, 'Someone disagrees', { act: 'l1-next3' })}`;
 }
 function l1p4() {
-  const l = S.l1, p = 'l1.counter';
-  return `<h1 class="title" id="ptitle">What if someone disagrees?</h1>
-  <div class="recall"><span class="lbl">Your position</span>${esc(l1Position()) || '<span class="missing">not chosen yet</span>'}</div>
-  ${q('Imagine someone strongly disagrees with you. What would they say?', ta(p + '.say', { rows: 3 }), { for: fid(p + '.say') })}
-  ${q('Is this a legitimate concern? Why?', ta(p + '.legit', { rows: 3 }), { for: fid(p + '.legit') })}
-  ${q('How would you respond?', ta(p + '.respond', { rows: 3 }), { for: fid(p + '.respond') })}
-  <div class="field"><span class="qlabel">Can you find evidence supporting this alternative perspective or your response? <span class="tag">Optional</span></span>
-  ${sourceLinker(p, { noNew: true })}<details ${l.counter.sourceIds.length ? '' : ''}><summary class="mini-label" style="cursor:pointer">Add a new source</summary>${l1SourceBox(p)}</details></div>
-  ${q('Does this objection reveal a weakness in your original position?', ta(p + '.weakness', { rows: 3 }), { for: fid(p + '.weakness') })}
-  ${pnav(3, 5, 'Next — Would you reconsider your position?')}`;
-}
-const STARTERS = ['Although…, I believe that…', 'While…, it could be argued that…', '…provided that…', '…under certain conditions.', 'The available evidence suggests that…'];
-function l1p5() {
-  const l = S.l1;
-  return `<h1 class="title" id="ptitle">Would you reconsider your position?</h1>
-  <div class="recall"><span class="lbl">Where you started</span>${esc(l1Position()) || '<span class="missing">not chosen yet</span>'}${l.why.trim() ? ` — ${esc(l.why.trim())}` : ''}</div>
-  <div class="recall"><span class="lbl">Your reasons</span>${l.reasons.map((r, i) => r.trim() ? `${i + 1}. ${esc(r)}` : '').filter(Boolean).join('<br>') || '<span class="missing">no reasons yet</span>'}</div>
-  <h2 class="q"><span class="qletter">A</span>Has your position changed?</h2>
-  ${radios('l1.changed', [['sig', 'Yes, significantly.'], ['slight', 'Yes, slightly.'], ['no', 'No, but I can defend it better.'], ['less', 'I am now less certain.']], { left: true, aria: 'Has your position changed?' })}
-  <p class="pencil">Changing your mind is not required. Knowing why you hold a view is.</p>
-  ${q('What made you reconsider your position?', ta('l1.what', { rows: 3 }), { letter: 'B', for: fid('l1.what') })}
-  ${q('What is your position now?', ta('l1.now', { rows: 3 }), { letter: 'C', for: fid('l1.now'), help: 'One or two clear, nuanced sentences.' })}
-  <div class="chips" aria-label="Optional sentence starters">${STARTERS.map(s => `<button type="button" class="chip" data-act="insert" data-target="${fid('l1.now')}" data-text="${esc(s)}">${esc(s)}</button>`).join('')}</div>
-  ${q('What should someone remember from this discussion?', ta('l1.takeaway', { rows: 2 }), { letter: 'D', for: fid('l1.takeaway'), help: 'A short final takeaway.' })}
-  ${pnav(4, 6, 'Build my Burger')}`;
+  return `<h1 class="title" id="ptitle">Someone disagrees.</h1>
+  ${f1('What would they say?', 'l1.counter.say', ST.oppose, { rows: 2 })}
+  ${f1('Your answer', 'l1.counter.respond', ST.answer, { rows: 2 })}
+  <h2 class="q">And now?</h2>
+  ${radios('l1.changed', [['sig', 'I changed my mind'], ['slight', 'Slightly changed'], ['no', 'Same, but stronger'], ['less', 'Less sure']], { cls: 'four', aria: 'Has your position changed?' })}
+  ${f1('Your position now', 'l1.now', ST.position, { rows: 2 })}
+  ${f1('One thing to remember', 'l1.takeaway', ST.takeaway)}
+  ${pnav(3, 5, 'Build my burger')}`;
 }
 function srcCiteList(ids) { const l = srcList(ids); return l.length ? l.map(s => cParen(s)).join('; ') : ''; }
 function l1Layers() {
   const l = S.l1, inv = l1Investigated();
   const miss = t => `<span class="missing">${esc(t)}</span>`;
-  const T = (v, m = 'Not written yet.') => has(v) ? textBlock(v) : miss(m);
+  const T = (v, m = 'Missing') => has(v) ? textBlock(v) : miss(m);
+  const opt = (label, v) => has(v) ? [[label, textBlock(v)]] : [];
   const layers = [{
-    kind: 'top', term: 'Introduction', items: [['Topic', T(l.statement)], ['Context — your initial position', has(l1Position()) ? esc(l1Position()) + (has(l.why) ? '<br>' + textBlock(l.why) : '') : miss('Not written yet.')], ['Thesis statement', T(l.now, 'Revised position not written yet.')]],
-    def: 'A thesis statement is the central position that your essay develops and defends.'
+    kind: 'top', term: 'Introduction', items: [['Topic', T(l.statement)], ['Initial position', has(l1Position()) ? esc(l1Position()) + (has(l.why) ? ' — ' + textBlock(l.why) : '') : miss('Missing')], ['Thesis statement', T(l.now)]],
+    def: 'The central position your essay defends.'
   }];
-  l.reasons.forEach((r, i) => {
-    const v = l.inv[i];
-    if (inv[i]) {
-      const loc = fmtLoc(v.locType, v.locator);
-      const cites = srcList(v.sourceIds).map(s => cParen(s, loc)).join('; ');
-      layers.push({
-        kind: argKind(i), term: 'Body paragraph ' + (i + 1) + ' · PEEL', peel: true, items: [
-          ['P', 'Point — What are you claiming?', T(v.claim || r)],
-          ['E', 'Evidence — How do you know?', (has(v.finding) || has(v.detail) ? [v.finding, v.detail].filter(has).map(textBlock).join('<br>') : miss('Finding not written yet.')) + (cites ? ' ' + cites : '')],
-          ['E', 'Explanation — Why does it matter?', T(v.why)],
-          ['L', 'Link — How does it answer the question?', T(v.answer)]],
-        limits: v.notProve
-      });
-    } else {
-      layers.push({ kind: argKind(i), term: 'Body paragraph ' + (i + 1), items: [['Argument', T(r, 'Reason not written yet.')], ['Evidence', '<span class="missing">Evidence still needed.</span>']] });
-    }
-  });
+  const pick = l.investigate.indexOf(true);
+  if (pick >= 0) {
+    const v = l.inv[pick], loc = fmtLoc(v.locType, v.locator);
+    const cites = srcList(v.sourceIds).map(s => cParen(s, loc)).join('; ');
+    layers.push({ kind: 'patty', term: 'Body paragraph · PEEL', peel: true, items: [['P', 'Point', T(v.claim || l.reasons[pick])], ['E', 'Evidence', (has(v.finding) ? textBlock(v.finding) : miss('Missing')) + (cites ? ' ' + cites : (inv[pick] ? '' : ' <span class="missing">Source still needed.</span>'))], ['E', 'Explanation', T(v.why)], ['L', 'Link', T(v.answer)]], limits: v.notProve });
+  } else {
+    const first = l.reasons.find(has);
+    layers.push({ kind: 'patty', term: 'Body paragraph', items: [['Argument', T(first || '')], ['Evidence', '<span class="missing">Evidence still needed.</span>']] });
+  }
   const c = l.counter;
-  layers.push({ kind: 'pickle', term: 'Counterargument & rebuttal', items: [['Counterargument — the alternative perspective', T(c.say)], ['Evaluation of the concern', T(c.legit)], ['Rebuttal — your response', T(c.respond)], ...(c.sourceIds.length ? [['Supporting evidence', srcCiteList(c.sourceIds)]] : [])] });
-  const unc = [c.weakness, l.changed === 'less' ? l.what : ''].filter(has);
-  layers.push({ kind: 'bottom', term: 'Conclusion', items: [['Final position', T(l.now)], ['Main takeaway', T(l.takeaway)], ...(unc.length ? [['Implications or remaining uncertainty', unc.map(textBlock).join('<br>')]] : [])] });
+  layers.push({ kind: 'pickle', term: 'Counterargument & rebuttal', def: 'Short essay: put it at the end of your paragraph, or in your conclusion.', items: [['Counterargument', T(c.say)], ...opt('Evaluation', c.legit), ['Rebuttal', T(c.respond)], ...(c.sourceIds.length ? [['Evidence', srcCiteList(c.sourceIds)]] : [])] });
+  layers.push({ kind: 'bottom', term: 'Conclusion', items: [['Final position', T(l.now)], ['Takeaway', T(l.takeaway)], ...opt('Remaining uncertainty', c.weakness)] });
   return layers;
 }
 function revealLayerHTML(L, i, printMode) {
   const dl = L.items.map(it => L.peel ? `<dt><span class="peel">${it[0]}</span>${esc(it[1])}</dt><dd>${it[2]}</dd>` : `<dt>${esc(it[0])}</dt><dd>${it[1]}</dd>`).join('');
-  const lim = L.peel ? `<dt>Limitations — what this evidence does not prove</dt><dd>${has(L.limits) ? textBlock(L.limits) : '<span class="missing">Not written yet.</span>'}</dd>` : '';
+  const lim = L.peel && has(L.limits) ? `<dt>Limits</dt><dd>${textBlock(L.limits)}</dd>` : '';
   if (printMode) return `<div class="playr"><div>${layerSVG(L.kind)}</div><div><h3><span class="pnote">${esc(L.term)}</span></h3>${L.def ? `<p class="pnote">${esc(L.def)}</p>` : ''}<dl>${dl}${lim}</dl></div></div>`;
-  return `<div class="reveal-layer"><div class="shape-wrap">${layerSVG(L.kind, false, L.term)}</div><div class="content"><p class="term annot" style="animation-delay:${.25 + i * .22}s">${arrowSVG()}${esc(L.term)}</p>${L.def ? `<p class="def annot" style="animation-delay:${.4 + i * .22}s">${esc(L.def)}</p>` : ''}<dl>${dl}${lim}</dl></div></div>`;
+  return `<div class="reveal-layer"><div class="shape-wrap">${layerSVG(L.kind, false, L.term)}</div><div class="content"><p class="term annot" style="animation-delay:${.25 + i * .2}s">${arrowSVG()}${esc(L.term)}</p>${L.def ? `<p class="def annot" style="animation-delay:${.35 + i * .2}s">${esc(L.def)}</p>` : ''}<dl>${dl}${lim}</dl></div></div>`;
+}
+function revealLayerHTML(L, i, printMode, compact) {
+  const dl = L.items.map(it => L.peel ? `<dt><span class="peel">${it[0]}</span>${esc(it[1])}</dt><dd>${it[2]}</dd>` : `<dt>${esc(it[0])}</dt><dd>${it[1]}</dd>`).join('');
+  const lim = L.peel && has(L.limits) ? `<dt>Limits</dt><dd>${textBlock(L.limits)}</dd>` : '';
+  if (printMode) return `<div class="playr"><div>${layerSVG(L.kind)}</div><div><h3><span class="pnote">${esc(L.term)}</span></h3>${L.def ? `<p class="pnote">${esc(L.def)}</p>` : ''}<dl>${dl}${lim}</dl></div></div>`;
+  return `<div class="reveal-layer ${compact ? 'compact' : ''}"><div class="shape-wrap">${layerSVG(L.kind, false, L.term)}</div><div class="content"><p class="term ${compact ? '' : 'annot'}" style="animation-delay:${.25 + i * .2}s">${arrowSVG()}${esc(L.term)}</p>${L.def && !compact ? `<p class="def annot" style="animation-delay:${.35 + i * .2}s">${esc(L.def)}</p>` : ''}<dl>${dl}${lim}</dl></div></div>`;
 }
 const MAP_ROWS = [['Expressed your opinion', 'Initial position'], ['Found reasons', 'Arguments'], ['Investigated your claims', 'Research and evidence'], ['Explained your evidence', 'Critical analysis'], ['Structured your argument', 'PEEL'], ['Considered disagreement', 'Counterargument'], ['Responded to disagreement', 'Rebuttal'], ['Revised your position', 'Thesis statement'], ['Formulated a takeaway', 'Conclusion'], ['Organised everything', 'Burger Method']];
-function mapTable() { return `<table class="map"><thead><tr><th scope="col">What you did</th><th scope="col">What academics call it</th></tr></thead><tbody>${MAP_ROWS.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table>`; }
-function l1p6() {
-  const layers = l1Layers();
+function mapTable() { return `<table class="map"><thead><tr><th scope="col">What you did</th><th scope="col">What it’s called</th></tr></thead><tbody>${MAP_ROWS.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table>`; }
+function l1p5() {
   return `<h1 class="title" id="ptitle">Your burger.</h1>
-  <p class="prose">Everything below is yours. Now look at the red annotations: this is what your thinking is called in academic writing.</p>
-  <div class="statement" style="margin-bottom:1.6rem"><span class="lbl">The question</span><span class="txt">${esc(S.l1.statement)}</span></div>
-  ${layers.map((L, i) => revealLayerHTML(L, i)).join('')}
-  <hr class="rule">
-  <h2 class="q">What you did, and what it is called.</h2>
+  <p class="lead">Everything on the left page is yours. The red labels show what academics call it.</p>
   ${mapTable()}
   <p class="final-q">Have you just written an academic essay?</p>
-  ${S.ui.revealAnswer ? `<p class="final-a annot">Not yet. You have prepared its ingredients.</p>
-  <div class="prose"><p>Academic writing still requires coherent paragraphs, transitions between them, verified evidence, accurate referencing and a justified conclusion. Those are your job — and Level 2 helps you organise them.</p></div>` : `<button type="button" class="btn primary" data-act="reveal-answer">Reveal the answer</button>`}
-  <section class="block"><h2 class="block-title">Keep your work</h2>
-  <p class="pencil">Your work is not automatically saved. Print, save as PDF or copy it before closing.</p>
-  <div class="row" style="margin-top:.6rem">
-    <button type="button" class="btn" data-act="print" data-kind="l1-worksheet">Print completed worksheet</button>
-    <button type="button" class="btn" data-act="print" data-kind="l1-burger">Print personalised burger</button>
-    <button type="button" class="btn" data-act="print" data-kind="l1-recap">Print both</button>
-    ${copyBtn('l1-worksheet', '', 'Copy completed worksheet')}
+  ${S.ui.revealAnswer ? `<p class="final-a annot">Not yet. You have prepared its ingredients.</p><p class="lead">A real text still needs paragraphs, transitions, verified evidence, references and a justified conclusion. Try it now.</p>` : `<button type="button" class="btn primary" data-act="reveal-answer">Reveal</button>`}
+  <nav class="pnav"><button type="button" class="btn ghost" data-act="l1-go" data-arg="4">← Back</button><button type="button" class="btn primary" data-act="l1-go" data-arg="6">Write the final version →</button></nav>`;
+}
+function l1Final() { const l = S.l1; return [l.finalIntro, l.finalBody, l.finalConcl].filter(has).map(x => x.trim()).join('\n'); }
+function l1p6() {
+  const l = S.l1;
+  const box = (key, label, hint, chips) => `<div class="wbox"><div class="row between"><label class="qlabel" for="${fid('l1.' + key)}">${label}</label><span class="wc" data-live="l1wcpart" data-arg="${key}">${words(l[key])} words</span></div><p class="hint">${hint}</p>${ta('l1.' + key, { rows: 5, cls: 'wbox-area', ph: 'Write here…' })}${chipsFor(fid('l1.' + key), chips)}</div>`;
+  return `<h1 class="title" id="ptitle">Write it.</h1>
+  <p class="lead">Three paragraphs, in your own words. Your ingredients are on the left page.</p>
+  <label class="mini-label" for="${fid('l1.finalTitle')}">Title</label>${inp('l1.finalTitle', { cls: 'ws-title', ph: 'Your title' })}
+  ${box('finalIntro', 'Introduction', 'Hook · context · thesis statement', ['Nowadays,…', 'Many people believe that…', 'Although…, I believe that…', 'This essay will show that…'])}
+  ${box('finalBody', 'Body paragraph', 'Point · evidence · explanation · link · (counterargument)', ['First of all,…', 'According to … (…),…', 'This shows that…', 'Therefore,…', 'Some people argue that…; however,…'])}
+  ${box('finalConcl', 'Conclusion', 'Restate your thesis · sum up · final thought', ['In conclusion,…', 'To sum up,…', 'Overall,…', 'In the future,…'])}
+  <p class="wc" data-live="l1wc">${words(l1Final())} words in total</p>
+  <div class="actions">
+    ${copyBtn('l1-final', '', 'Copy my text')}
+    <button type="button" class="btn" data-act="printmenu">Print / PDF</button>
+    <button type="button" class="btn primary" data-act="transfer">Continue in Level 2 →</button>
+    <button type="button" class="btn ghost" data-act="l1-new">Start again</button>
   </div>
-  <div class="row" style="margin-top:.8rem">
-    <button type="button" class="btn primary" data-act="transfer">Transfer to Level 2 →</button>
-    <button type="button" class="btn" data-act="l1-new">Start a new activity</button>
-    <button type="button" class="btn ghost" data-act="home">Return to homepage</button>
-  </div></section>
   <p class="closing">A good essay is not about having the most ingredients. It is about choosing the right ones, understanding them and putting them together into a convincing argument.</p>
-  <nav class="pnav"><button type="button" class="btn" data-act="l1-go" data-arg="5">← Previous</button></nav>`;
+  <nav class="pnav"><button type="button" class="btn ghost" data-act="l1-go" data-arg="5">← Back</button></nav>`;
 }
 
 /* =========================================================
@@ -1313,6 +1574,9 @@ function essayWC() { return words(S.l2.essay.text); }
 function l2Alerts() {
   const l = S.l2, A = [];
   const push = (step, msg, note, target) => A.push({ step, msg, note, target });
+  if (isTUR() && !l.theme) push('setup', 'Section not chosen.', 'Choose your section.');
+  if (!isTUR() && !HOT_TOPICS.includes(l.topic)) push('setup', 'Topic not chosen.', 'Choose your topic.');
+  if (!isTUR() && l.args.length !== 3) push('args', `This assignment needs exactly 3 body paragraphs (you have ${l.args.length}).`, 'Three paragraphs.');
   if (!has(l.rq)) push('focus', 'Research question missing.', 'What exactly are you asking?');
   if (!has(l.initialThesis)) push('thesis', 'Initial thesis missing.', 'What do you currently believe?');
   if (!l.args.length) push('args', 'No arguments yet.', 'Add your first argument.');
@@ -1388,106 +1652,108 @@ function miniBurger() {
 }
 function sideProgress() {
   const { t, d } = completion(), al = l2Alerts();
-  return `<div class="progress-meter">${d} of ${t} items filled in<div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="${t}" aria-valuenow="${d}" aria-label="Fields completed"><i style="width:${t ? Math.round(d / t * 100) : 0}%"></i></div><span class="pencil" style="font-size:.85rem">Counts completed fields — not the quality of your work.</span></div>
-  ${al.length ? `<p class="mini-label">${al.length} margin note${al.length > 1 ? 's' : ''}</p>` : '<p class="pencil">No missing fields detected.</p>'}`;
+  return `<div class="progress-meter" title="Counts completed fields, not quality">${d} / ${t} fields<div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="${t}" aria-valuenow="${d}" aria-label="Fields completed"><i style="width:${t ? Math.round(d / t * 100) : 0}%"></i></div></div>`;
 }
 function sideNotes() {
   const al = l2Alerts().filter(a => a.step === S.l2.step || (S.l2.step === 'args' && a.step === 'args'));
-  return al.length ? al.slice(0, 12).map(a => `<p class="note" style="display:block;margin:.35rem 0">${esc(a.note)} <span style="font-size:.85rem;color:#555">${esc(a.msg)}</span></p>`).join('') : '<p class="pencil">Nothing missing on this page.</p>';
+  return al.length ? al.slice(0, 6).map(a => `<p class="note side-note" title="${esc(a.msg)}">${esc(a.note)}</p>`).join('') : '';
 }
 
-/* ---------- main L2 view ---------- */
+/* ---------- main L2 view (open notebook spread) ---------- */
+function l2Left() {
+  const l = S.l2;
+  const th = has(l.revisedThesis) ? `<p class="nb-strike">${esc(l.initialThesis)}</p><p><b>${textBlock(l.revisedThesis)}</b></p>` : has(l.initialThesis) ? `<p><b>${textBlock(l.initialThesis)}</b></p>` : '';
+  return `<p class="side-lbl">Blueprint so far</p>
+  ${topicLabel() ? `<p class="nb-question">${esc(topicLabel())}</p>` : ''}
+  ${nbEntry('?', 'Research question', has(l.rq) ? `<p>${textBlock(l.rq)}</p>` : '')}
+  ${nbEntry('!', 'Thesis', th)}
+  <div class="nb-burger">${miniBurger()}</div>
+  ${sideProgress()}${sideNotes()}`;
+}
 function viewL2() {
   const l = S.l2, steps = l2Steps();
   if (!steps.some(s => s.id === l.step)) l.step = 'setup';
   const idx = steps.findIndex(s => s.id === l.step), alerts = l2Alerts();
-  const tabs = `<nav class="tabs" aria-label="Notebook sections">${steps.map((s, i) => { const st = stepStatus(s.id, alerts); return `<button type="button" class="tab" data-act="l2-go" data-arg="${s.id}" ${s.id === l.step ? 'aria-current="step"' : ''}>${pad2(i)} ${esc(s.label)}${st ? `<span class="st st-${st}" title="${ST_LABEL[st][1]}" aria-label="${ST_LABEL[st][1]}">${ST_LABEL[st][0]}</span>` : ''}</button>`; }).join('')}</nav>`;
+  const tabs = `<nav class="dots l2dots" aria-label="Notebook sections">${steps.map((s, i) => { const st = stepStatus(s.id, alerts); return `<button type="button" class="dot-tab st2-${st || 'x'}" data-act="l2-go" data-arg="${s.id}" ${s.id === l.step ? 'aria-current="step"' : ''} title="${esc(s.label)}${st ? ' — ' + ST_LABEL[st][1] : ''}"><b>${i}</b><span>${esc(s.label)}</span>${st ? `<span class="sr">${ST_LABEL[st][1]}</span>` : ''}</button>`; }).join('')}</nav>`;
   const fn = { setup: l2Setup, focus: l2Focus, thesis: l2Thesis, draft: l2Draft, intro: l2Intro, args: l2Args, challenge: l2Challenge, rethink: l2Rethink, concl: l2Concl, blueprint: l2Blueprint, write: l2Write, check: l2Check }[l.step];
   const prev = steps[idx - 1], next = steps[idx + 1];
-  const nav = `<nav class="pnav" aria-label="Section navigation">${prev ? `<button type="button" class="btn" data-act="l2-go" data-arg="${prev.id}">← ${esc(prev.label)}</button>` : '<span></span>'}${next ? `<button type="button" class="btn primary" data-act="l2-go" data-arg="${next.id}">Next — ${esc(next.label)} →</button>` : ''}</nav>`;
-  const full = ['blueprint', 'write'].includes(l.step);
-  const sheet = `<article class="sheet wide turn" aria-labelledby="ptitle"><div class="headline"><span class="entry-no">Composition No. 02 · Entry ${pad2(idx)} / ${pad2(steps.length - 1)}</span><span class="row">${isTUR() ? `<span class="tag">Think, Unthink, Rethink — ${l.preset === 'imd' ? 'IMD' : 'Marketing'}</span>` : '<span class="tag">General academic essay</span>'}${S.mode === 'classroom' ? '<span class="tag">Classroom</span>' : ''}</span></div>${tabs}${fn()}${nav}</article>`;
-  if (full) return `<div>${sheet}</div>`;
-  return `<div class="l2grid">${sheet}<aside class="side" aria-label="Your evolving burger"><details class="side-collapsible" ${innerWidth > 1100 ? 'open' : ''}><summary>Your burger &amp; margin notes</summary><div class="side-body"><h4>Your burger</h4><div data-live="mini"></div><h4>Progress</h4><div data-live="progress"></div><h4>Margin notes</h4><div data-live="sidenotes"></div></div></details></aside></div>`;
+  const nav = `<nav class="pnav" aria-label="Section navigation">${prev ? `<button type="button" class="btn ghost" data-act="l2-go" data-arg="${prev.id}">← ${esc(prev.label)}</button>` : '<span></span>'}${next ? `<button type="button" class="btn primary" data-act="l2-go" data-arg="${next.id}">${esc(next.label)} →</button>` : ''}</nav>`;
+  const right = `<div class="headline"><span class="entry-no">Entry ${pad2(idx)} / ${pad2(steps.length - 1)}${isTUR() ? ` · ${PROG[l.preset]}${l.theme ? ' · ' + esc(l.theme) : ''}` : ''}</span></div>${tabs}${fn()}${nav}`;
+  let left = '<div data-live="l2left"></div>', label = 'your blueprint so far';
+  if (l.step === 'blueprint') { left = `<p class="side-lbl">Your burger</p>${burgerBig()}`; label = 'your burger'; }
+  if (l.step === 'write') { left = `<p class="side-lbl">Your blueprint</p>${outlineHTML()}`; label = 'your blueprint'; }
+  return spread(left, right, { n: idx + 1, leftLabel: label, cls: l.step === 'write' ? 'writing' : '' });
 }
 
+const HOT_TOPICS = ['Social media does more harm than good.', 'Artificial intelligence will create more jobs than it destroys.', 'University education should be free for everyone.', 'Working from home is better than working in an office.', 'Fast fashion should be banned.', 'Smartphones should be banned in schools.', 'Mass tourism does more harm than good.', 'Influencers should be regulated like advertisers.', 'A four-day working week should become the norm.', 'Online learning is as effective as learning in a classroom.'];
+function topicLabel() { const l = S.l2; return isTUR() ? (l.theme ? `Your ${PROG[l.preset]} section: ${l.theme}` : '') : l.topic.trim(); }
 function l2Setup() {
   const l = S.l2, t = isTUR();
-  const topicsPath = l.preset === 'imd' ? 'l2.topicsImd' : 'l2.topicsMkt';
   const l1has = has(S.l1.why) || S.l1.reasons.some(has) || has(S.l1.now);
-  return `<h1 class="title" id="ptitle">Build your own burger.</h1>
-  <div class="prose"><p>A planner for a complete, evidence-based essay. You bring the ideas, the research and the sources. The notebook keeps them in order. It will never write for you.</p></div>
-  <h2 class="q">How do you want to start?</h2>
-  <div class="row">
-    ${l1has ? `<button type="button" class="btn ${l.transferred ? '' : 'primary'}" data-act="transfer">${l.transferred ? 'Transfer Level 1 again' : 'Transfer my Level 1 burger'}</button>` : '<span class="pencil">No Level 1 burger in this session yet.</span>'}
-    <button type="button" class="btn" data-act="l2-new">Start a completely new burger</button>
-  </div>
-  ${l.transferred ? `<p class="okline">Your Level 1 answers and sources have been mapped into this notebook. Review and edit each section. Nothing was discarded: your Level 1 pages remain available.</p>` : ''}
-  <h2 class="q">Project type</h2>
-  ${radios('l2.preset', [['general', 'General Academic Essay', 'Suitable for any academic discipline or topic.'], ['imd', 'Think, Unthink, Rethink — IMD', 'A reflective, evidence-based essay about one aspect of the International Market Development programme.'], ['mkt', 'Think, Unthink, Rethink — Marketing', 'A reflective, evidence-based essay about one aspect of the Bachelor’s degree in Marketing.']], { left: true, rr: true, aria: 'Project type' })}
-  ${t ? `<h3 class="sub">Suggested topics</h3><p class="help">Edit the list if you wish. Click “Use” to make one your topic.</p>
-  ${bl(topicsPath, '', 'Suggested topic')}
-  <div class="chips">${clean(getPath(topicsPath)).map(x => `<button type="button" class="chip" data-act="use-topic" data-text="${esc(x)}">Use: ${esc(x)}</button>`).join('')}</div>
-  <h2 class="q">Jump to a project stage</h2>
-  <p class="help">The project runs over several sessions. Open any stage directly. If you worked elsewhere, paste or type your earlier work into the relevant fields.</p>
+  const start = `<div class="row">${l1has ? `<button type="button" class="btn ${l.transferred ? '' : 'primary'}" data-act="transfer">${l.transferred ? 'Import Level 1 again' : 'Import my Level 1 burger'}</button>` : ''}<button type="button" class="btn" data-act="l2-new">Start a new burger</button></div>${l.transferred ? '<p class="okline">Level 1 imported. Review each section.</p>' : ''}`;
+  const target = `<h2 class="q">Target length</h2><div class="row wc-row">${inp('l2.wcMin', { type: 'number', aria: 'Minimum words', ph: 'min', extra: 'min="0"' })}<span>–</span>${inp('l2.wcMax', { type: 'number', aria: 'Maximum words', ph: 'max', extra: 'min="0"' })}<span>words</span></div>`;
+  if (!t) return `<h1 class="title" id="ptitle">Build your own burger.</h1>
+  <p class="lead">Homework: an essay with an introduction, three body paragraphs (three arguments) and a conclusion — about 500 words.</p>
+  <h2 class="q">Choose your topic</h2>
+  ${radios('l2.topic', HOT_TOPICS.map(x => [x, x]), { cls: 'themes', rr: true, aria: 'Topic' })}
+  ${has(l.topic) && !HOT_TOPICS.includes(l.topic) ? `<p class="note">Your current topic (“${esc(l.topic)}”) is not on the list. Choose one above.</p>` : ''}
+  ${start}${target}`;
+  return `<p class="checkpoint">Think · Unthink · Rethink</p><h1 class="title" id="ptitle">Your ${PROG[l.preset]} section.</h1>
+  <p class="lead">A reflective, evidence-based essay about one aspect of your programme.</p>
+  <h2 class="q">Your programme</h2>
+  <div class="modes" role="radiogroup" aria-label="Programme">${[['imd', 'IMD'], ['mkt', 'Marketing']].map(([k, lb]) => `<label class="pill"><input type="radio" name="f_prog" value="${k}" data-bind="l2.preset" data-rr ${l.preset === k ? 'checked' : ''}><span>${lb}</span></label>`).join('')}</div>
+  <h2 class="q">Choose your section</h2>
+  ${radios('l2.theme', THEMES[l.preset].map(x => [x, x]), { cls: 'themes', rr: true, aria: 'Section' })}
+  ${!l.theme ? '<p class="note">Choose one section to start.</p>' : ''}
+  <h2 class="q">Go to a stage</h2>
   <div class="stage-cards">
-    <button type="button" class="stage" data-act="l2-go" data-arg="thesis"><b>THINK</b><span>Initial position and in-class draft (300–400 words, no AI, no research).</span></button>
-    <button type="button" class="stage" data-act="l2-go" data-arg="args"><b>UNTHINK</b><span>Research portfolio: five or more sources, arguments, counterarguments, bullet points only.</span></button>
-    <button type="button" class="stage" data-act="l2-go" data-arg="rethink"><b>RETHINK</b><span>Revise your thesis, restructure, write the final essay (600–800 words).</span></button>
-  </div>
-  <p class="pencil">Think, Unthink, Rethink is the thinking process. Burger and PEEL are the writing structures. Your final essay does not need sections called Think, Unthink and Rethink.</p>` : ''}
-  <h2 class="q">Target essay length</h2>
-  <div class="grid2" style="max-width:420px"><div><label class="mini-label" for="${fid('l2.wcMin')}">Minimum words</label>${inp('l2.wcMin', { type: 'number', extra: 'min="0" inputmode="numeric"' })}</div><div><label class="mini-label" for="${fid('l2.wcMax')}">Maximum words</label>${inp('l2.wcMax', { type: 'number', extra: 'min="0" inputmode="numeric"' })}</div></div>`;
+    <button type="button" class="stage" data-act="l2-go" data-arg="thesis"><b>THINK</b><span>Initial position · in-class draft</span></button>
+    <button type="button" class="stage" data-act="l2-go" data-arg="args"><b>UNTHINK</b><span>Research · 5+ sources · arguments</span></button>
+    <button type="button" class="stage" data-act="l2-go" data-arg="rethink"><b>RETHINK</b><span>Revised thesis · final essay</span></button>
+  </div>${start}${target}`;
 }
 function l2Focus() {
   const l = S.l2;
-  const order = l.startFrom === 'question' ? ['rq', 'topic', 'aspect', 'worth'] : l.startFrom === 'statement' ? ['topic', 'aspect', 'rq', 'worth'] : ['topic', 'aspect', 'worth', 'rq'];
   const Q = {
-    topic: q(l.startFrom === 'statement' ? 'What is your topic? (Paste the statement you want to investigate if you started from one.)' : 'What is your topic?', ta('l2.topic', { rows: 2 }), { for: fid('l2.topic') }),
-    aspect: q('What specific aspect are you investigating?', ta('l2.aspect', { rows: 2 }), { for: fid('l2.aspect') }),
-    worth: q('Why is this worth investigating?', ta('l2.worth', { rows: 3 }), { for: fid('l2.worth') }),
-    rq: q('What is your research question?', ta('l2.rq', { rows: 2 }) + `<div class="chips" aria-label="Optional question starters">${['To what extent…?', 'How does…?', 'Under which conditions…?', 'What are the implications of…?', 'How effective is…?', 'Should…?'].map(s => `<button type="button" class="chip" data-act="insert" data-target="${fid('l2.rq')}" data-text="${esc(s)}">${esc(s)}</button>`).join('')}</div>`, { for: fid('l2.rq') })
+    topic: `<div class="recall"><span class="lbl">${isTUR() ? 'Your section' : 'Your topic'}</span>${isTUR() ? (l.theme ? esc(PROG[l.preset] + ' — ' + l.theme) : '<span class="missing">not chosen yet</span>') : (has(l.topic) ? esc(l.topic) : '<span class="missing">not chosen yet</span>')} <button type="button" class="btn small ghost" data-act="l2-go" data-arg="setup">Change</button></div>`,
+    aspect: f1('Specific aspect', 'l2.aspect', null, { ph: 'What exactly are you looking at?' }),
+    worth: f1('Why it matters', 'l2.worth', ['It matters because…', 'This is important for…', 'Recent changes…'], { rows: 2 }),
+    rq: f1('Research question', 'l2.rq', ['To what extent…?', 'How does…?', 'Under which conditions…?', 'What are the implications of…?', 'How effective is…?', 'Should…?'], { rows: 2 })
   };
+  const order = l.startFrom === 'question' ? ['rq', 'topic', 'aspect', 'worth'] : ['topic', 'aspect', 'worth', 'rq'];
   return `<h1 class="title" id="ptitle">Define your focus.</h1>
-  <p class="help">Where are you starting from?</p>
-  ${radios('l2.startFrom', [['topic', 'A general topic'], ['question', 'A research question'], ['statement', 'A statement to investigate']], { cls: 'three', rr: true, aria: 'Starting point' })}
   ${order.map(k => Q[k]).join('')}
-  ${bq('Key concepts', 'l2.concepts', { help: 'Which terms will you need to define?' })}
-  ${bq('Scope', 'l2.scope', { help: 'What is in, what is out? (context, period, population, market…)' })}
-  <h2 class="q">Check your question</h2>
-  ${chk('l2.check.specific', 'Is my question specific?')}${chk('l2.check.investigable', 'Can it be investigated?')}${chk('l2.check.perspectives', 'Does it allow for different perspectives?')}${chk('l2.check.manageable', 'Is it manageable within the expected word count?')}
-  <div class="grid2" style="max-width:420px"><div><label class="mini-label" for="${fid('l2.wcMin')}">Target: minimum words</label>${inp('l2.wcMin', { type: 'number' })}</div><div><label class="mini-label" for="${fid('l2.wcMax')}">Target: maximum words</label>${inp('l2.wcMax', { type: 'number' })}</div></div>`;
+  <div class="grid2">${bq('Key concepts', 'l2.concepts', { ph: 'A term to define' })}${bq('Scope', 'l2.scope', { ph: 'In / out: context, period, market…' })}</div>
+  <details class="mini-details"><summary>Check your question</summary>${chk('l2.check.specific', 'Specific')}${chk('l2.check.investigable', 'Can be investigated')}${chk('l2.check.perspectives', 'Allows different perspectives')}${chk('l2.check.manageable', 'Manageable in the word count')}</details>`;
 }
+const THESIS_STARTERS = ['Although…, I believe that…', 'While…, it could be argued that…', '…provided that…', '…under certain conditions.', 'The available evidence suggests that…', 'On balance,…'];
 function l2Thesis() {
   const t = isTUR();
-  return `${t ? '<p class="checkpoint">THINK — What do I currently believe?</p>' : ''}<h1 class="title" id="ptitle">Develop your initial thesis.</h1>
-  <aside class="margin-note">A strong thesis is: clear · specific · debatable · defensible · nuanced.</aside>
-  ${S.l2.rq.trim() ? `<div class="recall"><span class="lbl">Your research question</span>${esc(S.l2.rq)}</div>` : '<p class="note">Write your research question first (Focus).</p>'}
-  ${q('What is your current answer to your research question?', ta('l2.currentAnswer', { rows: 3 }), { for: fid('l2.currentAnswer') })}
-  ${q('What is your initial position?', ta('l2.initialPosition', { rows: 2 }), { for: fid('l2.initialPosition') })}
-  ${bq('What assumptions are you making?', 'l2.assumptions')}
-  ${bq('Under which conditions might your position be valid?', 'l2.conditions')}
-  ${q('Initial thesis statement', ta('l2.initialThesis', { rows: 3 }), { for: fid('l2.initialThesis'), help: 'One or two complete sentences. This version is kept so you can compare it with your final thesis.' })}`;
+  return `${t ? '<p class="checkpoint">THINK — What do I currently believe?</p>' : ''}<h1 class="title" id="ptitle">Your initial thesis.</h1>
+  ${S.l2.rq.trim() ? `<div class="recall"><span class="lbl">Question</span>${esc(S.l2.rq)}</div>` : ''}
+  ${f1('Your current answer', 'l2.currentAnswer', ['My answer is…', 'I think that…', 'It depends on…'], { rows: 2 })}
+  ${f1('Your position', 'l2.initialPosition', null, { ph: 'Agree, disagree, partly…' })}
+  <div class="grid2">${bq('Assumptions', 'l2.assumptions', { ph: 'I assume that…' })}${bq('Valid when…', 'l2.conditions', { ph: 'Only if…' })}</div>
+  ${f1('Initial thesis', 'l2.initialThesis', THESIS_STARTERS, { rows: 2 })}
+  <div class="tags"><span>clear</span><span>specific</span><span>debatable</span><span>defensible</span><span>nuanced</span></div>`;
 }
 function l2Draft() {
-  const wc = words(S.l2.draft.text);
   return `<p class="checkpoint">THINK — Initial draft</p><h1 class="title" id="ptitle">Your in-class draft.</h1>
-  <aside class="margin-note">Written in class · from what you already know · no AI · no research needed · 300–400 words.</aside>
-  <p class="prose">Type or paste the draft you wrote in class. It stays your starting point for Rethink.</p>
-  ${q('Initial draft', ta('l2.draft.text', { rows: 14 }), { for: fid('l2.draft.text') })}
-  <p class="wc" data-live="draftwc">${wc} words · suggested 300–400</p>
-  ${q('Teacher feedback', ta('l2.draft.feedback', { rows: 5 }), { for: fid('l2.draft.feedback'), help: 'Copy your teacher’s comments here when you receive them.' })}
-  <div class="row"><button type="button" class="btn" data-act="print" data-kind="draft">Print initial draft</button>${copyBtn('draft', '', 'Copy initial draft')}</div>`;
+  <div class="tags"><span>in class</span><span>no AI</span><span>no research</span><span>300–400 words</span></div>
+  ${q('Draft', ta('l2.draft.text', { rows: 14, ph: 'Type or paste your draft' }), { for: fid('l2.draft.text') })}
+  <p class="wc" data-live="draftwc">${words(S.l2.draft.text)} words</p>
+  ${q('Teacher feedback', ta('l2.draft.feedback', { rows: 4 }), { for: fid('l2.draft.feedback') })}
+  <div class="row"><button type="button" class="btn" data-act="print" data-kind="draft">Print</button>${copyBtn('draft', '', 'Copy')}</div>`;
 }
 function l2Intro() {
   const l = S.l2, tp = has(l.revisedThesis) ? 'l2.revisedThesis' : 'l2.initialThesis';
-  return `<h1 class="title" id="ptitle">Prepare your introduction.</h1>
-  <p class="pencil">Bullet points only. You will write the sentences later, yourself.</p>
-  <section class="block"><h2 class="block-title">Context</h2>${bq('What is the broader topic? Why does it matter? What background information is necessary?', 'l2.intro.context')}</section>
-  <section class="block"><h2 class="block-title">Focus</h2>${bq('What specific issue are you investigating? Are there key concepts to define?', 'l2.intro.focus')}</section>
-  <section class="block"><h2 class="block-title">Thesis statement</h2>${q(tp === 'l2.revisedThesis' ? 'Current thesis (your revised thesis)' : 'Current thesis (your initial thesis)', ta(tp, { rows: 3 }), { for: fid(tp), help: 'One or two complete sentences.' })}</section>
-  <section class="block"><h2 class="block-title">Roadmap</h2>${bq('What main arguments will your essay develop, and in which order?', 'l2.intro.roadmap')}
-  <button type="button" class="btn small" data-act="roadmap-sync">Update roadmap from my argument titles</button> <span class="pencil">Copies your own argument titles in their current order.</span></section>`;
+  return `<h1 class="title" id="ptitle">Introduction.</h1>
+  <p class="lead">Bullet points only.</p>
+  ${bq('Context', 'l2.intro.context', { ph: 'Broader topic, why it matters, background' })}
+  ${bq('Focus', 'l2.intro.focus', { ph: 'Specific issue, concepts to define' })}
+  ${f1(tp === 'l2.revisedThesis' ? 'Thesis (revised)' : 'Thesis', tp, null, { rows: 2 })}
+  ${bq('Roadmap', 'l2.intro.roadmap', { ph: 'Your main arguments, in order' })}
+  <button type="button" class="btn small" data-act="roadmap-sync">Use my argument titles</button>`;
 }
 const EV_KINDS = [['quotation', 'Direct quotation'], ['paraphrase', 'Paraphrased finding'], ['statistic', 'Statistic or dataset'], ['theory', 'Theory or concept'], ['case', 'Documented case study'], ['personal', 'Personal experience']];
 function evCiteLive(ep) {
@@ -1495,116 +1761,102 @@ function evCiteLive(ep) {
   const loc = fmtLoc(e.locType, e.locator); const ls = srcList(e.sourceIds);
   if (!ls.length) return e.kind === 'personal' ? '' : '<span class="note">What’s your source?</span>';
   const p = ls.length > 1 ? cMulti(ls) : cParen(ls[0], loc);
-  return `<span class="mini-label" style="margin:0">Citation</span><code>${p}</code>${copyTextBtn(plain(p))}${ls.length === 1 ? `<code>${cNarr(ls[0], loc)}</code>${copyTextBtn(plain(cNarr(ls[0], loc)))}` : ''}`;
+  return `<code>${p}</code>${copyTextBtn(plain(p))}${ls.length === 1 ? `<code>${cNarr(ls[0], loc)}</code>${copyTextBtn(plain(cNarr(ls[0], loc)))}` : ''}`;
 }
-function copyTextBtn(text, label = 'Copy') { return `<button type="button" class="btn small" data-act="copy-text" data-text="${esc(text)}">${label}</button>`; }
+function copyTextBtn(text, label = 'Copy') { return `<button type="button" class="btn small ghost" data-act="copy-text" data-text="${esc(text)}">${label}</button>`; }
 function argRefsLive(id) {
   const a = S.l2.args.find(x => x.id === id); if (!a) return '';
   const ids = [...new Set(a.evidence.flatMap(e => e.sourceIds).concat(a.counters.flatMap(c => c.sourceIds)))];
   const ls = srcList(ids);
-  if (!ls.length) return '<p class="pencil">No sources linked to this argument yet.</p>';
-  return ls.map(s => `<div class="cite-line"><code>${cParen(s)}</code>${copyTextBtn(plain(cParen(s)))}<code>${cNarr(s)}</code>${copyTextBtn(plain(cNarr(s)))}</div>`).join('') +
-    (ls.length > 1 ? `<div class="cite-line"><span class="mini-label" style="margin:0">All together</span><code>${cMulti(ls)}</code>${copyTextBtn(plain(cMulti(ls)))}</div>` : '');
+  if (!ls.length) return '';
+  return `<span class="mini-label">Citations</span>` + ls.map(s => `<div class="cite-line"><code>${cParen(s)}</code>${copyTextBtn(plain(cParen(s)))}<code>${cNarr(s)}</code>${copyTextBtn(plain(cNarr(s)))}</div>`).join('') +
+    (ls.length > 1 ? `<div class="cite-line"><code>${cMulti(ls)}</code>${copyTextBtn(plain(cMulti(ls)))}</div>` : '');
 }
 function argCard(a, i, n) {
   const p = `l2.args.#${a.id}`;
   const ev = a.evidence.map((e, j) => {
     const ep = `${p}.evidence.#${e.id}`;
-    return `<div class="evidence"><div class="row between"><span class="mini-label" style="margin:0">Evidence ${j + 1}</span><button type="button" class="btn small ghost" data-act="ev-del" data-path="${p}" data-id="${e.id}">Remove evidence</button></div>
-     <div class="grid2"><div><label class="mini-label" for="${fid(ep + '.kind')}">Type of evidence</label>${sel(ep + '.kind', EV_KINDS, { rr: true })}</div>
-     <div class="grid2" style="gap:.4rem"><div><label class="mini-label" for="${fid(ep + '.locType')}">Locator</label>${sel(ep + '.locType', [['page', 'Page'], ['para', 'Paragraph'], ['other', 'Other']])}</div><div><label class="mini-label" for="${fid(ep + '.locator')}">Page, paragraph…</label>${inp(ep + '.locator', { ph: '12–14' })}</div></div></div>
-     ${e.kind === 'personal' ? '<p class="note">Personal experience alone does not establish a general conclusion. Pair it with research.</p>' : ''}
-     ${e.kind === 'quotation' ? '<p class="pencil">Copy the words exactly and note the page or paragraph.</p>' : ''}
-     <span class="mini-label">Relevant findings, statistics, theories, quotations or cases</span>${bl(ep + '.text', 'What did you find?', 'Evidence bullet')}
-     <span class="mini-label">Linked sources</span>${sourceLinker(ep)}
+    return `<div class="evidence"><div class="ev-row">${sel(ep + '.kind', EV_KINDS, { rr: true, aria: 'Type of evidence' })}${sel(ep + '.locType', [['page', 'p.'], ['para', 'para.'], ['other', 'other']], { aria: 'Locator type' })}${inp(ep + '.locator', { ph: 'page', aria: 'Page or paragraph' })}<button type="button" class="icon-btn" data-act="ev-del" data-path="${p}" data-id="${e.id}" aria-label="Remove evidence ${j + 1}" title="Remove">✕</button></div>
+     ${e.kind === 'personal' ? '<p class="note">Personal experience alone is not a general conclusion.</p>' : ''}
+     ${bl(ep + '.text', 'Finding, statistic, quotation, case…', 'Evidence')}
+     ${sourceLinker(ep)}
      <div class="cite-line" data-live="evcite" data-arg="${ep}"></div></div>`;
   }).join('');
-  const ctr = a.counters.map((c, j) => {
+  const ctr = a.counters.map(c => {
     const cp = `${p}.counters.#${c.id}`;
-    return `<div class="counter-box"><div class="row between"><span class="block-title" style="font-size:1rem">Counterargument ${j + 1}</span><button type="button" class="btn small ghost" data-act="actr-del" data-path="${p}" data-id="${c.id}">Remove</button></div>
-    ${bq('Alternative perspective', cp + '.perspective')}${bq('Supporting evidence', cp + '.evidence')}<span class="mini-label">Linked sources</span>${sourceLinker(cp)}
-    ${bq('Evaluation — how strong is this objection?', cp + '.evaluation')}
-    <label class="mini-label" for="${fid(cp + '.rtype')}">Your answer is a…</label>${sel(cp + '.rtype', [['rebuttal', 'Rebuttal — responding to the objection'], ['concession', 'Concession — acknowledging it is valid'], ['reconsideration', 'Reconsideration — modifying my position']])}
-    ${bq('Rebuttal or acknowledgement', cp + '.response')}</div>`;
+    return `<div class="counter-box"><div class="row between"><span class="qlabel" style="margin:0">Counterargument</span><button type="button" class="icon-btn" data-act="actr-del" data-path="${p}" data-id="${c.id}" aria-label="Remove counterargument">✕</button></div>
+    ${bl(cp + '.perspective', 'Alternative perspective', 'Perspective')}${bl(cp + '.evidence', 'Supporting evidence', 'Evidence')}${sourceLinker(cp)}
+    ${bl(cp + '.evaluation', 'How strong is it?', 'Evaluation')}
+    ${sel(cp + '.rtype', [['rebuttal', 'Rebuttal'], ['concession', 'Concession'], ['reconsideration', 'Reconsideration']], { aria: 'Type of response' })}
+    ${bl(cp + '.response', 'Your rebuttal or acknowledgement', 'Response')}</div>`;
   }).join('');
+  const sec = (letter, name, inner) => `<div class="peel-sec"><h3 class="sub">${letter ? `<span class="peel">${letter}</span>` : ''}${name}</h3>${inner}</div>`;
   return `<article class="arg-card ${a.collapsed ? 'collapsed' : ''}" id="card-${a.id}" aria-label="${esc(argLabel(a, i))}">
-  <div class="arg-head"><span class="num">ARG ${pad2(i + 1)}</span>${inp(p + '.title', { ph: 'Short title, e.g. “AI saves study time”', aria: 'Argument title', cls: 'argtitle' })}
-   <button type="button" class="icon-btn" data-act="arg-move" data-id="${a.id}" data-dir="-1" ${i === 0 ? 'disabled' : ''} aria-label="Move argument up" title="Move up">↑</button>
-   <button type="button" class="icon-btn" data-act="arg-move" data-id="${a.id}" data-dir="1" ${i === n - 1 ? 'disabled' : ''} aria-label="Move argument down" title="Move down">↓</button>
-   <button type="button" class="icon-btn" data-act="arg-dup" data-id="${a.id}" aria-label="Duplicate argument" title="Duplicate">⧉</button>
-   <button type="button" class="icon-btn" data-act="arg-del" data-id="${a.id}" aria-label="Delete argument" title="Delete">✕</button>
-   <button type="button" class="icon-btn" data-act="arg-toggle" data-id="${a.id}" aria-expanded="${!a.collapsed}" aria-label="${a.collapsed ? 'Expand' : 'Collapse'} argument" title="${a.collapsed ? 'Expand' : 'Collapse'}">${a.collapsed ? '+' : '–'}</button></div>
+  <div class="arg-head"><span class="num">${pad2(i + 1)}</span>${inp(p + '.title', { ph: 'Short title', aria: 'Argument title' })}
+   <button type="button" class="icon-btn" data-act="arg-move" data-id="${a.id}" data-dir="-1" ${i === 0 ? 'disabled' : ''} aria-label="Move up" title="Move up">↑</button>
+   <button type="button" class="icon-btn" data-act="arg-move" data-id="${a.id}" data-dir="1" ${i === n - 1 ? 'disabled' : ''} aria-label="Move down" title="Move down">↓</button>
+   <button type="button" class="icon-btn" data-act="arg-dup" data-id="${a.id}" aria-label="Duplicate" title="Duplicate">⧉</button>
+   <button type="button" class="icon-btn" data-act="arg-del" data-id="${a.id}" aria-label="Delete" title="Delete">✕</button>
+   <button type="button" class="icon-btn" data-act="arg-toggle" data-id="${a.id}" aria-expanded="${!a.collapsed}" aria-label="${a.collapsed ? 'Expand' : 'Collapse'}" title="${a.collapsed ? 'Expand' : 'Collapse'}">${a.collapsed ? '+' : '–'}</button></div>
   <div class="arg-body">
    <div data-live="argnotes" data-arg="${a.id}"></div>
-   <h3 class="sub"><span class="peel">P</span>Point</h3>${bq('What is your main claim? What are you trying to demonstrate?', p + '.point')}
-   <h3 class="sub"><span class="peel">E</span>Evidence</h3><p class="help">What research supports your claim? What are the relevant findings? Add one entry per piece of evidence.</p>${ev}
-   <button type="button" class="btn small" data-act="ev-add" data-path="${p}">+ Add evidence</button>
-   <h3 class="sub"><span class="peel">E</span>Explanation</h3>${bq('Why does this evidence support your claim? What does it demonstrate? How should it be interpreted?', p + '.explanation')}
-   <h3 class="sub"><span class="peel">L</span>Link</h3>${bq('How does this argument answer your research question? How does it support your thesis?', p + '.link')}
-   <h3 class="sub">Critical evaluation</h3>${bq('Limitations? Alternative interpretations? Does it apply to your context? Methodological weaknesses? What remains uncertain?', p + '.critical')}
-   <h3 class="sub">Referencing</h3><p class="help">APA 7 in-text citations for the sources in this argument.</p><div data-live="argrefs" data-arg="${a.id}"></div>
-   <h3 class="sub">Counterarguments for this argument <span class="tag">Optional</span></h3>${ctr}
-   <button type="button" class="btn small" data-act="actr-add" data-path="${p}">+ Add a counterargument to this argument</button>
+   ${sec('P', 'Point', bl(p + '.point', 'Your main claim', 'Point'))}
+   ${sec('E', 'Evidence', ev + `<button type="button" class="bl-add" data-act="ev-add" data-path="${p}">+ Add evidence</button>`)}
+   ${sec('E', 'Explanation', bl(p + '.explanation', 'Why it supports your claim', 'Explanation'))}
+   ${sec('L', 'Link', bl(p + '.link', 'How it answers your question', 'Link'))}
+   ${sec('', 'Critical evaluation', bl(p + '.critical', 'Limits, other interpretations, uncertainty', 'Critical evaluation'))}
+   <div data-live="argrefs" data-arg="${a.id}"></div>
+   ${ctr}<button type="button" class="bl-add" data-act="actr-add" data-path="${p}">+ Counterargument</button>
   </div></article>`;
 }
 function l2Args() {
   const l = S.l2;
-  return `${isTUR() ? '<p class="checkpoint">UNTHINK — Research portfolio</p>' : ''}<h1 class="title" id="ptitle">Build your arguments.</h1>
-  <aside class="margin-note">One argument = one body paragraph = one layer of your burger. Bullet points, not sentences.</aside>
+  return `${isTUR() ? '<p class="checkpoint">UNTHINK — Research portfolio</p>' : ''}<h1 class="title" id="ptitle">Arguments.</h1>
+  <p class="lead">${isTUR() ? 'One argument = one paragraph = one layer.' : 'Three arguments = three paragraphs = three layers.'}</p>
   ${currentThesis() ? `<div class="recall"><span class="lbl">Thesis</span>${esc(currentThesis())}</div>` : ''}
-  <div class="row"><button type="button" class="btn primary" data-act="arg-add">+ Add an argument</button>${l.args.length ? `<button type="button" class="btn small" data-act="arg-all" data-arg="1">Collapse all</button><button type="button" class="btn small" data-act="arg-all" data-arg="0">Expand all</button>` : ''}<button type="button" class="btn small" data-act="sources">Open source library (${S.sources.length})</button></div>
-  ${l.args.length ? l.args.map((a, i) => argCard(a, i, l.args.length)).join('') + '<button type="button" class="btn" data-act="arg-add">+ Add another argument</button>' : '<p class="note">No arguments yet. Add your first one.</p>'}`;
+  ${l.args.map((a, i) => argCard(a, i, l.args.length)).join('')}
+  <div class="row"><button type="button" class="btn primary" data-act="arg-add">+ Add an argument</button>${l.args.length > 1 ? `<button type="button" class="btn small ghost" data-act="arg-all" data-arg="1">Collapse all</button><button type="button" class="btn small ghost" data-act="arg-all" data-arg="0">Expand all</button>` : ''}</div>`;
 }
 function counterCard(c, i, n) {
   const p = `l2.counters.#${c.id}`;
-  return `<article class="counter-box" id="card-${c.id}"><div class="arg-head" style="border:0;padding:0 0 .4rem"><span class="num">COUNTER ${pad2(i + 1)}</span>${inp(p + '.title', { ph: 'Short label', aria: 'Counterargument label' })}
-   <button type="button" class="icon-btn" data-act="ctr-move" data-id="${c.id}" data-dir="-1" ${i === 0 ? 'disabled' : ''} aria-label="Move up">↑</button><button type="button" class="icon-btn" data-act="ctr-move" data-id="${c.id}" data-dir="1" ${i === n - 1 ? 'disabled' : ''} aria-label="Move down">↓</button><button type="button" class="icon-btn" data-act="ctr-del" data-id="${c.id}" aria-label="Delete counterargument">✕</button></div>
-   <div data-live="ctrnotes" data-arg="${c.id}"></div>
-   ${bq('What would someone who disagrees with your thesis argue?', p + '.argue')}
-   ${bq('Why is this perspective legitimate?', p + '.legit')}
-   ${bq('What evidence supports it?', p + '.evidence')}<span class="mini-label">Linked sources</span>${sourceLinker(p)}
-   ${bq('What are its limitations?', p + '.limits')}
-   <span class="qlabel">How do you answer it?</span>
-   ${radios(p + '.rtype', [['rebuttal', 'Rebuttal', 'Responding to the objection.'], ['concession', 'Concession', 'Acknowledging the objection is valid.'], ['reconsideration', 'Reconsideration', 'Modifying your original position.']], { left: true, cls: 'three', aria: 'Type of response' })}
-   ${bq('How would you respond?', p + '.respond')}
-   ${bq('Should your thesis be reconsidered?', p + '.reconsider')}
-   <label class="mini-label" for="${fid(p + '.placement')}">In the burger, show this as…</label>${sel(p + '.placement', [['separate', 'A separate layer'], ...S.l2.args.map((a, j) => [a.id, 'Part of ' + argLabel(a, j)])], { rr: false })}
+  return `<article class="arg-card" id="card-${c.id}"><div class="arg-head"><span class="num">C${i + 1}</span>${inp(p + '.title', { ph: 'Short label', aria: 'Counterargument label' })}
+   <button type="button" class="icon-btn" data-act="ctr-move" data-id="${c.id}" data-dir="-1" ${i === 0 ? 'disabled' : ''} aria-label="Move up">↑</button><button type="button" class="icon-btn" data-act="ctr-move" data-id="${c.id}" data-dir="1" ${i === n - 1 ? 'disabled' : ''} aria-label="Move down">↓</button><button type="button" class="icon-btn" data-act="ctr-del" data-id="${c.id}" aria-label="Delete">✕</button></div>
+   <div class="arg-body"><div data-live="ctrnotes" data-arg="${c.id}"></div>
+   ${bq('They would argue', p + '.argue', { ph: 'Some people argue that…' })}
+   ${bq('Why it’s legitimate', p + '.legit')}
+   ${bq('Evidence', p + '.evidence')}${sourceLinker(p)}
+   ${bq('Its limits', p + '.limits')}
+   ${radios(p + '.rtype', [['rebuttal', 'Rebuttal', 'I respond'], ['concession', 'Concession', 'It’s valid'], ['reconsideration', 'Reconsideration', 'I adjust my view']], { cls: 'three', aria: 'Type of response' })}
+   ${bq('Your response', p + '.respond', { ph: 'That’s true, but…' })}
+   ${bq('Rethink your thesis?', p + '.reconsider', { opt: true })}
+   <div class="row"><label class="mini-label" for="${fid(p + '.placement')}">Show in burger</label>${sel(p + '.placement', [['separate', 'As its own layer'], ...S.l2.args.map((a, j) => [a.id, 'With ' + argLabel(a, j)])])}</div></div>
   </article>`;
 }
 function l2Challenge() {
   const l = S.l2, t = isTUR();
-  return `${t ? '<p class="checkpoint">UNTHINK — What challenges my assumptions?</p>' : ''}<h1 class="title" id="ptitle">Challenge your own arguments.</h1>
-  <aside class="margin-note">Not every counterargument has to be defeated. Conceding a valid point is a strength.</aside>
-  ${t ? `<section class="block"><h2 class="block-title">Research reflection</h2>
-  ${bq('What surprised you during your research?', 'l2.unthink.surprised')}${bq('Which initial beliefs were challenged?', 'l2.unthink.challenged')}${bq('Which beliefs were reinforced?', 'l2.unthink.reinforced')}${bq('What remains uncertain?', 'l2.unthink.uncertain')}${bq('What did you initially overlook?', 'l2.unthink.overlooked')}</section>` : ''}
-  <section class="block"><h2 class="block-title">Counterarguments to your thesis</h2>
-  <div class="row" style="margin:.6rem 0"><button type="button" class="btn primary" data-act="ctr-add">+ Add a counterargument</button></div>
-  ${l.counters.map((c, i) => counterCard(c, i, l.counters.length)).join('') || '<p class="note">Consider another perspective.</p>'}
-  ${l.counters.length ? '<button type="button" class="btn" data-act="ctr-add">+ Add another counterargument</button>' : ''}</section>`;
+  return `${t ? '<p class="checkpoint">UNTHINK — What challenges my assumptions?</p>' : ''}<h1 class="title" id="ptitle">Challenge yourself.</h1>
+  <p class="lead">Not every objection has to be defeated.</p>
+  ${t ? `<div class="grid2">${bq('What surprised you?', 'l2.unthink.surprised')}${bq('Beliefs challenged', 'l2.unthink.challenged')}${bq('Beliefs reinforced', 'l2.unthink.reinforced')}${bq('Still uncertain', 'l2.unthink.uncertain')}${bq('What you overlooked', 'l2.unthink.overlooked')}</div>` : ''}
+  ${l.counters.map((c, i) => counterCard(c, i, l.counters.length)).join('')}
+  <button type="button" class="btn primary" data-act="ctr-add">+ Add a counterargument</button>`;
 }
 function l2Rethink() {
   const l = S.l2, t = isTUR();
   return `${t ? '<p class="checkpoint">RETHINK — What do I now conclude, and why?</p>' : ''}<h1 class="title" id="ptitle">Rethink your thesis.</h1>
-  <div class="compare"><div class="col"><span class="lbl">Initial thesis</span>${has(l.initialThesis) ? textBlock(l.initialThesis) : '<span class="missing">Not written (Step 2).</span>'}</div><div class="arrow" aria-hidden="true">→</div>
-  <div class="col"><label class="lbl" for="${fid('l2.revisedThesis')}">Revised thesis</label>${ta('l2.revisedThesis', { rows: 4 })}${has(l.initialThesis) && !has(l.revisedThesis) ? '<button type="button" class="btn small" data-act="copy-initial" style="margin-top:.4rem">Start from my initial thesis</button>' : ''}</div></div>
-  <p class="pencil">The revised thesis becomes the central thesis of your blueprint. Both versions are kept.</p>
-  ${t ? `<p class="help">Revisit your initial draft${has(l.draft.feedback) ? ' and your teacher’s feedback' : ''}.</p>${has(l.draft.feedback) ? `<div class="recall"><span class="lbl">Teacher feedback</span>${textBlock(l.draft.feedback)}</div>` : ''}` : ''}
-  ${bq('What does the available evidence suggest?', 'l2.rethink.suggests')}
-  <span class="qlabel">Has your position changed?</span>${radios('l2.rethink.changed', [['sig', 'Yes, significantly'], ['nuanced', 'It has become more nuanced'], ['same', 'No, but it is better supported'], ['less', 'I am less certain']], { left: true, aria: 'Has your position changed?' })}
-  ${bq('How has it become more nuanced?', 'l2.rethink.nuanced')}
-  ${bq('Which arguments are strongest?', 'l2.rethink.strongest')}
-  ${bq('Which arguments should be removed or reconsidered?', 'l2.rethink.remove')}
-  ${bq('Under which conditions is your position valid?', 'l2.rethink.conditions')}`;
+  ${t && has(l.draft.feedback) ? `<div class="recall"><span class="lbl">Teacher feedback</span>${textBlock(l.draft.feedback)}</div>` : ''}
+  <div class="compare"><div class="col"><span class="lbl">Before</span>${has(l.initialThesis) ? textBlock(l.initialThesis) : '<span class="missing">No initial thesis yet</span>'}</div><div class="arrow" aria-hidden="true">→</div>
+  <div class="col"><label class="lbl" for="${fid('l2.revisedThesis')}">Now</label>${ta('l2.revisedThesis', { rows: 3 })}${chipsFor(fid('l2.revisedThesis'), THESIS_STARTERS)}${has(l.initialThesis) && !has(l.revisedThesis) ? '<button type="button" class="btn small ghost" data-act="copy-initial">Start from my initial thesis</button>' : ''}</div></div>
+  ${radios('l2.rethink.changed', [['sig', 'Changed'], ['nuanced', 'More nuanced'], ['same', 'Same, better supported'], ['less', 'Less certain']], { cls: 'four', aria: 'Has your position changed?' })}
+  <div class="grid2">${bq('What the evidence suggests', 'l2.rethink.suggests')}${bq('Strongest arguments', 'l2.rethink.strongest')}${bq('More nuanced how?', 'l2.rethink.nuanced')}${bq('Remove or reconsider', 'l2.rethink.remove')}</div>
+  ${bq('Valid under which conditions?', 'l2.rethink.conditions')}`;
 }
 function l2Concl() {
-  return `<h1 class="title" id="ptitle">Prepare your conclusion.</h1>
-  <aside class="margin-note">No new arguments · don’t just repeat the introduction · answer the research question directly · stay consistent with your revised thesis.</aside>
-  ${currentThesis() ? `<div class="recall"><span class="lbl">Revised thesis</span>${esc(currentThesis())}</div>` : ''}
-  <section class="block"><h2 class="block-title">Synthesis</h2>${bq('What are your main findings?', 'l2.concl.synthesis')}</section>
-  <section class="block"><h2 class="block-title">Final answer</h2>${bq('How do you answer your research question?', 'l2.concl.answer')}</section>
-  <section class="block"><h2 class="block-title">Implications</h2>${bq('Why does your conclusion matter?', 'l2.concl.implications')}</section>
-  <section class="block"><h2 class="block-title">Limitations <span class="tag">Optional</span></h2>${bq('What remains uncertain?', 'l2.concl.limitations')}</section>
-  <section class="block"><h2 class="block-title">Further research <span class="tag">Optional</span></h2>${bq('What questions could be investigated in the future?', 'l2.concl.further')}</section>`;
+  return `<h1 class="title" id="ptitle">Conclusion.</h1>
+  <div class="tags"><span>no new arguments</span><span>don’t just repeat</span><span>answer the question</span><span>match your thesis</span></div>
+  ${bq('Synthesis', 'l2.concl.synthesis', { ph: 'Your main findings' })}
+  ${bq('Final answer', 'l2.concl.answer', { ph: 'Your answer to the research question' })}
+  ${bq('Implications', 'l2.concl.implications', { ph: 'Why it matters' })}
+  <div class="grid2">${bq('Limitations', 'l2.concl.limitations', { opt: true, ph: 'What remains uncertain' })}${bq('Further research', 'l2.concl.further', { opt: true, ph: 'Future questions' })}</div>`;
 }
 
 /* ---------- burger (big, interactive) ---------- */
@@ -1694,15 +1946,13 @@ function alertList() {
   return `<ul class="outline">${al.map(a => `<li><button type="button" class="btn ghost small" style="text-transform:none;letter-spacing:0;font-family:var(--read);font-size:.95rem;font-weight:400;text-align:left" data-act="${a.step === 'sources' ? 'edit-src' : 'l2-go'}" data-arg="${a.step}" data-target="${a.target || ''}" data-id="${a.target || ''}"><span class="note" style="margin:0 .4rem 0 0">${esc(a.note)}</span>${esc(a.msg)}</button></li>`).join('')}</ul>`;
 }
 function l2Blueprint() {
-  const v = S.l2.view, { t, d } = completion();
-  return `<h1 class="title" id="ptitle">Your burger &amp; essay blueprint.</h1>
-  <div class="row between"><div class="views" role="group" aria-label="View">${[['burger', 'Burger view'], ['outline', 'Academic outline'], ['side', 'Side by side']].map(([k, lbl]) => `<button type="button" data-act="bp-view" data-arg="${k}" aria-pressed="${v === k}">${lbl}</button>`).join('')}</div>
-  <span class="progress-meter">${d} of ${t} items filled in</span></div>
-  <div class="bp-grid ${v === 'side' ? 'side-by-side' : ''}">${v !== 'outline' ? `<section aria-label="Burger view">${burgerBig()}</section>` : ''}${v !== 'burger' ? `<section aria-label="Academic outline">${outlineHTML({ copyBtns: true })}</section>` : ''}</div>
-  <section class="block"><h2 class="block-title">Keep your blueprint</h2><div class="row" style="margin-top:.6rem">
-   ${copyBtn('blueprint', '', 'Copy complete essay blueprint')}${copyBtn('references', '', 'Copy reference list')}<button type="button" class="btn" data-act="print" data-kind="blueprint">Print the blueprint</button><button type="button" class="btn" data-act="print" data-kind="l2-burger">Print the burger</button><button type="button" class="btn primary" data-act="l2-go" data-arg="write">Continue to the writing workspace →</button></div>
-   <p class="help">To copy a single argument, use “Copy argument” in the outline view.</p></section>
-  <section class="block"><h2 class="block-title">Status</h2>${statusTable()}<h3 class="sub">Margin notes</h3><p class="help">Generated from empty fields only. They cannot judge whether an argument is convincing.</p>${alertList()}</section>`;
+  const { t, d } = completion();
+  return `<h1 class="title" id="ptitle">Your blueprint.</h1>
+  <p class="lead">The burger on the left, the academic outline here. Click a layer to edit it; drag or use ↑ ↓ to reorder.</p>
+  <p class="progress-meter">${d} of ${t} fields completed</p>
+  <div class="actions"><button type="button" class="btn primary" data-act="l2-go" data-arg="write">Write the final version →</button>${copyBtn('blueprint', '', 'Copy blueprint')}<button type="button" class="btn" data-act="print" data-kind="blueprint">Print blueprint</button><button type="button" class="btn" data-act="print" data-kind="l2-burger">Print burger</button>${copyBtn('references', '', 'Copy references')}</div>
+  <section aria-label="Academic outline">${outlineHTML({ copyBtns: true })}</section>
+  <details class="mini-details"><summary>Status &amp; missing fields (${l2Alerts().length})</summary>${statusTable()}${alertList()}</details>`;
 }
 const WRITE_CHECKS = ['Each body paragraph develops one central idea.', 'I use transitions between paragraphs.', 'Every piece of evidence has an in-text citation.', 'My conclusion answers the research question.', 'I have not introduced new arguments in the conclusion.', 'My reference list matches my in-text citations.', 'I have proofread my essay.'];
 function wcLive() {
@@ -1719,33 +1969,85 @@ function citeToolLive() {
 }
 function l2Write() {
   const l = S.l2;
-  return `<h1 class="title" id="ptitle">Writing workspace.</h1>
-  <p class="pencil">Optional. Nothing here writes, rewrites or translates for you, and nothing is saved automatically.</p>
-  <div class="ws-switch views" role="group" aria-label="Panel"><button type="button" data-act="ws-panel" data-arg="blueprint" aria-pressed="${l.wsPanel === 'blueprint'}">Blueprint</button><button type="button" data-act="ws-panel" data-arg="write" aria-pressed="${l.wsPanel === 'write'}">Write</button></div>
-  <div class="ws show-${l.wsPanel}">
-   <section class="ws-left" aria-label="Essay blueprint"><p class="kicker">Your blueprint</p>${outlineHTML()}</section>
-   <section class="ws-right" aria-label="Essay writing area">
-    <label class="mini-label" for="${fid('l2.essay.title')}">Essay title</label>${inp('l2.essay.title', { cls: 'ws-title', ph: 'Title' })}
-    <div class="recall"><span class="lbl">Research question</span>${has(l.rq) ? esc(l.rq) : '<span class="missing">missing</span>'}</div>
-    <div class="recall"><span class="lbl">Current thesis</span>${currentThesis() ? esc(currentThesis()) : '<span class="missing">missing</span>'}</div>
-    <label class="mini-label" for="essay-area">Your essay</label>
-    <textarea id="essay-area" class="essay-area" data-bind="l2.essay.text" rows="18" spellcheck="true" placeholder="Write your essay here, in your own words. Leave an empty line between paragraphs.">${esc(l.essay.text)}</textarea>
-    <p class="wc" data-live="wc" aria-live="polite">${wcLive()}</p>
-    <div class="cite-tool"><div class="row between"><span class="mini-label" style="margin:0">Citation helper</span><button type="button" class="btn small" data-act="sources">Source library</button></div>
-     ${S.sources.length ? `<div class="srcpick">${sortSources(S.sources).map(s => `<label class="chk"><input type="checkbox" data-act-change="cite-pick" value="${s.id}" ${l.citePick.includes(s.id) ? 'checked' : ''}><span>${cParen(s)} ${esc(String(s.title || '').slice(0, 50))}</span></label>`).join('')}</div>
-     <div class="grid2" style="max-width:360px"><div><label class="mini-label" for="${fid('l2.citeLocType')}">Locator</label>${sel('l2.citeLocType', [['page', 'Page'], ['para', 'Paragraph'], ['other', 'Other']])}</div><div><label class="mini-label" for="${fid('l2.citeLoc')}">Value</label>${inp('l2.citeLoc', { ph: 'optional' })}</div></div>
-     <div data-live="citetool"></div>` : '<p class="pencil">Your source library is empty.</p>'}</div>
-    <div class="row">${copyBtn('references', '', 'Copy reference list')}${copyBtn('essay', '', 'Copy final essay')}<button type="button" class="btn" data-act="print" data-kind="essay">Print final essay</button><button type="button" class="btn" data-act="print" data-kind="blueprint">Print my blueprint and write elsewhere</button></div>
-    <h3 class="sub">Final writing checklist</h3>${WRITE_CHECKS.map((c, i) => chk('l2.writeChecks.w' + i, esc(c))).join('')}
-   </section></div>`;
+  return `<h1 class="title" id="ptitle">Write it.</h1>
+  <p class="lead">Your blueprint is on the left. Write the final version here, in your own words.</p>
+  <div class="recall"><span class="lbl">Question</span>${has(l.rq) ? esc(l.rq) : '<span class="missing">missing</span>'}<br><span class="lbl" style="margin-top:.3rem">Thesis</span>${currentThesis() ? esc(currentThesis()) : '<span class="missing">missing</span>'}</div>
+  <label class="mini-label" for="${fid('l2.essay.title')}">Title</label>${inp('l2.essay.title', { cls: 'ws-title', ph: 'Your title' })}
+  <label class="sr" for="essay-area">Your essay</label>
+  <textarea id="essay-area" class="essay-area" data-bind="l2.essay.text" rows="20" spellcheck="true" placeholder="Start writing here…">${esc(l.essay.text)}</textarea>
+  <p class="wc" data-live="wc" aria-live="polite">${wcLive()}</p>
+  ${chipsFor('essay-area', ST.connect)}
+  <details class="mini-details" ${l.citePick.length ? 'open' : ''}><summary>Insert a citation</summary>
+   ${S.sources.length ? `<div class="srcpick">${sortSources(S.sources).map(s => `<label class="chk"><input type="checkbox" data-act-change="cite-pick" value="${s.id}" ${l.citePick.includes(s.id) ? 'checked' : ''}><span>${cParen(s)} ${esc(String(s.title || '').slice(0, 50))}</span></label>`).join('')}</div>
+   <div class="row loc-row">${sel('l2.citeLocType', [['page', 'Page'], ['para', 'Paragraph'], ['other', 'Other']], { aria: 'Locator type' })}${inp('l2.citeLoc', { ph: 'page (optional)', aria: 'Locator' })}</div>
+   <div data-live="citetool"></div>` : '<p class="help">Your source library is empty.</p>'}<button type="button" class="btn small ghost" data-act="sources">Source library</button></details>
+  <details class="mini-details"><summary>Final writing checklist</summary>${WRITE_CHECKS.map((c, i) => chk('l2.writeChecks.w' + i, esc(c))).join('')}</details>
+  <div class="actions">${copyBtn('essay', '', 'Copy essay + references')}<button type="button" class="btn" data-act="print" data-kind="essay">Print final essay</button><button type="button" class="btn ghost" data-act="print" data-kind="blueprint">Print my blueprint and write elsewhere</button></div>`;
 }
 const SELF_CHECK = ['My research question is focused.', 'My thesis is clear and defensible.', 'My introduction provides relevant context.', 'My arguments follow a logical progression.', 'Each paragraph develops one central idea.', 'My arguments are supported by credible evidence.', 'I explain the relevance of my evidence.', 'I have considered alternative perspectives.', 'I acknowledge limitations.', 'My conclusion answers the research question.', 'My citations follow APA 7.', 'My reference list is complete.', 'I have consulted my original sources.', 'My research has informed my final position.', 'I can defend everything I have written.'];
 function l2Check() {
-  return `<h1 class="title" id="ptitle">Final self-assessment.</h1>
-  <p class="prose">These are your own judgements, not automatic checks. Be honest: each unticked line tells you where to work next.</p>
+  return `<h1 class="title" id="ptitle">Self-check.</h1>
+  <p class="lead">Your own judgement, not an automatic check.</p>
   ${SELF_CHECK.map((c, i) => chk('l2.selfCheck.c' + i, esc(c))).join('')}
   <div class="row" style="margin-top:1rem"><button type="button" class="btn" data-act="print" data-kind="checklist">Print checklist</button><button type="button" class="btn" data-act="printmenu">All print &amp; copy options</button></div>
   <p class="closing">A good essay is not about having the most ingredients. It is about choosing the right ones, understanding them and putting them together into a convincing argument.</p>`;
+}
+
+/* =========================================================
+   EXAMPLE ESSAY — B1–B2, highlighted by function
+   ========================================================= */
+const EX_CATS = {
+  hook: ['Hook', 'Catches the reader’s attention.', 'intro'],
+  context: ['Context', 'Background: why the topic matters.', 'intro'],
+  thesis: ['Thesis statement', 'Your central position. Here it starts with a concession (“Although…”).', 'intro'],
+  roadmap: ['Roadmap', 'Announces the arguments, in order.', 'intro'],
+  transition: ['Transition', 'Linking words that guide the reader.', ''],
+  point: ['P — Point', 'Topic sentence: one claim per paragraph.', 'body'],
+  evidence: ['E — Evidence', 'Facts from a real source, with an APA citation.', 'body'],
+  explanation: ['E — Explanation', 'Why the evidence supports the point.', 'body'],
+  link: ['L — Link', 'Back to the thesis or the question.', 'body'],
+  concession: ['Concession', 'Admits what is true on the other side.', 'body'],
+  rebuttal: ['Rebuttal', 'Answers the objection.', 'body'],
+  restate: ['Restated thesis', 'The position again, in new words.', 'concl'],
+  synthesis: ['Synthesis', 'The main arguments, summed up.', 'concl'],
+  closing: ['Final thought', 'Implication or advice. No new argument.', 'concl']
+};
+const EX_ESSAY = {
+  title: 'Are Dogs Better Than Cats?',
+  paras: [
+    { part: 'Introduction', segs: [['hook', 'Ask a room full of people whether they prefer dogs or cats, and you will probably start a long discussion.'], ['context', ' Millions of families share their homes with one of these animals, and both are popular for good reasons.'], ['thesis', ' Although cats are easier to look after, I believe that dogs are better companions for most people.'], ['roadmap', ' This essay will show that dogs improve their owners’ health, help them to meet other people and offer a bond that is easy to see.']] },
+    { part: 'Body paragraph 1 · PEEL', segs: [['transition', 'First,'], ['point', ' dogs are good for their owners’ health.'], ['evidence', ' A large review of studies with almost four million people found that dog owners had a 24% lower risk of dying from any cause than people without a dog (Kramer et al., 2019).'], ['explanation', ' One reason is simple: a dog needs a walk every day, even when it rains, so its owner has to move too.'], ['link', ' Therefore, a dog is not only a pet but also a daily reason to stay active, which a cat does not offer in the same way.']] },
+    { part: 'Body paragraph 2 · PEEL', segs: [['transition', 'Moreover,'], ['point', ' dogs help people to make friends.'], ['evidence', ' In a survey of about 2,700 people in Australia and the United States, pet owners were more likely to get to know their neighbours, and in the three American cities dog owners were more likely than other pet owners to become friends with people they met through their pet (Wood et al., 2015).'], ['explanation', ' This happens because walking a dog creates natural moments to talk: neighbours stop, ask the dog’s name and start a conversation.'], ['link', ' For people who live alone or have just moved to a new city, this social benefit can be as important as the animal itself.']] },
+    { part: 'Body paragraph 3 · PEEL + counterargument', segs: [['transition', 'Finally,'], ['point', ' the bond between a dog and its owner is strong and easy to see.'], ['concession', ' It is true that cats are more independent and need less time, which makes them a good choice for busy students. Research also shows that cats are not as cold as many people think: in one study, most cats were securely attached to their owners, like dogs and babies (Vitale et al., 2019).'], ['rebuttal', ' However, about one cat in three in the same study did not show this secure bond, while dogs usually show their attachment very openly, for example by greeting their owner at the door.'], ['link', ' So, even if cats can love their owners, dogs make this connection easier to see and to enjoy.']] },
+    { part: 'Conclusion', segs: [['transition', 'In conclusion,'], ['restate', ' cats have real qualities, but dogs are better companions for most people.'], ['synthesis', ' They encourage their owners to stay active, they help them to build friendships and they show their attachment clearly.'], ['closing', ' Of course, a dog needs time, space and money, so the best pet is the one that matches your lifestyle. Before adopting an animal, it is worth asking not only “Which pet do I like?” but also “Which pet can I really look after?”']] }
+  ],
+  refs: [
+    'Kramer, C. K., Mehmood, S., &amp; Suen, R. S. (2019). Dog ownership and survival: A systematic review and meta-analysis. <i>Circulation: Cardiovascular Quality and Outcomes, 12</i>(10), Article e005554. https://doi.org/10.1161/CIRCOUTCOMES.119.005554',
+    'Vitale, K. R., Behnke, A. C., &amp; Udell, M. A. R. (2019). Attachment bonds between domestic cats and humans. <i>Current Biology, 29</i>(18), R864–R865. https://doi.org/10.1016/j.cub.2019.08.036',
+    'Wood, L., Martin, K., Christian, H., Nathan, A., Lauritsen, C., Houghton, S., Kawachi, I., &amp; McCune, S. (2015). The pet factor—Companion animals as a conduit for getting to know people, friendship formation and social support. <i>PLOS ONE, 10</i>(4), Article e0122085. https://doi.org/10.1371/journal.pone.0122085'
+  ]
+};
+function exWords() { return EX_ESSAY.paras.reduce((n, p) => n + words(p.segs.map(s => s[1]).join(' ')), 0); }
+function exEssayHTML(o = {}) {
+  return `<h2 class="ex-title">${esc(EX_ESSAY.title)}</h2>` + EX_ESSAY.paras.map(p => `<div class="ex-para"><p class="ex-part">${esc(p.part)}</p><p class="ex-text">${p.segs.map(([c, t]) => `<span class="hl hl-${c}" data-cat="${c}">${o.labels ? `<span class="hl-tag">${esc(EX_CATS[c][0])}</span>` : ''}${esc(t)}</span>`).join('')}</p></div>`).join('') +
+    `<h3 class="ex-refh">References</h3>${EX_ESSAY.refs.map(r => `<p class="ref">${r}</p>`).join('')}`;
+}
+function viewExample() {
+  const f = S.ui.exFocus || '', lab = !!S.ui.exLabels;
+  const group = (g, title) => `<p class="ex-g">${title}</p>` + Object.entries(EX_CATS).filter(([, v]) => v[2] === g).map(([k, v]) => `<button type="button" class="ex-key ${f === k ? 'on' : ''}" data-act="ex-focus" data-arg="${k}" aria-pressed="${f === k}"><span class="sw hl-${k}"></span><b>${esc(v[0])}</b><span>${esc(v[1])}</span></button>`).join('');
+  const left = `<p class="side-lbl">How to read it</p><p class="nb-question">Every colour is a job in the essay.</p>
+   <p class="lead" style="font-size:.95rem">Click a colour to see only that part. Click again to see everything.</p>
+   ${group('intro', 'Introduction')}${group('body', 'Body paragraphs')}${group('concl', 'Conclusion')}${group('', 'Everywhere')}`;
+  const right = `<div class="headline"><span class="entry-no">Example essay · B1–B2 · ${exWords()} words</span></div>
+   <h1 class="title" id="ptitle">An example.</h1>
+   <p class="lead">Introduction, three PEEL paragraphs, a counterargument and a conclusion. Composition No. 01 uses the same model with one body paragraph only.</p>
+   <div class="row"><button type="button" class="btn small ${lab ? 'primary' : ''}" data-act="ex-labels" aria-pressed="${lab}">${lab ? 'Hide' : 'Show'} labels</button>${f ? '<button type="button" class="btn small ghost" data-act="ex-focus" data-arg="">Show everything</button>' : ''}<button type="button" class="btn small" data-act="print" data-kind="example">Print / PDF</button><button type="button" class="btn small ghost" data-act="home">← Back</button></div>
+   <div class="ex-essay ${f ? 'focus focus-' + f : ''}">${exEssayHTML({ labels: lab })}</div>
+   <p class="small-note">The statistics come from the real sources listed above. In your essay, use your own sources and check them yourself.</p>`;
+  return spread(left, right, { n: 1, leftLabel: 'the colour key' });
+}
+function docExample() {
+  return { title: 'Example Essay', sub: 'B1–B2 · highlighted by function', body: `<div class="ex-legend">${Object.entries(EX_CATS).map(([k, v]) => `<span class="lg"><span class="sw hl-${k}"></span>${esc(v[0])}</span>`).join('')}</div><div class="ex-essay print">${exEssayHTML({ labels: true })}</div>` };
 }
 
 /* =========================================================
@@ -1880,105 +2182,148 @@ function modalSourceEdit(s, m) {
 }
 
 /* =========================================================
-   PRINTABLE / COPYABLE DOCUMENTS
+   PRINTABLE / COPYABLE DOCUMENTS — notebook pages (A4)
+   Every line of text sits on the ruled lines (7 mm rhythm).
    ========================================================= */
-const A = v => has(v) ? `<p>${textBlock(v)}</p>` : '<p class="gap">[not answered]</p>';
-const QA = (qq, v) => `<h4>${esc(qq)}</h4>${A(v)}`;
+const GAP = t => `<span class="gap">${esc(t || 'not completed')}</span>`;
+const A = v => has(v) ? textBlock(v) : GAP();
+function psec(n, title, body) { return `<section class="psec"><h2>${n ? `<span class="pn">${esc(n)}</span>` : ''}${esc(title)}</h2>${body}</section>`; }
+function E(k, v) { return `<div class="e"><div class="e-l">${k}</div><div class="e-v">${v}</div></div>`; }
+function qa(rows) { return `<div class="qa">${rows.filter(Boolean).map(([k, v]) => E(esc(k), v)).join('')}</div>`; }
+function bullets(arr, miss) { const c = clean(arr); return c.length ? `<ul>${c.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : GAP(miss); }
+const PL = (l, name) => `<span class="pl">${l}</span>${name}`;
+function peelTable(a) {
+  const ev = a.evidence.filter(e => has(e.text) || e.sourceIds.length);
+  const evHTML = ev.length ? `<ul>${ev.map(e => { const ls = srcList(e.sourceIds), loc = fmtLoc(e.locType, e.locator); const cite = ls.length > 1 ? cMulti(ls) : ls.length ? cParen(ls[0], loc) : (e.kind === 'personal' ? '<span class="ek">personal experience</span>' : GAP('source missing')); return `<li>${clean(e.text).map(esc).join(' / ') || GAP('finding missing')} ${cite}</li>`; }).join('')}</ul>` : GAP('evidence missing');
+  return `<div class="qa peelq">${E(PL('P', 'Point'), bullets(a.point, 'point missing'))}${E(PL('E', 'Evidence'), evHTML)}${E(PL('E', 'Explanation'), bullets(a.explanation, 'explanation missing'))}${E(PL('L', 'Link'), bullets(a.link, 'link missing'))}${E('Critical evaluation', bullets(a.critical, 'critical evaluation missing'))}</div>`;
+}
+const RT = { rebuttal: 'Rebuttal', concession: 'Concession', reconsideration: 'Reconsideration' };
+function counterTable(c, global) {
+  const cites = srcList(c.sourceIds).map(s => cParen(s)).join('; ');
+  const ev = (clean(c.evidence).length ? bullets(c.evidence) : '') + (cites ? `<p>${cites}</p>` : '') || GAP();
+  if (!global) return qa([['Alternative perspective', bullets(c.perspective)], ['Evidence', ev], clean(c.evaluation).length && ['Evaluation', bullets(c.evaluation)], [RT[c.rtype] || 'Response', bullets(c.response, 'response missing')]]);
+  return qa([['Alternative perspective', bullets(c.argue)], clean(c.legit).length && ['Why it is legitimate', bullets(c.legit)], ['Evidence', ev], clean(c.limits).length && ['Limitations', bullets(c.limits)], [RT[c.rtype] || 'Response', bullets(c.respond, 'response missing')], clean(c.reconsider).length && ['Thesis reconsidered?', bullets(c.reconsider)]]);
+}
+function paras(t) { return String(t || '').split(/\n+/).map(x => x.trim()).filter(Boolean).map(x => `<p>${esc(x)}</p>`).join(''); }
 function l1SourcesUsed() { const ids = new Set(); S.l1.inv.forEach(v => v.sourceIds.forEach(i => ids.add(i))); S.l1.counter.sourceIds.forEach(i => ids.add(i)); return sortSources(S.sources.filter(s => ids.has(s.id))); }
+function refList(list) { return list.length ? list.map(s => `<p class="ref">${buildRef(s)}</p>`).join('') : GAP('no references'); }
+function refsSec(n, list, note) { return psec(n, 'References', (note ? `<p class="gap">${esc(note)}</p>` : '') + refList(list) + `<p class="small">${esc(DISCLAIMER)}</p>`); }
+function part(n, title, body) { return `<div class="part"><p class="part-n">Part ${n}</p><h1 class="part-t">${esc(title)}</h1>${body}</div>`; }
+function toc(items) { return `<div class="toc"><p class="e-l">Contents</p>${items.map((t, i) => `<p><span class="pn">${pad2(i + 1)}</span>${esc(t)}</p>`).join('')}</div>`; }
+function layerP(kind, title, inner, att) { return `<div class="lay ${att ? 'att' : ''}"><div class="shape">${layerSVG(kind)}</div><div><h3 class="lay-t">${esc(title)}</h3>${inner}</div></div>`; }
+
+/* ---------- Level 1 ---------- */
 function docL1Worksheet() {
-  const l = S.l1;
-  const inv = l.reasons.map((r, i) => {
-    if (!l.investigate[i]) return '';
-    const v = l.inv[i], loc = fmtLoc(v.locType, v.locator);
-    return `<div class="pblock"><h3>Investigating reason ${i + 1}</h3>${QA('A. What exactly are you claiming?', v.claim)}${QA('B. How could you prove it?', v.proof)}<h4>C. Real evidence</h4>${A([v.finding, v.detail].filter(has).join('\n'))}<p>${srcList(v.sourceIds).map(s => cParen(s, loc)).join('; ') || '<span class="gap">[no source linked]</span>'}</p>${QA('D. Why does this evidence support your claim?', v.why)}${QA('E. How does this help answer our original question?', v.answer)}${QA('F. What does this evidence NOT prove?', v.notProve)}</div>`;
-  }).join('');
-  const ch = { sig: 'Yes, significantly.', slight: 'Yes, slightly.', no: 'No, but I can defend it better.', less: 'I am now less certain.' }[l.changed] || '';
+  const l = S.l1, pick = l.investigate.indexOf(true), v = pick >= 0 ? l.inv[pick] : null;
+  const ch = { sig: 'I changed my mind', slight: 'Slightly changed', no: 'Same, but stronger', less: 'Less sure' }[l.changed] || '';
   const refs = l1SourcesUsed();
   return {
-    title: 'Learn the Burger — Worksheet', body: `<div class="box"><b>Statement:</b> ${esc(l.statement)}</div>
-    <h2>Entry 01 — What’s your opinion?</h2>${QA('What do you think?', l1Position())}${QA('Why?', l.why)}
-    <h2>Entry 02 — Can you convince me?</h2>${[0, 1, 2].map(i => QA('Reason ' + (i + 1), l.reasons[i])).join('')}
-    <h2>Entry 03 — How do you know?</h2>${inv || '<p class="gap">[no reason investigated]</p>'}
-    <h2>Entry 04 — What if someone disagrees?</h2>${QA('What would they say?', l.counter.say)}${QA('Is this a legitimate concern? Why?', l.counter.legit)}${QA('How would you respond?', l.counter.respond)}${l.counter.sourceIds.length ? `<h4>Evidence</h4><p>${srcCiteList(l.counter.sourceIds)}</p>` : ''}${QA('Does this objection reveal a weakness in your original position?', l.counter.weakness)}
-    <h2>Entry 05 — Would you reconsider your position?</h2>${QA('Has your position changed?', ch)}${QA('What made you reconsider your position?', l.what)}${QA('What is your position now?', l.now)}${QA('What should someone remember from this discussion?', l.takeaway)}
-    ${refs.length ? `<h2>Sources</h2>${refListHTML(refs)}` : ''}`
+    title: 'Worksheet', sub: l.statement, body:
+      psec('01', 'My opinion', qa([['Position', A(l1Position())], ['Why?', A(l.why)]])) +
+      psec('02', 'My ideas', qa([0, 1, 2].filter(i => i === 0 || has(l.reasons[i])).map(i => ['Idea ' + (i + 1), A(l.reasons[i])]))) +
+      psec('03', 'My paragraph', v ? qa([['Chosen idea', A(l.reasons[pick])], ['What I found', A(v.finding)], ['Source', srcList(v.sourceIds).map(s => cParen(s, fmtLoc(v.locType, v.locator))).join('; ') || GAP('no source')], ['Why it proves my point', A(v.why)], ['How it answers the question', A(v.answer)], ['What it does not prove', A(v.notProve)]]) : GAP('no idea chosen')) +
+      psec('04', 'Rethink', qa([['Someone would say', A(l.counter.say)], ['My answer', A(l.counter.respond)], ['My position changed?', A(ch)], ['My position now', A(l.now)], ['To remember', A(l.takeaway)]])) +
+      (refs.length ? refsSec('05', refs) : '')
   };
 }
 function docL1Burger() {
-  return { title: 'Learn the Burger — My Burger', body: `<div class="box"><b>Question:</b> ${esc(S.l1.statement)}</div>${l1Layers().map((L, i) => revealLayerHTML(L, i, true)).join('')}<h2>What you did, and what it is called</h2><table><thead><tr><th>What you did</th><th>What academics call it</th></tr></thead><tbody>${MAP_ROWS.map(r => `<tr><td>${r[0]}</td><td class="pnote">${r[1]}</td></tr>`).join('')}</tbody></table><p><b>Have you just written an academic essay?</b> <span class="pnote">Not yet. You have prepared its ingredients.</span></p>${l1SourcesUsed().length ? '<h2>Sources</h2>' + refListHTML(l1SourcesUsed()) : ''}` };
-}
-function docL1Recap() { const a = docL1Worksheet(), b = docL1Burger(); return { title: 'Learn the Burger — Complete Activity Recap', body: a.body + '<div style="break-before:page"></div><h2>My Burger</h2>' + b.body }; }
-function burgerPrintHTML() {
-  return burgerRows().map(r => `<div class="playr ${r.attached ? 'att' : ''}"><div>${layerSVG(r.kind)}</div><div><h3><span class="pnote">${esc(r.sub)}</span><br>${esc(r.title)}</h3><div class="outline">${r.body}</div></div></div>`).join('');
-}
-function docL2Burger() { return { title: 'My Essay Burger', body: (has(S.l2.rq) ? `<div class="box"><b>Research question:</b> ${esc(S.l2.rq)}</div>` : '') + burgerPrintHTML() }; }
-function docBlueprint() { return { title: 'Academic Essay Blueprint', body: (has(S.l2.essay.title) ? `<p><b>Working title:</b> ${esc(S.l2.essay.title)}</p>` : '') + outlineHTML({ print: true }) + missingSummary() }; }
-function missingSummary() { const al = l2Alerts(); return al.length ? `<h2>Missing sections</h2><ul>${al.map(a => `<li class="gap">${esc(a.msg)}</li>`).join('')}</ul>` : ''; }
-function docReferences() {
-  const { list, note } = essayRefSources();
-  return { title: 'References', body: (note ? `<p class="gap">${esc(note)}</p>` : '') + (refListHTML(list) || '<p class="gap">[no references selected]</p>') + `<p style="font-size:8.5pt;margin-top:6mm">${esc(DISCLAIMER)}</p>` };
-}
-function libraryHTML() {
-  const um = usageMap();
-  return sortSources(S.sources).map(s => {
-    const c = s.check;
-    return `<div class="pblock box"><p class="ref">${buildRef(s)}</p><p>${cParen(s)} · ${cNarr(s)}</p><p style="font-size:9pt"><span class="tick">[${metaComplete(s) ? 'x' : ' '}]</span> Metadata completed · <span class="tick">[${(um[s.id] || []).length ? 'x' : ' '}]</span> Linked (${esc((um[s.id] || []).join('; ') || '—')}) · <span class="tick">[${Object.values(c).every(Boolean) ? 'x' : ' '}]</span> Self-reported as verified (consulted ${c.consulted ? '✓' : '✗'}, author/date ${c.verified ? '✓' : '✗'}, findings ${c.understand ? '✓' : '✗'}, credibility ${c.credible ? '✓' : '✗'}, relevance ${c.relevance ? '✓' : '✗'})${(s.manualRef || s.manualCite).trim() ? ' · <span class="pnote">manually corrected</span>' : ''}</p>${has(s.notes) ? `<p style="font-size:9pt">Notes: ${esc(s.notes)}</p>` : ''}</div>`;
-  }).join('') || '<p class="gap">[library empty]</p>';
-}
-function unthinkHTML() {
-  const u = S.l2.unthink;
-  return [['What surprised me during my research', u.surprised], ['Initial beliefs that were challenged', u.challenged], ['Beliefs that were reinforced', u.reinforced], ['What remains uncertain', u.uncertain], ['What I initially overlooked', u.overlooked]].map(([t, v]) => `<h4>${t}</h4>${gapUl(v, 'not answered')}`).join('');
-}
-function docPortfolio() {
-  const l = S.l2;
   return {
-    title: isTUR() ? 'UNTHINK — Research Portfolio' : 'Research and Argumentation Portfolio',
-    body: `<div class="box"><b>Research question:</b> ${has(l.rq) ? esc(l.rq) : '<span class="gap">[missing]</span>'}<br><b>Initial thesis:</b> ${has(l.initialThesis) ? esc(l.initialThesis) : '<span class="gap">[missing]</span>'}${has(l.revisedThesis) ? `<br><b>Revised thesis:</b> ${esc(l.revisedThesis)}` : ''}</div>
-    ${isTUR() ? `<h2>Research reflection</h2>${unthinkHTML()}` : ''}
-    <h2>Arguments</h2>${l.args.map((a, i) => `<div class="pblock"><h3>${esc(argLabel(a, i))}</h3>${argBodyHTML(a)}${a.counters.map(c => `<h4>Counterargument</h4><div style="margin-left:6mm">${counterBodyHTML(c, false)}</div>`).join('')}</div>`).join('') || '<p class="gap">[no arguments]</p>'}
-    <h2>Counterarguments</h2>${l.counters.map((c, i) => `<div class="pblock"><h3>Counterargument ${i + 1}${c.title.trim() ? ': ' + esc(c.title) : ''}</h3>${counterBodyHTML(c, true)}</div>`).join('') || (allCounters() ? '<p>See arguments above.</p>' : '<p class="gap">[no counterargument]</p>')}
-    <h2>Source library and verification</h2><p style="font-size:9pt">${S.sources.filter(s => s.inEssay).length} source(s) selected for the essay · ${S.sources.length} in the library. Credibility is assessed by the student, not by this application.</p>${libraryHTML()}
-    <h2>References</h2>${docReferences().body}`
+    title: 'My Burger', sub: S.l1.statement, body: l1Layers().map(L => layerP(L.kind, L.term, qa(L.items.map(it => L.peel ? [it[0] + ' · ' + it[1], it[2]] : [it[0], it[1]]).concat(L.peel && has(L.limits) ? [['Limits', textBlock(L.limits)]] : [])))).join('') +
+      psec('', 'What I did — what it is called', `<div class="qa">${MAP_ROWS.map(r => E(esc(r[0]), `<b>${esc(r[1])}</b>`)).join('')}</div><p class="pull">Not yet an essay: these are its ingredients.</p>`)
   };
 }
-function essayParas() { return String(S.l2.essay.text || '').split(/\n\s*\n|\n/).map(x => x.trim()).filter(Boolean); }
+function docL1Final() {
+  const l = S.l1, refs = l1SourcesUsed();
+  const f = l1Final();
+  return { title: l.finalTitle.trim() || 'My Final Version', sub: l.statement, body: `<div class="essay">${paras(f) || GAP('not written yet')}</div><p class="small">${words(f)} words</p>` + (refs.length ? refsSec('', refs) : '') };
+}
+function docL1Recap() {
+  const a = docL1Worksheet(), b = docL1Burger(), c = docL1Final();
+  return { title: 'Complete Activity Recap', sub: S.l1.statement, body: toc(['Worksheet', 'My burger', 'My final version']) + part(1, 'Worksheet', a.body) + part(2, 'My burger', b.body) + part(3, c.title, c.body) };
+}
+
+/* ---------- Level 2 ---------- */
+function headBox() {
+  const l = S.l2;
+  return `<div class="qa key">${[topicLabel() && E('Topic', esc(topicLabel())), E('Research question', A(l.rq)), E('Thesis', currentThesis() ? `<b>${esc(currentThesis())}</b>` : GAP()), (+l.wcMin || +l.wcMax) ? E('Target length', `${esc(l.wcMin || '…')}–${esc(l.wcMax || '…')} words`) : ''].filter(Boolean).join('')}</div>`;
+}
+function blueprintBody() {
+  const l = S.l2, i = l.intro;
+  const sep = l.counters.filter(c => c.placement === 'separate' || !l.args.some(a => a.id === c.placement));
+  let n = 0;
+  const body = l.args.map((a, k) => { n++; return `<div class="arg-blk"><h3><span class="an">${n}</span>${esc(a.title.trim() || 'Argument ' + (k + 1))}</h3>${peelTable(a)}${a.counters.concat(l.counters.filter(c => c.placement === a.id)).map(c => `<p class="sub-h">Counterargument</p>${counterTable(c, !c.perspective)}`).join('')}</div>`; }).join('')
+    + sep.map(c => { n++; return `<div class="arg-blk"><h3><span class="an">${n}</span>Counterargument${c.title.trim() ? ': ' + esc(c.title.trim()) : ''}</h3>${counterTable(c, true)}</div>`; }).join('');
+  const { list, note } = essayRefSources();
+  return headBox() +
+    psec('I', 'Introduction', qa([['Context', bullets(i.context)], ['Focus', bullets(i.focus)], ['Thesis statement', currentThesis() ? esc(currentThesis()) : GAP()], ['Roadmap', bullets(i.roadmap)]])) +
+    psec('II', 'Body', body || GAP('no arguments yet')) +
+    psec('III', 'Conclusion', qa([['Synthesis', bullets(l.concl.synthesis)], ['Final answer', bullets(l.concl.answer)], ['Implications', bullets(l.concl.implications)], clean(l.concl.limitations).length && ['Limitations', bullets(l.concl.limitations)], clean(l.concl.further).length && ['Further research', bullets(l.concl.further)]])) +
+    refsSec('', list, note);
+}
+function todoBox() { const al = l2Alerts().filter(a => a.step !== 'sources'); return al.length ? psec('', 'Still to complete', `<div class="todo">${al.map(a => `<p>☐ ${esc(a.msg)}</p>`).join('')}</div>`) : ''; }
+function docBlueprint() { return { title: 'Essay Blueprint', sub: S.l2.essay.title.trim() || '', body: blueprintBody() + todoBox() }; }
+function docL2Burger() { return { title: 'My Essay Burger', sub: S.l2.rq, body: headBox() + burgerRows().map(r => layerP(r.kind, r.title, `<p class="e-l">${esc(r.sub)}</p>`, r.attached)).join('') }; }
+function libraryHTML() {
+  const um = usageMap();
+  return sortSources(S.sources).map(s => { const c = s.check; return `<div class="lib-e"><p class="ref">${buildRef(s)}</p><p class="lib-m">${metaComplete(s) ? '☑' : '☐'} metadata · ${c.consulted ? '☑' : '☐'} consulted · ${Object.values(c).every(Boolean) ? '☑' : '☐'} self-verified · ${s.inEssay ? '☑' : '☐'} cited — used in: ${esc((um[s.id] || []).join('; ') || '—')}</p></div>`; }).join('') + `<p class="small">Credibility is assessed by the student, not by this application.</p>`;
+}
+function unthinkQA() { const u = S.l2.unthink; return qa([['What surprised me', bullets(u.surprised)], ['Beliefs challenged', bullets(u.challenged)], ['Beliefs reinforced', bullets(u.reinforced)], ['Still uncertain', bullets(u.uncertain)], ['What I overlooked', bullets(u.overlooked)]]); }
+function docPortfolio() {
+  const l = S.l2; let n = 0; const N = () => pad2(++n);
+  const { list, note } = essayRefSources();
+  return {
+    title: isTUR() ? 'Research Portfolio' : 'Research & Argumentation Portfolio', sub: isTUR() ? 'UNTHINK' : '', body: headBox() +
+      (isTUR() ? psec(N(), 'Research reflection', unthinkQA()) : '') +
+      psec(N(), 'Arguments', l.args.map((a, k) => `<div class="arg-blk"><h3><span class="an">${k + 1}</span>${esc(a.title.trim() || 'Argument ' + (k + 1))}</h3>${peelTable(a)}${a.counters.map(c => `<p class="sub-h">Counterargument</p>${counterTable(c, false)}`).join('')}</div>`).join('') || GAP('no arguments')) +
+      psec(N(), 'Counterarguments', l.counters.map((c, k) => `<div class="arg-blk"><h3><span class="an">C${k + 1}</span>${esc(c.title.trim() || 'Counterargument')}</h3>${counterTable(c, true)}</div>`).join('') || GAP('no separate counterargument')) +
+      psec(N(), `Source library — ${S.sources.length} sources, ${S.sources.filter(s => s.inEssay).length} cited`, libraryHTML()) +
+      refsSec(N(), list, note)
+  };
+}
+function docReferences() { const { list, note } = essayRefSources(); return { title: 'References', sub: 'APA 7th edition', body: refList(list) + (note ? `<p class="gap">${esc(note)}</p>` : '') + `<p class="small">${esc(DISCLAIMER)}</p>` }; }
+function essayParas() { return String(S.l2.essay.text || '').split(/\n+/).map(x => x.trim()).filter(Boolean); }
 function docEssay() {
   const l = S.l2, { list } = essayRefSources();
-  return { title: l.essay.title.trim() || 'Final Essay', body: `${has(l.essay.title) ? '' : '<p class="gap">[title missing]</p>'}<div class="essay">${essayParas().map(p => `<p>${esc(p)}</p>`).join('') || '<p class="gap">[essay not written in this session]</p>'}</div><p style="font-family:var(--mono);font-size:8pt;margin-top:4mm">${essayWC()} words</p><h2 style="text-align:center">References</h2>${refListHTML(list) || '<p class="gap">[no references]</p>'}` };
+  return { title: l.essay.title.trim() || 'Final Essay', sub: topicLabel(), body: `<div class="essay">${essayParas().map(p => `<p>${esc(p)}</p>`).join('') || GAP('essay not written in this session')}</div><p class="small">${essayWC()} words</p><div class="refs-page"><h2 class="ref-h">References</h2>${refList(list)}</div>` };
 }
-function docDraft() { const d = S.l2.draft; return { title: 'THINK — Initial Draft', body: `${has(S.l2.rq) ? `<div class="box"><b>Question:</b> ${esc(S.l2.rq)}</div>` : ''}<h2>Initial draft</h2><div class="essay">${String(d.text || '').split(/\n+/).filter(has).map(p => `<p>${esc(p)}</p>`).join('') || '<p class="gap">[no draft entered]</p>'}</div><p style="font-family:var(--mono);font-size:8pt">${words(d.text)} words</p><h2>Teacher feedback</h2>${A(d.feedback)}` }; }
+function docDraft() { const d = S.l2.draft; return { title: 'Initial Draft', sub: 'THINK' + (topicLabel() ? ' · ' + topicLabel() : ''), body: psec('01', 'My draft', `<div class="essay">${paras(d.text) || GAP('no draft entered')}</div><p class="small">${words(d.text)} words</p>`) + psec('02', 'Teacher feedback', has(d.feedback) ? `<div class="essay plain">${paras(d.feedback)}</div>` : '<div class="blank" aria-hidden="true"></div>') }; }
 function thesisCompareHTML() {
   const l = S.l2;
-  const ch = { sig: 'Yes, significantly', nuanced: 'It has become more nuanced', same: 'No, but it is better supported', less: 'I am less certain' }[l.rethink.changed] || '';
-  return `<div class="cmp"><div class="box"><h4>Initial thesis</h4>${A(l.initialThesis)}</div><div class="box"><h4>Revised thesis</h4>${A(l.revisedThesis)}</div></div>${ch ? `<p><b>Has my position changed?</b> ${esc(ch)}</p>` : ''}<h4>What the evidence suggests</h4>${gapUl(l.rethink.suggests, 'not answered')}${clean(l.rethink.nuanced).length ? '<h4>How it became more nuanced</h4>' + ul(l.rethink.nuanced) : ''}${clean(l.rethink.conditions).length ? '<h4>Conditions under which it is valid</h4>' + ul(l.rethink.conditions) : ''}`;
+  const ch = { sig: 'Changed', nuanced: 'More nuanced', same: 'Same, better supported', less: 'Less certain' }[l.rethink.changed] || '';
+  return `<div class="cmp"><div><p class="e-l">Before · THINK</p><p>${A(l.initialThesis)}</p></div><div><p class="e-l">Now · RETHINK</p><p><b>${A(l.revisedThesis)}</b></p></div></div>` + qa([['Position changed?', A(ch)], ['What the evidence suggests', bullets(l.rethink.suggests)], clean(l.rethink.nuanced).length && ['More nuanced how?', bullets(l.rethink.nuanced)], clean(l.rethink.strongest).length && ['Strongest arguments', bullets(l.rethink.strongest)], clean(l.rethink.conditions).length && ['Valid when…', bullets(l.rethink.conditions)]]);
 }
-function docThesis() { return { title: 'Initial vs. Revised Thesis', body: (has(S.l2.rq) ? `<div class="box"><b>Research question:</b> ${esc(S.l2.rq)}</div>` : '') + thesisCompareHTML() }; }
-function docChecklist() { return { title: 'Final Self-Assessment Checklist', body: `<p>Student self-assessment — not automatically verified.</p><table><tbody>${SELF_CHECK.map((c, i) => `<tr><td class="tick" style="width:10mm">[${S.l2.selfCheck['c' + i] ? 'x' : ' '}]</td><td>${esc(c)}</td></tr>`).join('')}</tbody></table>` }; }
+function docThesis() { return { title: 'Initial vs. Revised Thesis', sub: S.l2.rq, body: thesisCompareHTML() }; }
+function docChecklist() { return { title: 'Self-Assessment', sub: 'My own judgement — not an automatic check', body: `<div class="todo one">${SELF_CHECK.map((c, i) => `<p>${S.l2.selfCheck['c' + i] ? '☑' : '☐'}&nbsp; ${esc(c)}</p>`).join('')}</div>` }; }
 function docProject() {
-  const parts = [docBlueprint(), docL2Burger(), docPortfolio(), has(S.l2.essay.text) ? docEssay() : null, docChecklist()].filter(Boolean);
-  return { title: 'Complete Project Portfolio', body: parts.map((p, i) => `${i ? '<div style="break-before:page"></div>' : ''}<h2 style="border-top:2pt solid #000">${esc(p.title)}</h2>${p.body}`).join('') };
+  const parts = [['Essay blueprint', docBlueprint()], ['Essay burger', docL2Burger()], ['Research portfolio', docPortfolio()], has(S.l2.essay.text) ? ['Final essay', docEssay()] : null, ['Self-assessment', docChecklist()]].filter(Boolean);
+  return { title: 'Complete Project Portfolio', sub: topicLabel() || S.l2.rq, body: toc(parts.map(p => p[0])) + parts.map((p, i) => part(i + 1, p[0], p[1].body)).join('') };
 }
 function docJourney() {
   const parts = [];
-  if (has(S.l2.draft.text) || has(S.l2.draft.feedback)) parts.push(['THINK — Initial draft and feedback', docDraft().body]);
+  if (has(S.l2.draft.text) || has(S.l2.draft.feedback)) parts.push(['THINK — Initial draft', docDraft().body]);
   parts.push(['THINK → RETHINK — My position', thesisCompareHTML()]);
   parts.push(['UNTHINK — Research portfolio', docPortfolio().body]);
   if (has(S.l2.essay.text)) parts.push(['RETHINK — Final essay', docEssay().body]);
-  return { title: 'Think, Unthink, Rethink — My Learning Journey', body: parts.map((p, i) => `${i ? '<div style="break-before:page"></div>' : ''}<h2 style="border-top:2pt solid #000">${p[0]}</h2>${p[1]}`).join('') };
+  return { title: 'My Learning Journey', sub: topicLabel() || 'Think · Unthink · Rethink', body: toc(parts.map(p => p[0])) + parts.map((p, i) => part(i + 1, p[0], p[1])).join('') };
 }
-function docArg(id) { const i = S.l2.args.findIndex(a => a.id === id), a = S.l2.args[i]; return a ? { title: argLabel(a, i), body: argBodyHTML(a) } : { title: '', body: '' }; }
-function docLibrary() { return { title: 'Source Library', body: refListHTML(sortSources(S.sources)) || '<p>[empty]</p>' }; }
-const DOCS = { 'l1-worksheet': docL1Worksheet, 'l1-burger': docL1Burger, 'l1-recap': docL1Recap, 'l2-burger': docL2Burger, blueprint: docBlueprint, portfolio: docPortfolio, references: docReferences, essay: docEssay, project: docProject, draft: docDraft, 'thesis-compare': docThesis, journey: docJourney, checklist: docChecklist, arg: docArg, library: docLibrary };
+function docArg(id) { const i = S.l2.args.findIndex(a => a.id === id), a = S.l2.args[i]; return a ? { title: argLabel(a, i), body: peelTable(a) } : { title: '', body: '' }; }
+function docLibrary() { return { title: 'Source Library', body: refList(sortSources(S.sources)) }; }
+const DOCS = { example: docExample, 'l1-worksheet': docL1Worksheet, 'l1-burger': docL1Burger, 'l1-final': docL1Final, 'l1-recap': docL1Recap, 'l2-burger': docL2Burger, blueprint: docBlueprint, portfolio: docPortfolio, references: docReferences, essay: docEssay, project: docProject, draft: docDraft, 'thesis-compare': docThesis, journey: docJourney, checklist: docChecklist, arg: docArg, library: docLibrary };
 function printDoc(kind, arg) {
   const d = DOCS[kind](arg);
-  const lvl = kind.startsWith('l1') ? 'Composition No. 01 · Learn the Burger' : 'Composition No. 02 · Build Your Own Burger';
-  $('#print-root').innerHTML = `<div class="pmargin"></div><section class="pdoc"><header class="phead"><p class="pkicker">The Burger Machine · ${lvl}</p><h1>${esc(d.title)}</h1><div class="pmeta"><span>Name: ${S.studentName.trim() ? esc(S.studentName) : '______________________'}</span><span>Date: ${todayStr()}</span></div></header>${d.body}</section>`;
+  const lvl = kind === 'example' ? 'Example essay' : kind.startsWith('l1') ? 'Composition No. 01 · Learn the Burger' : isTUR() ? 'Composition No. 03 · Think, Unthink, Rethink' : 'Composition No. 02 · Build Your Own Burger';
+  const q = t => String(t).replace(/["\\]/g, '');
+  $('#print-root').innerHTML = `<style>@page{@top-right{content:"${q(d.title)}";font-family:Helvetica,Arial,sans-serif;font-size:7pt;color:#777}}@page:first{@top-right{content:none}}</style><div class="pbg" aria-hidden="true">${'<i></i>'.repeat(42)}</div>
+  <section class="pdoc"><header class="plabel"><p class="pk">The Burger Machine · ${esc(lvl)}</p><h1>${esc(d.title)}</h1>${d.sub ? `<p class="psub">${esc(d.sub)}</p>` : ''}
+  <div class="pmeta"><p><span>Name</span>${S.studentName.trim() ? esc(S.studentName) : ''}</p><p><span>Date</span>${todayStr()}</p></div></header>${d.body}<p class="pend">— end —</p></section>`;
   const old = document.title; document.title = 'The Burger Machine — ' + d.title;
   setTimeout(() => { window.print(); setTimeout(() => { document.title = old; }, 400); }, 60);
 }
 function copyDoc(kind, arg) {
   const d = DOCS[kind](arg);
-  copyRich(`<h1>${esc(d.title)}</h1>${d.body.replace(/<svg[\s\S]*?<\/svg>/g, '')}`, 'Copied “' + d.title + '”');
+  let h = d.body.replace(/<svg[\s\S]*?<\/svg>/g, '')
+    .replace(/<div class="e"><div class="e-l">([\s\S]*?)<\/div><div class="e-v">/g, '<p><b>$1</b></p><div>');
+  copyRich(`<h1>${esc(d.title)}</h1>${d.sub ? `<p><i>${esc(d.sub)}</i></p>` : ''}${h}`, 'Copied “' + d.title + '”');
 }
 
 /* =========================================================
@@ -1998,9 +2343,9 @@ function restoreFocus(k) {
 }
 function autosize(t) { if (t.classList.contains('essay-area')) return; t.style.height = 'auto'; t.style.height = (t.scrollHeight + 3) + 'px'; }
 function renderTop() {
-  const lbl = S.view === 'l1' ? 'Composition No. 01' : S.view === 'l2' ? 'Composition No. 02' : '';
+  const lbl = S.view === 'example' ? 'Example essay' : S.view === 'l1' ? 'Composition No. 01' : S.view === 'l2' ? (isTUR() ? 'Composition No. 03' : 'Composition No. 02') : '';
   $('#top').innerHTML = `<div class="topbar"><button type="button" class="brand" data-act="home" aria-label="The Burger Machine — homepage">The Burger Machine ${lbl ? `<span>· ${lbl}</span>` : ''}</button><span class="spacer"></span>
-  <div class="toplinks">${S.view === 'l1' ? '<button type="button" class="tl" data-act="open-l2">Level 2</button>' : S.view === 'l2' ? '<button type="button" class="tl" data-act="open-l1">Level 1</button>' : ''}
+  <div class="toplinks">
   <button type="button" class="tl" data-act="sources">Sources (${S.sources.length})</button>
   <button type="button" class="tl" data-act="printmenu">Print &amp; copy</button>
   <button type="button" class="tl" data-act="toggle-mode" aria-pressed="${S.mode === 'classroom'}" title="Classroom mode: larger type for projection">Classroom</button>
@@ -2012,7 +2357,12 @@ const LIVE = {
   argnotes: id => { const a = S.l2.args.find(x => x.id === id); return a ? notes(argAlerts(a).map(x => x.note)) : ''; },
   ctrnotes: id => { const c = S.l2.counters.find(x => x.id === id); return c ? notes(counterAlerts(c).map(x => x.note)) : ''; },
   wc: () => wcLive(), draftwc: () => `${words(S.l2.draft.text)} words · suggested 300–400`, citetool: () => citeToolLive(), srcprev: id => srcPreview(id),
-  l1dup: () => { const r = S.l1.reasons.map(x => x.trim().toLowerCase()), d = []; for (let i = 0; i < 3; i++) for (let j = i + 1; j < 3; j++) if (r[i] && r[i] === r[j]) d.push(`Reasons ${i + 1} and ${j + 1} are the same.`); return notes(d); }
+  l1dup: () => { const r = S.l1.reasons.map(x => x.trim().toLowerCase()); return r.some((x, i) => x && r.indexOf(x) !== i) ? notes(['Two reasons are identical.']) : ''; },
+  l1mini: () => { const h = l1Mini(); S.ui.layerSeen.__l1 = 1; return h; },
+  l1left: () => { const h = l1Left(); S.ui.layerSeen.__l1 = 1; return h; },
+  l2left: () => l2Left(),
+  l1wc: () => `${words(l1Final())} words in total`,
+  l1wcpart: k => `${words(S.l1[k])} words`
 };
 function refreshLive() {
   invalidate();
@@ -2024,7 +2374,7 @@ function render(opts = {}) {
   document.body.classList.toggle('classroom', S.mode === 'classroom');
   renderTop();
   const main = $('#main');
-  main.innerHTML = S.view === 'l1' ? viewL1() : S.view === 'l2' ? viewL2() : viewHome();
+  main.innerHTML = S.view === 'l1' ? viewL1() : S.view === 'l2' ? viewL2() : S.view === 'example' ? viewExample() : viewHome();
   if (!opts.turn) $$('.turn', main).forEach(e => e.classList.remove('turn'));
   renderModal();
   $$('textarea').forEach(autosize);
@@ -2048,7 +2398,8 @@ function renderModal() {
   if (m.type === 'sources') inner = modalSources(m);
   else if (m.type === 'copytext') { narrow = true; inner = `<h2 class="mtitle" id="mtitle">Copy manually</h2><p class="help">Your browser blocked automatic copying. Select the text below and copy it (Ctrl/Cmd + C).</p><textarea id="copyarea" rows="14" readonly>${esc(m.text)}</textarea>`; }
   else if (m.type === 'printmenu') { narrow = true; inner = modalPrintMenu(); }
-  box.innerHTML = `<div class="modal-sheet ${narrow ? 'narrow' : ''}" role="dialog" aria-modal="true" aria-labelledby="mtitle"><button type="button" class="icon-btn modal-close" data-act="modal-close" aria-label="Close">✕</button>${inner}</div>`;
+  else if (m.type === 'password') { narrow = true; inner = `<h2 class="mtitle" id="mtitle">Composition No. 03 is locked.</h2><p class="lead">Your teacher will give you the password when the project starts.</p><label class="mini-label" for="pw">Password</label><input type="password" id="pw" autocomplete="off" data-allow-paste>${m.err ? '<p class="note" role="alert">Wrong password.</p>' : ''}<div class="actions"><button type="button" class="btn primary" data-act="pw-submit">Unlock</button><button type="button" class="btn ghost" data-act="modal-close">Cancel</button></div>`; }
+  box.innerHTML = `<div class="modal-sheet ${narrow ? 'narrow' : ''}" ${m.type === 'sources' ? 'data-allow-paste' : ''} role="dialog" aria-modal="true" aria-labelledby="mtitle"><button type="button" class="icon-btn modal-close" data-act="modal-close" aria-label="Close">✕</button>${inner}</div>`;
   box.classList.add('open'); document.body.style.overflow = 'hidden';
   if (m.type === 'copytext') setTimeout(() => { const t = $('#copyarea'); if (t) { t.focus(); t.select(); } }, 30);
 }
@@ -2057,8 +2408,9 @@ function modalPrintMenu() {
   return `<h2 class="mtitle" id="mtitle">Print &amp; copy</h2>
   <p class="help">Printing opens your browser’s print dialogue: choose a printer, or “Save as PDF”. Copied content can be pasted into Word or Google Docs.</p>
   <label class="mini-label" for="f_studentName">Name on printed pages (optional)</label>${inp('studentName', { ph: 'Your name' })}
-  <h3 class="sub">Level 1 — Learn the Burger</h3><table class="statuses"><tbody>${item('l1-worksheet', 'Completed worksheet')}${item('l1-burger', 'Personalised burger')}${item('l1-recap', 'Complete activity recap')}</tbody></table>
+  <h3 class="sub">Level 1 — Learn the Burger</h3><table class="statuses"><tbody>${item('l1-worksheet', 'Completed worksheet')}${item('l1-burger', 'Personalised burger')}${item('l1-final', 'My final version')}${item('l1-recap', 'Complete activity recap (all three)')}</tbody></table>
   <h3 class="sub">Level 2 — Build Your Own Burger</h3><table class="statuses"><tbody>${item('l2-burger', 'Personalised burger')}${item('blueprint', 'Academic essay blueprint')}${item('portfolio', 'Research and argumentation portfolio')}${item('references', 'APA 7 reference list')}${item('essay', 'Final essay')}${item('project', 'Complete project portfolio')}${item('checklist', 'Self-assessment checklist')}</tbody></table>
+  <h3 class="sub">Example</h3><table class="statuses"><tbody>${item('example', 'Example essay (highlighted)', false)}</tbody></table>
   ${isTUR() ? `<h3 class="sub">Think, Unthink, Rethink</h3><table class="statuses"><tbody>${item('draft', 'Initial draft')}${item('portfolio', 'Research portfolio')}${item('essay', 'Final essay')}${item('thesis-compare', 'Initial vs. revised thesis comparison')}${item('journey', 'Complete learning journey')}</tbody></table>` : ''}
   <p class="save-warning">Your work is not automatically saved. Print, save as PDF or copy your work before closing the application.</p>`;
 }
@@ -2085,7 +2437,7 @@ function transferL1() {
   if ((l.args.length || has(l.rq) || has(l.initialThesis)) && !confirm('Your Level 2 notebook already contains work. Your Level 1 answers will be added to it; nothing will be deleted. Continue?')) return;
   const put = (obj, key, v) => { v = String(v || '').trim(); if (!v) return; const cur = String(obj[key] || '').trim(); if (!cur) obj[key] = v; else if (!cur.includes(v)) obj[key] = cur + '\n' + v; };
   const addB = (arr, v) => { v = String(v || '').trim(); if (!v) return; const c = clean(arr); if (c.includes(v)) return; arr.length = 0; c.forEach(x => arr.push(x)); arr.push(v); };
-  put(l, 'topic', a.statement);
+  if (!isTUR()) { l.args = l.args.filter(g => has(g.title) || has(g.point) || g.evidence.some(e => has(e.text) || e.sourceIds.length)); if (HOT_TOPICS.includes(a.statement.trim())) l.topic = a.statement.trim(); }
   if (/\?\s*$/.test(a.statement.trim())) put(l, 'rq', a.statement);
   put(l, 'initialPosition', l1Position());
   put(l, 'currentAnswer', a.why);
@@ -2116,29 +2468,48 @@ function transferL1() {
   addB(l.concl.answer, a.now);
   addB(l.concl.synthesis, a.takeaway);
   addB(l.concl.limitations, c.weakness);
-  l.transferred = true; l.started = true; l.step = 'setup'; S.view = 'l2'; S.dirty = true;
+  const fin = l1Final(); if (has(fin)) { if (isTUR()) put(l.draft, 'text', fin); else put(l.essay, 'text', fin); put(l.essay, 'title', a.finalTitle); }
+  l.transferred = true; l.started = true; l.step = 'setup'; S.view = 'l2'; S.dirty = true; generalDefaults();
 }
+const PW_HASH = 'yix4qk';
+function pwHash(t) { let x = 5381; for (const c of t) x = ((x * 33) ^ c.charCodeAt(0)) >>> 0; return x.toString(36); }
+function tryPassword() {
+  const f = $('#pw'); const ok = f && pwHash(f.value.trim().toLowerCase()) === PW_HASH;
+  if (!ok) { S.ui.modal.err = true; render(); const g = $('#pw'); if (g) g.focus(); return; }
+  S.ui.l3ok = true; S.ui.modal = null; render(); ACT['open-l3'](null);
+}
+function generalDefaults() { const l = S.l2; if (isTUR()) return; if ((!l.wcMin && !l.wcMax) || (l.wcMin === '600' && l.wcMax === '800')) { l.wcMin = '450'; l.wcMax = '550'; } while (l.args.length < 3) l.args.push(newArg()); }
+function l2HasWork() { const l = S.l2; return l.args.length || has(l.rq) || has(l.initialThesis) || has(l.essay.text) || has(l.draft.text); }
 function moveIn(arr, id, dir) { const i = arr.findIndex(x => x.id === id), j = i + dir; if (i < 0 || j < 0 || j >= arr.length) return; [arr[i], arr[j]] = [arr[j], arr[i]]; }
 function moveBefore(arr, id, beforeId) { const i = arr.findIndex(x => x.id === id); if (i < 0 || id === beforeId) return; const [it] = arr.splice(i, 1); const j = arr.findIndex(x => x.id === beforeId); arr.splice(j < 0 ? arr.length : j, 0, it); }
 function reid(o) { // fresh ids for duplicated argument parts
   o.id = nid(o.id[0]); (o.evidence || []).forEach(e => e.id = nid('e')); (o.counters || []).forEach(c => c.id = nid('c')); return o;
 }
 function insertAt(el, text) {
+  text = text.replace(/([^\s…])…/g, '$1 …').replace(/…([^\s…,.?:;])/g, '… $1');
   const v = el.value, s = el.selectionStart ?? v.length, e = el.selectionEnd ?? v.length;
   const pre = v.slice(0, s), sp = pre && !/\s$/.test(pre) ? ' ' : '';
   el.value = pre + sp + text + v.slice(e);
-  const pos = (pre + sp + text).length; el.focus(); el.setSelectionRange(pos, pos);
+  const pos = (pre + sp + text).length, ell = text.indexOf('…'); el.focus();
+  if (ell >= 0) { const a = pre.length + sp.length + ell; el.setSelectionRange(a, a + 1); } else el.setSelectionRange(pos, pos);
   el.dispatchEvent(new Event('input', { bubbles: true }));
 }
 
 const ACT = {
   home: () => { S.view = 'home'; S.ui.modal = null; go(() => { }); },
   'open-l1': el => openEdition(el, () => { S.view = 'l1'; }),
-  'open-l2': el => openEdition(el, () => { S.view = 'l2'; S.l2.started = true; if (S.l2.preset !== 'general' && !S.l2.wcMin) { S.l2.wcMin = '600'; S.l2.wcMax = '800'; } }),
+  'open-l2': el => { if (isTUR() && l2HasWork() && !confirm('Your Think, Unthink, Rethink notebook is open. Switch it to a free essay? Your content is kept.')) return; openEdition(el, () => { S.view = 'l2'; S.l2.started = true; if (isTUR()) { S.l2.preset = 'general'; S.l2.step = 'setup'; } generalDefaults(); }); },
+  'open-l3': el => { if (!S.ui.l3ok) { openModal({ type: 'password', err: false }); return; } if (!isTUR() && l2HasWork() && !confirm('Your Build Your Own notebook is open. Switch it to Think, Unthink, Rethink? Your content is kept.')) return; openEdition(el, () => { S.view = 'l2'; S.l2.started = true; if (!isTUR()) { S.l2.preset = 'imd'; S.l2.step = 'setup'; } if ((!S.l2.wcMin && !S.l2.wcMax) || (S.l2.wcMin === '450' && S.l2.wcMax === '550')) { S.l2.wcMin = '600'; S.l2.wcMax = '800'; } }); },
   'toggle-mode': () => { S.mode = S.mode === 'classroom' ? 'individual' : 'classroom'; render(); toast(S.mode === 'classroom' ? 'Classroom mode: larger type for projection.' : 'Individual mode.'); },
   'reset-all': () => { if (!confirmLose('Start over? Both notebooks and the source library will be cleared.')) return; S.l1 = newL1(); S.l2 = newL2(); S.sources = []; S.dirty = false; S.ui = { modal: null, libQ: '', libType: '', libTab: 'library', layerSeen: {}, revealAnswer: false }; S.view = 'home'; go(() => { }); },
   'l1-go': el => { const p = +el.dataset.arg; go(() => { S.l1.page = p; S.l1.max = Math.max(S.l1.max, p); S.l1.warn3 = false; }); },
   'l1-next3': () => { if (!l1CanPass3()) { S.l1.warn3 = true; render(); const w = $('.warnline'); if (w) { w.setAttribute('tabindex', '-1'); w.focus(); } return; } go(() => { S.l1.page = 4; S.l1.max = Math.max(S.l1.max, 4); S.l1.warn3 = false; }); },
+  'open-ex': () => { S.ui.exFocus = ''; go(() => { S.view = 'example'; }); },
+  'ex-focus': el => { S.ui.exFocus = S.ui.exFocus === el.dataset.arg ? '' : el.dataset.arg; render(); },
+  'ex-labels': () => { S.ui.exLabels = !S.ui.exLabels; render(); },
+  'pw-submit': () => tryPassword(),
+  'toggle-left': () => { S.ui.showLeft = !S.ui.showLeft; render(); },
+  'edit-stmt': () => { S.ui.editStmt = !S.ui.editStmt; render(); const t = document.getElementById(fid('l1.statement')); if (t) t.focus(); },
   'l1-default': () => { S.l1.statement = DEFAULT_STATEMENT; render(); },
   'l1-add-src': el => { l1AddSrc(el.dataset.path); S.dirty = true; render(); },
   'link-src': el => { const o = getPath(el.dataset.path); if (!o.reuse) { toast('Choose a source first.'); return; } if (!o.sourceIds.includes(o.reuse)) o.sourceIds.push(o.reuse); o.reuse = ''; render(); },
@@ -2152,9 +2523,8 @@ const ACT = {
   'copy-text': el => { if (el.dataset.html && el.dataset.id && srcById(el.dataset.id)) copyRich(buildRef(srcById(el.dataset.id)), 'Reference copied'); else copyPlain(el.dataset.text, 'Copied: ' + el.dataset.text.slice(0, 60)); },
   transfer: () => { transferL1(); S.ui.modal = null; go(() => { }); toast('Level 1 transferred. Review each section.'); },
   'l1-new': () => { if (!confirmLose('Start a new Level 1 activity?')) return; const st = S.l1.statement; go(() => { S.l1 = newL1(); S.l1.statement = st; S.ui.revealAnswer = false; }); toast('New activity. Your source library was kept.'); },
-  'l2-new': () => { const l = S.l2; if ((l.args.length || has(l.rq) || has(l.initialThesis) || has(l.essay.text)) && !confirmLose('Start a completely new burger?')) return; const preset = l.preset; go(() => { S.l2 = newL2(); S.l2.started = true; S.l2.preset = preset; if (preset !== 'general') { S.l2.wcMin = '600'; S.l2.wcMax = '800'; } S.ui.layerSeen = {}; }); },
+  'l2-new': () => { const l = S.l2; if ((l.args.length || has(l.rq) || has(l.initialThesis) || has(l.essay.text)) && !confirmLose('Start a completely new burger?')) return; const preset = l.preset, theme = l.theme; go(() => { S.l2 = newL2(); S.l2.started = true; S.l2.preset = preset; S.l2.theme = theme; if (preset !== 'general') { S.l2.wcMin = '600'; S.l2.wcMax = '800'; } else generalDefaults(); S.ui.layerSeen = {}; }); },
   'l2-go': el => { const id = el.dataset.arg, t = el.dataset.target; if (S.ui.modal) S.ui.modal = null; if (S.view !== 'l2') S.view = 'l2'; go(() => { S.l2.step = id === 'sources' ? S.l2.step : id; }, { target: t }); if (id === 'sources') openModal({ type: 'sources' }); },
-  'use-topic': el => { S.l2.topic = el.dataset.text; render(); toast('Topic set: ' + el.dataset.text); },
   'roadmap-sync': () => { const t = S.l2.args.map((a, i) => a.title.trim() || clean(a.point)[0] || 'Argument ' + (i + 1)); if (!t.length) { toast('Add arguments first.'); return; } if (has(S.l2.intro.roadmap) && !confirm('Replace your roadmap bullets with your current argument titles?')) return; S.l2.intro.roadmap = t; render(); },
   'arg-add': () => { const a = newArg(); S.l2.args.push(a); render(); scrollToCard(a.id); },
   'arg-move': el => { moveIn(S.l2.args, el.dataset.id, +el.dataset.dir); render(); },
@@ -2172,7 +2542,7 @@ const ACT = {
   'copy-initial': () => { S.l2.revisedThesis = S.l2.initialThesis; render(); const t = document.getElementById(fid('l2.revisedThesis')); if (t) t.focus(); },
   'bp-view': el => { S.l2.view = el.dataset.arg; render(); },
   'ws-panel': el => { S.l2.wsPanel = el.dataset.arg; render(); },
-  'ins-cite': el => { const t = $('#essay-area'); if (t) insertAt(t, el.dataset.text); },
+  'ins-cite': el => { const t = $('#essay-area'); if (t) insertAt(t, el.dataset.text.replace(/…/g, '...')); },
   sources: () => openModal({ type: 'sources' }),
   printmenu: () => openModal({ type: 'printmenu' }),
   'modal-close': () => closeModal(),
@@ -2200,7 +2570,7 @@ function openEdition(el, fn) {
   else go(fn);
 }
 const HOOKS = {
-  'l2.preset': () => { if (S.l2.preset !== 'general' && !S.l2.wcMin && !S.l2.wcMax) { S.l2.wcMin = '600'; S.l2.wcMax = '800'; } },
+  'l2.preset': () => { if (S.l2.preset !== 'general' && !S.l2.wcMin && !S.l2.wcMax) { S.l2.wcMin = '600'; S.l2.wcMax = '800'; } if (isTUR() && !THEMES[S.l2.preset].includes(S.l2.theme)) S.l2.theme = ''; },
   inv: el => { const i = +el.dataset.bind.split('.').pop(); if (S.l1.investigate[i] && !S.l1.inv[i].claim.trim()) S.l1.inv[i].claim = S.l1.reasons[i]; }
 };
 
@@ -2218,6 +2588,7 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('change', e => {
   const t = e.target;
+  if (t.dataset && t.dataset.actChange === 'pick-reason') { const k = +t.value; S.l1.investigate = [0, 1, 2].map(i => i === k); S.dirty = true; render(); return; }
   if (t.dataset && t.dataset.actChange === 'cite-pick') { const arr = S.l2.citePick; if (t.checked) { if (!arr.includes(t.value)) arr.push(t.value); } else S.l2.citePick = arr.filter(x => x !== t.value); refreshLive(); return; }
   if (!t.dataset || !t.dataset.bind) return;
   if (!['checkbox', 'radio'].includes(t.type) && t.tagName !== 'SELECT') return;
@@ -2228,6 +2599,7 @@ document.addEventListener('change', e => {
   if (t.dataset.rr !== undefined || t.type === 'radio' && /mode$/.test(t.dataset.bind)) render(); else refreshLive();
 });
 document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.id === 'pw') { e.preventDefault(); tryPassword(); return; }
   if (e.key === 'Escape' && S.ui.modal) { e.preventDefault(); closeModal(); return; }
   const t = e.target;
   if (t.dataset && t.dataset.bullet && !e.isComposing) {
@@ -2260,6 +2632,10 @@ document.addEventListener('drop', e => {
   drag = null; render();
 });
 document.addEventListener('dragend', () => { if (drag) { drag = null; render(); } $$('.dragging,.drop-target').forEach(x => x.classList.remove('dragging', 'drop-target')); });
+/* no pasting into writing fields (source records excepted) */
+function pasteAllowed(t) { return !t.closest || !!t.closest('[data-allow-paste]') || !t.matches('textarea, input[type=text], input:not([type])'); }
+['paste', 'drop'].forEach(ev => document.addEventListener(ev, e => { const t = e.target; if (t && t.nodeType === 1 && !pasteAllowed(t)) { e.preventDefault(); toast('Pasting is disabled here. Write it in your own words.'); } }, true));
+document.addEventListener('beforeinput', e => { if (/^insertFrom(Paste|Drop|PasteAsQuotation)/.test(e.inputType || '') && !pasteAllowed(e.target)) { e.preventDefault(); toast('Pasting is disabled here. Write it in your own words.'); } }, true);
 window.addEventListener('beforeunload', e => { if (S.dirty) { e.preventDefault(); e.returnValue = ''; return ''; } });
 window.addEventListener('afterprint', () => { $('#print-root').innerHTML = ''; });
 let _rz; window.addEventListener('resize', () => { clearTimeout(_rz); _rz = setTimeout(() => { if (S.view === 'l2') { const d = $('.side-collapsible'); if (d && innerWidth > 1100) d.open = true; } }, 150); });
